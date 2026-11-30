@@ -73,7 +73,7 @@ export default function SolutionPage({ id, lang }: { id: SolutionId; lang: SiteL
       { "@type": "Country", name: isEnglish ? "Poland" : "Polska" },
       { "@type": "City", name: "Kraków" },
     ],
-    offers: { "@type": "Offer", priceCurrency: "PLN", price: "2500", description: t.priceLine },
+    offers: { "@type": "Offer", priceCurrency: "PLN", price: String(solution.priceFrom ?? 2500), description: t.priceLine },
   };
 
   const breadcrumbSchema = {

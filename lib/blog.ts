@@ -22,6 +22,92 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "program-do-zarzadzania-firma-budowlana-funkcje-ksef-koszt",
+    slugEn: "construction-company-management-software-features-ksef-cost",
+    title: {
+      pl: "Program do zarządzania firmą budowlaną: gotowy czy na zamówienie? Funkcje, KSeF i koszt",
+      en: "Construction Company Management Software: Off-the-Shelf or Custom? Features, KSeF, and Cost",
+    },
+    metaTitle: {
+      pl: "Program dla firmy budowlanej: gotowy czy na zamówienie?",
+      en: "Construction Software: Off-the-Shelf or Custom App?",
+    },
+    excerpt: {
+      pl: "Jakie funkcje powinien mieć program do zarządzania firmą budowlaną, kiedy wystarczy gotowy, a kiedy aplikacja na zamówienie. KSeF, MPP, asystent AI i ceny.",
+      en: "What construction management software should do, when off-the-shelf is enough and when a custom app pays off. KSeF, split payment, an AI assistant, and prices.",
+    },
+    publishedAt: "2026-11-30",
+    dateModified: "2026-11-30",
+    readingTime: { pl: "8 min", en: "8 min" },
+    keywords: {
+      pl: [
+        "program do zarządzania firmą budowlaną",
+        "program dla firmy budowlanej",
+        "aplikacja dla firmy budowlanej",
+        "system do zarządzania budową",
+        "aplikacja dla ekip budowlanych",
+        "program do zleceń budowlanych",
+        "ksef w firmie budowlanej",
+        "mechanizm podzielonej płatności usługi budowlane",
+        "program do rozliczania budów",
+      ],
+      en: [
+        "construction company management software",
+        "construction management app",
+        "custom construction software",
+        "app for construction crews",
+        "ksef construction company",
+        "construction job costing software",
+      ],
+    },
+    faq: {
+      pl: [
+        {
+          q: "Jaki program do zarządzania firmą budowlaną wybrać?",
+          a: "Przy 1–2 ekipach i prostym schemacie zleceń wystarczy gotowy program z abonamentem. Gdy pracujesz etapami, z podwykonawcami, łączysz kilka narzędzi albo płacisz abonament za wielu pracowników, lepiej sprawdza się aplikacja na zamówienie dopasowana do Twojego procesu.",
+        },
+        {
+          q: "Ile kosztuje aplikacja dla firmy budowlanej na zamówienie?",
+          a: "Prototyp na Twoich zleceniach może być bezpłatny. Pierwszy moduł (zlecenia, ekipy w telefonie, protokoły odbioru) kosztuje od 12 000 zł netto i trwa zwykle 4–8 tygodni. KSeF i koszty budów, asystent AI czy przypomnienia dochodzą etapami, od 2 500 zł netto.",
+        },
+        {
+          q: "Czy program dla firmy budowlanej musi obsługiwać KSeF?",
+          a: "Od 2026 roku faktury wystawia się przez KSeF, więc program powinien przynajmniej pobierać faktury kosztowe i przypisywać je do budów, a sprzedażowe wysyłać przez Twój program do faktur. Przy usługach z załącznika nr 15 powinien też pilnować adnotacji o podzielonej płatności powyżej 15 000 zł brutto.",
+        },
+        {
+          q: "Czy aplikacja zastąpi elektroniczny dziennik budowy?",
+          a: "Nie. Urzędowy dziennik budowy (EDB) prowadzi się w systemie państwowym. Aplikacja firmy prowadzi wewnętrzny dziennik prac ekip ze zdjęciami i godzinami, z którego łatwiej uzupełnić wpisy w EDB.",
+        },
+        {
+          q: "Co robi asystent AI w aplikacji budowlanej?",
+          a: "Odpowiada na pytania o dane firmy (koszt budowy, zlecenia bez protokołu), przygotowuje szkic wyceny z opisu i zdjęć, odczytuje faktury i pisze wiadomości do klientów. Nie wysyła niczego bez akceptacji człowieka i widzi tylko dane, do których ma dostęp dana osoba.",
+        },
+      ],
+      en: [
+        {
+          q: "Which construction management software should I choose?",
+          a: "With 1–2 crews and a simple job flow, off-the-shelf subscription software is enough. If you work in stages, with subcontractors, connect several tools, or pay a subscription for many workers, a custom app fitted to your process works better.",
+        },
+        {
+          q: "How much does a custom construction company app cost?",
+          a: "A prototype on your jobs can be free. The first module (jobs, crews on phones, sign-off reports) costs from PLN 12,000 net and usually takes 4–8 weeks. KSeF and site costs, an AI assistant, or reminders are added in stages, from PLN 2,500 net.",
+        },
+        {
+          q: "Does construction software need to support KSeF?",
+          a: "Since 2026, invoices in Poland are issued via KSeF, so the software should at least collect cost invoices and assign them to sites, and send sales invoices through your invoicing software. For Annex 15 services it should also check the split payment annotation above PLN 15,000 gross.",
+        },
+        {
+          q: "Does the app replace the electronic construction log?",
+          a: "No. The official construction log (EDB) is kept in the state system. The company app keeps an internal crew work log with photos and hours, which makes filling in the EDB easier.",
+        },
+        {
+          q: "What does an AI assistant do in a construction app?",
+          a: "It answers questions about company data (site cost, jobs without sign-off), drafts quotes from descriptions and photos, reads invoices, and writes client messages. It sends nothing without a person's approval and sees only the data the user can access.",
+        },
+      ],
+    },
+  },
+  {
     slug: "wdrozenie-ai-w-firmie-krok-po-kroku-plan-koszt-czas",
     slugEn: "ai-implementation-in-a-company-step-by-step-plan-cost-timeline",
     title: {

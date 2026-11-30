@@ -6,6 +6,7 @@ import { caseStudies, type CaseStudy } from "@/lib/case-studies";
  */
 const CASE_BY_POST: Record<string, CaseStudy["id"] | null> = {
   "panel-zapisow-dla-szkoly-jezykowej-studium-przypadku": null,
+  "program-do-zarzadzania-firma-budowlana-funkcje-ksef-koszt": "planopia",
   "aplikacje-mobilne-dla-firm-przyklady-zastosowan-i-ceny": "planopia",
   "aplikacje-mobilne-dla-firm-na-zamowienie-koszt-czas-natywna-czy-cross-platform": "planopia",
   "kompleksowe-uslugi-programistyczne-dla-firm-jak-dobrac-rozwiazanie-do-branzy": "planopia",

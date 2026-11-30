@@ -5,7 +5,7 @@ import type { SiteLang } from "@/lib/services";
  * ewidencja czasu pracy, zapytania ofertowe B2B).
  * Treść PL i EN w jednym miejscu, jeden szablon strony (components/SolutionPage.tsx).
  */
-export type SolutionId = "class-enrollment" | "deadline-reminders" | "invoice-ksef" | "time-tracking" | "quote-requests";
+export type SolutionId = "class-enrollment" | "deadline-reminders" | "invoice-ksef" | "time-tracking" | "quote-requests" | "construction";
 
 export interface SolutionContent {
   metaTitle: string;
@@ -46,6 +46,8 @@ export interface Solution {
   id: SolutionId;
   href: Record<SiteLang, string>;
   lastModified: string;
+  /** Cena „od” w zł netto do danych strukturalnych (domyślnie 2 500). */
+  priceFrom?: number;
   content: Record<SiteLang, SolutionContent>;
 }
 
@@ -601,6 +603,7 @@ export const solutions: Solution[] = [
           { label: "Automatyzacje AI dla firm", href: "/uslugi/automatyzacja-i-ai" },
           { label: "Integracja systemów: API, CRM, ERP", href: "/blog/integracja-systemow-w-firmie-api-crm-erp-jak-zaczac" },
           { label: "Koszt automatyzacji i kalkulator zwrotu", href: "/blog/ile-kosztuje-automatyzacja-procesow-w-firmie-i-jak-liczyc-roi" },
+          { label: "Aplikacja dla firmy budowlanej z KSeF", href: "/uslugi/aplikacja-dla-firmy-budowlanej" },
         ],
         ctaHeading: "Zobacz to na swoich fakturach",
         ctaText: "Wyślij kilka przykładowych faktur (mogą być zanonimizowane) i napisz, w jakim programie pracujecie. Pokażę, jak będzie wyglądał odczyt i opis, zanim cokolwiek zapłacisz.",
@@ -681,6 +684,7 @@ export const solutions: Solution[] = [
           { label: "AI automation for companies", href: "/en/services/automation-and-ai" },
           { label: "System integration: API, CRM, ERP", href: "/en/blog/business-system-integration-api-crm-erp-how-to-start" },
           { label: "Automation cost and payback calculator", href: "/en/blog/how-much-does-business-process-automation-cost-and-how-to-calculate-roi" },
+          { label: "App for construction companies with KSeF", href: "/en/services/construction-company-app" },
         ],
         ctaHeading: "See it on your invoices",
         ctaText: "Send a few sample invoices (they can be anonymised) and tell me which software you use. I'll show how reading and description will look before you pay anything.",
@@ -786,6 +790,7 @@ export const solutions: Solution[] = [
         related: [
           { label: "Aplikacje webowe i mobilne dla firm", href: "/uslugi/aplikacje-internetowe-i-mobilne" },
           { label: "Aplikacje mobilne dla firm: 8 przykładów z cenami", href: "/blog/aplikacje-mobilne-dla-firm-przyklady-zastosowan-i-ceny" },
+          { label: "Aplikacja dla firmy budowlanej", href: "/uslugi/aplikacja-dla-firmy-budowlanej" },
           { label: "Programista Kraków", href: "/programista-krakow" },
         ],
         ctaHeading: "Nie wiesz, co wybrać?",
@@ -856,6 +861,7 @@ export const solutions: Solution[] = [
         related: [
           { label: "Web and mobile apps for companies", href: "/en/services/web-and-mobile-applications" },
           { label: "Mobile apps for business: 8 examples with prices", href: "/en/blog/mobile-apps-for-business-examples-and-prices" },
+          { label: "App for construction companies", href: "/en/services/construction-company-app" },
           { label: "Software developer Krakow", href: "/en/software-developer-krakow" },
         ],
         ctaHeading: "Not sure what to choose?",
@@ -1039,6 +1045,233 @@ export const solutions: Solution[] = [
         ],
         ctaHeading: "See it on your requests",
         ctaText: "Send 3–5 typical requests (they can be anonymised) and your price list. I'll show how the quotes and replies would look before you pay anything.",
+        ctaButton: "Request a prototype",
+      },
+    },
+  },
+  {
+    id: "construction",
+    href: { pl: "/uslugi/aplikacja-dla-firmy-budowlanej", en: "/en/services/construction-company-app" },
+    lastModified: "2026-11-30",
+    priceFrom: 12000,
+    content: {
+      pl: {
+        metaTitle: "Aplikacja dla firmy budowlanej na zamówienie | ML DevWorks",
+        metaDescription:
+          "Zlecenia, ekipy, protokoły i koszty budów w jednej aplikacji. Faktury z KSeF przypisane do budowy i asystent AI. Prototyp w 2–5 dni gratis.",
+        keywords: [
+          "aplikacja dla firmy budowlanej",
+          "program dla firmy budowlanej",
+          "program do zarządzania firmą budowlaną",
+          "system do zarządzania budową",
+          "aplikacja dla ekip budowlanych",
+          "program do zleceń budowlanych",
+          "aplikacja do protokołów odbioru",
+          "ksef firma budowlana",
+          "rozliczanie kosztów budowy",
+          "aplikacja dla firmy remontowej",
+        ],
+        breadcrumb: "Aplikacja dla firmy budowlanej",
+        eyebrow: "Dla firm budowlanych, remontowych i instalacyjnych",
+        h1: "Aplikacja dla firmy budowlanej:",
+        h1Highlight: "zlecenia, ekipy i koszty budów w jednym miejscu",
+        lead: "Zlecenia, harmonogram ekip, zdjęcia z budowy, protokoły odbioru i faktury za materiały w jednym systemie na komputerze i w telefonie. Faktury z KSeF same trafiają na właściwą budowę, a asystent AI od razu odpowiada, ile kosztowało zlecenie i co czeka na odbiór.",
+        priceLine: "Działający prototyp na Twoich zleceniach bezpłatnie w 2–5 dni. Pierwszy moduł od 12 000 zł netto, bez opłat za każdego pracownika.",
+        ctaPrimary: "Poproś o prototyp",
+        ctaAssistant: "Zapytaj asystenta AI",
+        painsHeading: "Gdzie firma budowlana traci czas i pieniądze",
+        pains: [
+          "Zlecenia, ustalenia z klientem i zdjęcia z budowy są w telefonach, na WhatsAppie, w mailach i w Excelu. Kierownik wieczorem obdzwania ekipy, żeby wiedzieć, co zrobiono.",
+          "Faktury za materiały i podwykonawców przychodzą z KSeF i mailem, ale nie wiadomo od razu, do której budowy należą. Rentowność zlecenia widać dopiero po fakcie albo wcale.",
+          "Protokoły odbioru, aneksy, terminy gwarancji i kaucje gwarancyjne leżą w segregatorach. O usterkach i zwrocie kaucji pamięta klient, a nie firma.",
+        ],
+        flowHeading: "Jak to działa, od zapytania do faktury",
+        flowIntro: "Twój program do faktur i KSeF zostają. Aplikacja łączy to, co dziś jest rozrzucone po telefonach, mailach i arkuszach.",
+        flow: [
+          { title: "Zapytanie staje się zleceniem", text: "Zapytanie z formularza, maila albo telefonu trafia do systemu. Asystent AI z opisu i zdjęć przygotowuje szkic wyceny, a Ty go poprawiasz i wysyłasz." },
+          { title: "Ekipy mają plan w telefonie", text: "Harmonogram budów i ekip, adres z nawigacją, zakres prac i potrzebne materiały. Zmiana terminu od razu widoczna u wszystkich." },
+          { title: "Z budowy wraca raport, nie telefon", text: "Ekipa dodaje zdjęcia przed i po, godziny, zużyty materiał i uwagi. Klient podpisuje protokół odbioru na telefonie, a PDF od razu trafia do niego mailem." },
+          { title: "Koszty same trafiają na budowę", text: "AI odczytuje faktury z KSeF i maila i przypisuje je do zlecenia. Koszt na tle budżetu z kosztorysu widzisz na bieżąco, a nie przy rozliczeniu." },
+          { title: "Faktura i terminy pilnują się same", text: "Po odbiorze etapu faktura wystawia się w Twoim programie i trafia do KSeF. System przypomina o płatnościach, przeglądach gwarancyjnych i zwrocie kaucji." },
+        ],
+        featuresHeading: "Co dostajesz",
+        features: [
+          { title: "Karta budowy", text: "Klient, adres, kosztorys, aneksy, dokumenty, zdjęcia i cała historia zlecenia w jednym miejscu." },
+          { title: "Aplikacja dla ekip", text: "Plan dnia, zdjęcia, godziny i materiały. Działa przy słabym zasięgu i wysyła dane, gdy sieć wróci." },
+          { title: "Protokoły i podpisy", text: "Protokół odbioru, lista usterek i podpis klienta na telefonie, z PDF-em wysyłanym od razu." },
+          { title: "Koszty i marża zlecenia", text: "Faktury z KSeF przypisane do budowy, budżet kontra koszt i marża każdego zlecenia." },
+          { title: "Asystent AI w aplikacji", text: "Pytasz zwykłym językiem o dane firmy, dostajesz szkice wycen i wiadomości do klientów." },
+          { title: "Przypomnienia o terminach", text: "Płatności, odbiory etapów, przeglądy gwarancyjne, zwrot kaucji i ważność uprawnień pracowników (UDT, SEP, BHP)." },
+        ],
+        audienceHeading: "Dla kogo",
+        audience: [
+          "Firmy budowlane i generalni wykonawcy",
+          "Firmy remontowe i wykończeniowe",
+          "Instalatorzy: elektryka, HVAC, pompy ciepła, fotowoltaika",
+          "Firmy dekarskie i elewacyjne",
+          "Firmy pracujące z podwykonawcami",
+          "Deweloperzy z własnymi ekipami",
+        ],
+        integrationsHeading: "Działa z narzędziami, których używasz",
+        integrations:
+          "KSeF oraz programy do faktur z API, np. Fakturownia, wFirma, inFakt, a Subiekt, Optima i inne przez eksport lub integrację. Kosztorys z Excela albo z eksportu programu kosztorysowego. Kalendarz Google lub Outlook, SMS i e-mail do klientów, mapy z nawigacją do budowy. Dane na serwerach w UE.",
+        example: {
+          label: "Przykładowe wyliczenie",
+          title: "firma z 4 ekipami",
+          text: "Jeśli kierownik traci dziennie 45 minut na telefony, zbieranie zdjęć i godzin, a biuro 6 godzin tygodniowo na rozpisywanie faktur na budowy, to razem ok. 40 godzin miesięcznie. Przy koszcie godziny 70 zł to ok. 2 800 zł miesięcznie, więc aplikacja za 20 000 zł zwraca się w ok. 7 miesięcy. Do tego mniej zapomnianych kaucji i nieopłaconych etapów.",
+          linkLabel: "Policz na swoich liczbach w kalkulatorze",
+          linkHref: "/blog/ile-kosztuje-automatyzacja-procesow-w-firmie-i-jak-liczyc-roi",
+        },
+        pricingHeading: "Ile to kosztuje",
+        pricing: [
+          { title: "Prototyp", value: "bezpłatnie", text: "Działający szkic na Twoich prawdziwych zleceniach w 2–5 dni, żeby zespół zobaczył aplikację przed decyzją." },
+          { title: "Pierwszy moduł", value: "od 12 000 zł netto", text: "Zlecenia i budowy, aplikacja dla ekip, protokoły odbioru z podpisem. Zwykle 4–8 tygodni." },
+          { title: "Kolejne moduły", value: "od 2 500 zł netto", text: "KSeF i koszty budów, asystent AI, magazyn materiałów, przypomnienia. Utrzymanie w stałej opłacie, bez opłat za użytkownika." },
+        ],
+        faqHeading: "Najczęstsze pytania",
+        faq: [
+          {
+            q: "Gotowy program dla firmy budowlanej czy aplikacja na zamówienie?",
+            a: "Gotowy program z abonamentem wystarczy, gdy Twój sposób pracy pasuje do jego schematu. Aplikacja na zamówienie ma sens, gdy masz własny proces (etapy, podwykonawcy, rozliczenia z inwestorem), chcesz połączyć kilka narzędzi albo płacisz abonament za wielu pracowników. Należy do Ciebie i nie ma opłaty za użytkownika.",
+          },
+          {
+            q: "Czy aplikacja działa z KSeF?",
+            a: "Tak. Faktury kosztowe pobierają się z KSeF i są przypisywane do budów, a sprzedażowe wystawiasz w swoim programie do faktur albo bezpośrednio przez KSeF. Przy usługach budowlanych z załącznika nr 15 do ustawy o VAT system pilnuje adnotacji „mechanizm podzielonej płatności” na fakturach powyżej 15 000 zł brutto.",
+          },
+          {
+            q: "Czy aplikacja zastąpi dziennik budowy?",
+            a: "Nie zastępuje urzędowego dziennika budowy (EDB). Prowadzi wewnętrzny dziennik prac ekip ze zdjęciami, godzinami i materiałami, z którego kierownik budowy łatwiej uzupełnia wpisy w EDB.",
+          },
+          {
+            q: "Czy ekipy poradzą sobie z aplikacją?",
+            a: "Ekipa widzi tylko swój plan dnia i kilka przycisków: zdjęcie, godziny, materiał, uwaga. Działa na zwykłym telefonie z Androidem lub iPhone'em, w przeglądarce albo jako aplikacja, także przy słabym zasięgu.",
+          },
+          {
+            q: "Ile kosztuje i ile trwa wdrożenie aplikacji dla firmy budowlanej?",
+            a: "Prototyp na Twoich zleceniach jest bezpłatny i powstaje w 2–5 dni. Pierwszy moduł (zlecenia, aplikacja dla ekip, protokoły) kosztuje od 12 000 zł netto i trwa zwykle 4–8 tygodni. KSeF i koszty budów, asystent AI czy magazyn dochodzą etapami, od 2 500 zł netto każdy.",
+          },
+          {
+            q: "Co asystent AI może zrobić w aplikacji budowlanej?",
+            a: "Odpowiada na pytania o dane firmy, np. ile do tej pory kosztowała budowa albo które zlecenia czekają na protokół. Przygotowuje szkic wyceny z opisu i zdjęć, odczytuje faktury i pisze wiadomości do klientów. Widzi tylko dane, do których ma uprawnienia dana osoba, a decyzje zostają po stronie człowieka.",
+          },
+        ],
+        relatedHeading: "Powiązane",
+        related: [
+          { label: "Program dla firmy budowlanej: gotowy czy na zamówienie", href: "/blog/program-do-zarzadzania-firma-budowlana-funkcje-ksef-koszt" },
+          { label: "Automatyzacja faktur i KSeF", href: "/uslugi/automatyzacja-faktur-ksef" },
+          { label: "Ewidencja czasu pracy ekip", href: "/uslugi/aplikacja-ewidencja-czasu-pracy" },
+          { label: "Aplikacje mobilne dla firm", href: "/uslugi/aplikacje-mobilne-dla-firm" },
+        ],
+        ctaHeading: "Zobacz swoją firmę w aplikacji",
+        ctaText: "Opisz, jak dziś prowadzicie zlecenia: skąd przychodzą, ile macie ekip i w czym liczycie koszty. W 2–5 dni pokażę prototyp na Twoich przykładach i podam cenę pierwszego modułu.",
+        ctaButton: "Poproś o prototyp",
+      },
+      en: {
+        metaTitle: "Custom App for Construction Companies | ML DevWorks",
+        metaDescription:
+          "Jobs, crews, sign-off reports, and site costs in one app. KSeF invoices assigned to each site and a built-in AI assistant. Free prototype in 2–5 days.",
+        keywords: [
+          "construction company app",
+          "construction management software",
+          "custom construction software",
+          "app for construction crews",
+          "construction job management app",
+          "ksef construction company",
+          "construction cost tracking app",
+        ],
+        breadcrumb: "App for construction companies",
+        eyebrow: "For construction, renovation, and installation companies",
+        h1: "App for construction companies:",
+        h1Highlight: "jobs, crews, and site costs in one place",
+        lead: "Jobs, crew schedules, site photos, sign-off reports, and material invoices in one system on desktop and phone. KSeF invoices land on the right site automatically, and the AI assistant tells you what a job has cost so far and what's waiting for sign-off.",
+        priceLine: "A working prototype on your jobs for free in 2–5 days. First module from PLN 12,000 net, with no per-user fees.",
+        ctaPrimary: "Request a prototype",
+        ctaAssistant: "Ask the AI assistant",
+        painsHeading: "Where construction companies lose time and money",
+        pains: [
+          "Jobs, client agreements, and site photos live in phones, WhatsApp, email, and spreadsheets. The manager calls the crews every evening to find out what got done.",
+          "Invoices for materials and subcontractors arrive via KSeF and email, but nobody knows right away which site they belong to. Job profitability shows up after the fact, or never.",
+          "Sign-off reports, change orders, warranty dates, and retention deposits sit in binders. The client remembers defects and deposit returns, not the company.",
+        ],
+        flowHeading: "How it works, from enquiry to invoice",
+        flowIntro: "Your invoicing software and KSeF stay. The app connects what is now scattered across phones, emails, and spreadsheets.",
+        flow: [
+          { title: "An enquiry becomes a job", text: "An enquiry from a form, email, or phone call goes into the system. The AI assistant drafts a quote from the description and photos, and you adjust and send it." },
+          { title: "Crews get the plan on their phones", text: "Site and crew schedule, address with navigation, scope of work, and materials. A date change is visible to everyone at once." },
+          { title: "The site sends a report, not a phone call", text: "The crew adds before-and-after photos, hours, materials used, and notes. The client signs the sign-off report on the phone and gets the PDF by email." },
+          { title: "Costs land on the site automatically", text: "AI reads invoices from KSeF and email and assigns them to the job. You see cost against the estimate budget as it happens, not at settlement." },
+          { title: "Invoices and deadlines take care of themselves", text: "After a stage is signed off, the invoice is issued in your software and sent to KSeF. The system reminds you about payments, warranty inspections, and deposit returns." },
+        ],
+        featuresHeading: "What you get",
+        features: [
+          { title: "Site card", text: "Client, address, estimate, change orders, documents, photos, and the full job history in one place." },
+          { title: "Crew app", text: "Daily plan, photos, hours, and materials. Works with weak signal and syncs when the network is back." },
+          { title: "Reports and signatures", text: "Sign-off report, defect list, and client signature on the phone, with the PDF sent right away." },
+          { title: "Costs and job margin", text: "KSeF invoices assigned to each site, budget versus cost, and the margin of every job." },
+          { title: "Built-in AI assistant", text: "Ask about company data in plain language, get draft quotes and client messages." },
+          { title: "Deadline reminders", text: "Payments, stage sign-offs, warranty inspections, deposit returns, and staff certificate expiry." },
+        ],
+        audienceHeading: "Who it's for",
+        audience: [
+          "Construction companies and general contractors",
+          "Renovation and finishing companies",
+          "Installers: electrical, HVAC, heat pumps, solar",
+          "Roofing and facade companies",
+          "Companies working with subcontractors",
+          "Developers with their own crews",
+        ],
+        integrationsHeading: "Works with the tools you use",
+        integrations:
+          "KSeF and invoicing software with an API, e.g. Fakturownia, wFirma, inFakt, plus Subiekt, Optima, and others via export or integration. Estimates from spreadsheets or estimating software exports. Google or Outlook calendar, SMS and email to clients, maps with navigation to the site. Data on EU servers.",
+        example: {
+          label: "Example calculation",
+          title: "a company with 4 crews",
+          text: "If the manager loses 45 minutes a day on calls and collecting photos and hours, and the office spends 6 hours a week assigning invoices to sites, that's about 40 hours a month. At PLN 70 per hour that's about PLN 2,800 a month, so a PLN 20,000 app pays back in about 7 months. Plus fewer forgotten deposits and unpaid stages.",
+          linkLabel: "Try your own numbers in the calculator",
+          linkHref: "/en/blog/how-much-does-business-process-automation-cost-and-how-to-calculate-roi",
+        },
+        pricingHeading: "What it costs",
+        pricing: [
+          { title: "Prototype", value: "free", text: "A working draft on your real jobs in 2–5 days, so the team sees the app before you decide." },
+          { title: "First module", value: "from PLN 12,000 net", text: "Jobs and sites, crew app, and sign-off reports with signatures. Usually 4–8 weeks." },
+          { title: "Further modules", value: "from PLN 2,500 net", text: "KSeF and site costs, AI assistant, materials inventory, reminders. Maintenance as a fixed fee, no per-user charges." },
+        ],
+        faqHeading: "FAQ",
+        faq: [
+          {
+            q: "Off-the-shelf construction software or a custom app?",
+            a: "A subscription product is enough when your way of working fits its template. A custom app makes sense when you have your own process (stages, subcontractors, settlements with the investor), want to connect several tools, or pay a subscription for many workers. You own it, with no per-user fee.",
+          },
+          {
+            q: "Does the app work with KSeF?",
+            a: "Yes. Cost invoices download from KSeF and are assigned to sites, and sales invoices are issued in your invoicing software or directly via KSeF. For construction services listed in Annex 15 to the Polish VAT Act, the system checks the split payment annotation on invoices above PLN 15,000 gross.",
+          },
+          {
+            q: "Does the app replace the construction log?",
+            a: "It doesn't replace the official electronic construction log (EDB). It keeps an internal crew work log with photos, hours, and materials, which makes it easier for the site manager to fill in the EDB.",
+          },
+          {
+            q: "Will crews manage to use the app?",
+            a: "A crew sees only its daily plan and a few buttons: photo, hours, material, note. It works on an ordinary Android phone or iPhone, in the browser or as an app, even with weak signal.",
+          },
+          {
+            q: "How much does a construction company app cost and how long does it take?",
+            a: "A prototype on your jobs is free and takes 2–5 days. The first module (jobs, crew app, sign-off reports) costs from PLN 12,000 net and usually takes 4–8 weeks. KSeF and site costs, the AI assistant, or inventory are added in stages, from PLN 2,500 net each.",
+          },
+          {
+            q: "What can the AI assistant do in a construction app?",
+            a: "It answers questions about company data, e.g. what a site has cost so far or which jobs are waiting for sign-off. It drafts quotes from descriptions and photos, reads invoices, and writes client messages. It sees only the data the user has access to, and decisions stay with people.",
+          },
+        ],
+        relatedHeading: "Related",
+        related: [
+          { label: "Construction software: off-the-shelf or custom", href: "/en/blog/construction-company-management-software-features-ksef-cost" },
+          { label: "Invoice automation and KSeF", href: "/en/services/invoice-automation-ksef" },
+          { label: "Crew time tracking app", href: "/en/services/time-tracking-app" },
+          { label: "Mobile apps for companies", href: "/en/services/mobile-apps-for-companies" },
+        ],
+        ctaHeading: "See your company in the app",
+        ctaText: "Describe how you run jobs today: where they come from, how many crews you have, and what you track costs in. Within 2–5 days I'll show a prototype on your examples and price the first module.",
         ctaButton: "Request a prototype",
       },
     },

@@ -4,6 +4,7 @@ import Footer from "@/components/Footer";
 import StructuredData from "@/components/StructuredData";
 import { ServiceFaqSchema, ServiceOfferCatalogSchema } from "@/components/ServiceSeoSections";
 import ServiceLanding from "@/components/ServiceSections";
+import SolutionLinks from "@/components/SolutionLinks";
 
 export const metadata: Metadata = {
   title: "Aplikacje webowe i mobilne dla firm | ML DevWorks",
@@ -108,7 +109,9 @@ export default function AplikacjeInternetoweIMobilnePage() {
       <ServiceOfferCatalogSchema serviceId="apps" lang="pl" />
       <Navbar lang="pl" />
       <main className="min-h-screen">
-        <ServiceLanding serviceId="apps" lang="pl" />
+        <ServiceLanding serviceId="apps" lang="pl">
+          <SolutionLinks lang="pl" />
+        </ServiceLanding>
       </main>
 
       <Footer lang="pl" />

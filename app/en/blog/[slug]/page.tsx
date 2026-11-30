@@ -111,6 +111,11 @@ const RELATED_SERVICE_BY_SLUG: Record<string, { title: string; href: string; lab
     href: "/en/services/quote-request-automation",
     label: "See the service and pricing",
   },
+  "construction-company-management-software-features-ksef-cost": {
+    title: "Custom app for construction companies",
+    href: "/en/services/construction-company-app",
+    label: "See the service and pricing",
+  },
   "ai-implementation-in-a-company-step-by-step-plan-cost-timeline": {
     title: "AI automation for companies",
     href: "/en/services/automation-and-ai",

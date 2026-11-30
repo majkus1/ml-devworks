@@ -4,6 +4,7 @@ import Footer from "@/components/Footer";
 import StructuredData from "@/components/StructuredData";
 import { ServiceFaqSchema, ServiceOfferCatalogSchema } from "@/components/ServiceSeoSections";
 import ServiceLanding from "@/components/ServiceSections";
+import SolutionLinks from "@/components/SolutionLinks";
 import { MobileTechComparison } from "@/components/ServiceExtras";
 
 const TITLE = "Custom Mobile Apps for Companies | ML DevWorks";
@@ -89,6 +90,7 @@ export default function MobileAppsForCompaniesPage() {
       <main className="min-h-screen">
         <ServiceLanding serviceId="mobile-apps" lang="en">
           <MobileTechComparison lang="en" />
+          <SolutionLinks lang="en" />
         </ServiceLanding>
       </main>
 

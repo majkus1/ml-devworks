@@ -42,6 +42,8 @@ const ROUTE_MAP: Record<string, string> = {
   "/en/services/time-tracking-app": "/uslugi/aplikacja-ewidencja-czasu-pracy",
   "/uslugi/automatyzacja-zapytan-ofertowych": "/en/services/quote-request-automation",
   "/en/services/quote-request-automation": "/uslugi/automatyzacja-zapytan-ofertowych",
+  "/uslugi/aplikacja-dla-firmy-budowlanej": "/en/services/construction-company-app",
+  "/en/services/construction-company-app": "/uslugi/aplikacja-dla-firmy-budowlanej",
   "/realizacje": "/en/case-studies",
   "/en/case-studies": "/realizacje",
 };

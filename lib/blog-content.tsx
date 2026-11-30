@@ -18,8 +18,10 @@ import PanelZapisowSzkolaJezykowaContent from "@/components/blog-posts/PanelZapi
 import AutomatyzacjaSprzedazyKosztContent from "@/components/blog-posts/AutomatyzacjaSprzedazyKosztContent";
 import WdrozenieAIKrokPoKrokuContent from "@/components/blog-posts/WdrozenieAIKrokPoKrokuContent";
 import AplikacjeMobilnePrzykladyContent from "@/components/blog-posts/AplikacjeMobilnePrzykladyContent";
+import ProgramDlaFirmyBudowlanejContent from "@/components/blog-posts/ProgramDlaFirmyBudowlanejContent";
 
 const POST_CONTENT: Record<string, (lang: "pl" | "en") => ReactNode> = {
+  "program-do-zarzadzania-firma-budowlana-funkcje-ksef-koszt": (lang) => <ProgramDlaFirmyBudowlanejContent lang={lang} />,
   "wdrozenie-ai-w-firmie-krok-po-kroku-plan-koszt-czas": (lang) => <WdrozenieAIKrokPoKrokuContent lang={lang} />,
   "aplikacje-mobilne-dla-firm-przyklady-zastosowan-i-ceny": (lang) => <AplikacjeMobilnePrzykladyContent lang={lang} />,
   "ile-kosztuje-automatyzacja-procesu-sprzedazowego": (lang) => <AutomatyzacjaSprzedazyKosztContent lang={lang} />,
