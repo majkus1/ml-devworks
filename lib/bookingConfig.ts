@@ -1,184 +1,123 @@
 /**
- * Konfiguracja dostępnych slotów czasowych dla rezerwacji konsultacji
- * 
- * Możesz tutaj konfigurować:
- * - Dni tygodnia, w które są dostępne konsultacje
- * - Godziny rozpoczęcia i zakończenia
- * - Długość spotkania
- * - Strefę czasową
- * - Dni wykluczone (np. święta, urlopy)
+ * Terminy bezpłatnych konsultacji (30 min), liczone zawsze w czasie polskim (Europe/Warsaw),
+ * niezależnie od strefy serwera i przeglądarki.
+ *
+ * - pon–pt, sloty co 30 min od 16:00, ostatni start 20:00,
+ * - najwcześniej na jutro (nigdy na ten sam dzień), maksymalnie 30 dni w przód,
+ * - bez polskich świąt ustawowo wolnych i dni z `excludedDates` (urlop itp.).
+ * Zajętość sprawdzana jest w Kalendarzu Google (lib/googleCalendar.ts).
+ *
+ * Plik bez importów serwerowych — używa go też komponent kalendarza w przeglądarce.
  */
 
-export interface TimeSlot {
-  hour: number; // 0-23
-  minute: number; // 0-59
-}
-
-export interface BookingConfig {
-  // Dni tygodnia, w które są dostępne konsultacje (1 = poniedziałek, 7 = niedziela)
-  availableDaysOfWeek: number[];
-  
-  // Godziny pracy (w formacie 24h)
-  startTime: TimeSlot;
-  endTime: TimeSlot;
-  
-  // Długość spotkania w minutach
-  meetingDuration: number;
-  
-  // Strefa czasowa (użyj formatu IANA, np. 'Europe/Warsaw')
-  timezone: string;
-  
-  // Dni wykluczone (daty w formacie YYYY-MM-DD)
-  excludedDates: string[];
-  
-  // Minimalny czas przed rezerwacją (w godzinach)
-  minHoursBeforeBooking: number;
-  
-  // Maksymalny czas w przód (w dniach)
-  maxDaysInAdvance: number;
-}
-
-// Domyślna konfiguracja - dostosuj do swoich potrzeb
-export const bookingConfig: BookingConfig = {
-  // Dostępne od poniedziałku do piątku
-  availableDaysOfWeek: [1, 2, 3, 4, 5], // 1=pon, 2=wt, 3=śr, 4=czw, 5=pt
-  
-  // Godziny pracy: 17:00 - 22:00
-  startTime: { hour: 17, minute: 0 },
-  endTime: { hour: 22, minute: 0 },
-  
-  // Spotkanie trwa 30 minut
+export const bookingConfig = {
+  timezone: "Europe/Warsaw",
+  /** 1 = poniedziałek … 5 = piątek */
+  availableDaysOfWeek: [1, 2, 3, 4, 5],
+  firstSlot: { hour: 16, minute: 0 },
+  lastSlot: { hour: 20, minute: 0 },
   meetingDuration: 30,
-  
-  // Strefa czasowa: Warszawa
-  timezone: 'Europe/Warsaw',
-  
-  // Przykładowe dni wykluczone (święta, urlopy)
-  // Dodaj tutaj daty w formacie 'YYYY-MM-DD'
-  excludedDates: [
-    // '2024-12-25', // Święta Bożego Narodzenia
-    // '2025-01-01', // Nowy Rok
-  ],
-  
-  // Rezerwacja możliwa minimum 2 godziny przed terminem
-  minHoursBeforeBooking: 2,
-  
-  // Można zarezerwować maksymalnie 30 dni w przód
+  /** 1 = najwcześniej jutro */
+  minDaysAhead: 1,
   maxDaysInAdvance: 30,
+  /** Dodatkowe dni bez konsultacji, format YYYY-MM-DD (np. urlop). */
+  excludedDates: [] as string[],
 };
 
-/**
- * Zwraca datę YYYY-MM-DD (na podstawie kalendarzowego dnia przekazanej daty).
- */
-function toDateStr(date: Date): string {
-  const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, '0');
-  const day = String(date.getDate()).padStart(2, '0');
-  return `${year}-${month}-${day}`;
+const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+/** Data YYYY-MM-DD w czasie polskim dla podanej chwili. */
+export function warsawDateStr(d: Date = new Date()): string {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: bookingConfig.timezone, year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
 }
 
-/**
- * Tworzy instant (Date) odpowiadający podanej godzinie ściennej w danej strefie czasowej.
- * Dzięki temu godziny są takie same niezależnie od strefy serwera (np. UTC na produkcji).
- */
-function zonedTimeToUtc(dateStr: string, hour: number, minute: number, timeZone: string): Date {
-  const hh = String(hour).padStart(2, '0');
-  const mm = String(minute).padStart(2, '0');
-  // Interpretujemy godzinę ścienną jako UTC, a następnie korygujemy o offset strefy.
-  const naive = new Date(`${dateStr}T${hh}:${mm}:00Z`);
-  const tzTime = new Date(naive.toLocaleString('en-US', { timeZone }));
-  const utcTime = new Date(naive.toLocaleString('en-US', { timeZone: 'UTC' }));
-  const offset = tzTime.getTime() - utcTime.getTime();
-  return new Date(naive.getTime() - offset);
+function addDays(dateStr: string, days: number): string {
+  const d = new Date(`${dateStr}T12:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + days);
+  return d.toISOString().slice(0, 10);
 }
 
-/**
- * Generuje dostępne sloty czasowe dla danego dnia
- */
-export function getAvailableSlotsForDate(date: Date, bookedSlots: Date[]): Date[] {
-  const slots: Date[] = [];
-  const config = bookingConfig;
-
-  // Sprawdź czy dzień jest wykluczony
-  const dateStr = toDateStr(date);
-  if (config.excludedDates.includes(dateStr)) {
-    return [];
-  }
-
-  // Sprawdź czy dzień tygodnia jest dostępny
-  const dayOfWeek = date.getDay() === 0 ? 7 : date.getDay(); // Konwersja: niedziela = 7
-  if (!config.availableDaysOfWeek.includes(dayOfWeek)) {
-    return [];
-  }
-
-  // Utwórz sloty od startTime do endTime (w skonfigurowanej strefie czasowej)
-  let currentSlot = zonedTimeToUtc(dateStr, config.startTime.hour, config.startTime.minute, config.timezone);
-  const endTime = zonedTimeToUtc(dateStr, config.endTime.hour, config.endTime.minute, config.timezone);
-  const stepMs = config.meetingDuration * 60 * 1000;
-
-  while (currentSlot < endTime) {
-    const slotEnd = new Date(currentSlot.getTime() + stepMs);
-
-    // Sprawdź czy slot nie wykracza poza godzinę zakończenia
-    if (slotEnd <= endTime) {
-      // Sprawdź czy slot nie jest już zarezerwowany
-      const isBooked = bookedSlots.some(booked => {
-        const diff = Math.abs(booked.getTime() - currentSlot.getTime());
-        return diff < stepMs; // W tym samym przedziale czasowym
-      });
-
-      if (!isBooked) {
-        slots.push(new Date(currentSlot));
-      }
-    }
-
-    // Przejdź do następnego slotu
-    currentSlot = new Date(currentSlot.getTime() + stepMs);
-  }
-
-  return slots;
+/** Niedziela Wielkanocna (algorytm Meeusa/Jonesa/Butchera). */
+function easterSunday(year: number): string {
+  const a = year % 19;
+  const b = Math.floor(year / 100);
+  const c = year % 100;
+  const d = Math.floor(b / 4);
+  const e = b % 4;
+  const f = Math.floor((b + 8) / 25);
+  const g = Math.floor((b - f + 1) / 3);
+  const h = (19 * a + b - d - g + 15) % 30;
+  const i = Math.floor(c / 4);
+  const k = c % 4;
+  const l = (32 + 2 * e + 2 * i - h - k) % 7;
+  const m = Math.floor((a + 11 * h + 22 * l) / 451);
+  const month = Math.floor((h + l - 7 * m + 114) / 31);
+  const day = ((h + l - 7 * m + 114) % 31) + 1;
+  return `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
 }
 
-/**
- * Sprawdza czy data jest dostępna do rezerwacji
- */
-export function isDateAvailable(date: Date): boolean {
-  const config = bookingConfig;
-  const now = new Date();
-  
-  // Porównaj tylko daty (bez czasu) - żeby przeszłe daty nie były pokazywane
-  const dateOnly = new Date(date.getFullYear(), date.getMonth(), date.getDate());
-  const todayOnly = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  
-  // Sprawdź czy data nie jest w przeszłości
-  if (dateOnly < todayOnly) {
-    return false;
-  }
-  
-  // Sprawdź minimalny czas przed rezerwacją (pełna data z czasem)
-  const minTime = new Date(now.getTime() + config.minHoursBeforeBooking * 60 * 60 * 1000);
-  if (date < minTime) {
-    return false;
-  }
-  
-  // Sprawdź maksymalny czas w przód
-  const maxTime = new Date(now.getTime() + config.maxDaysInAdvance * 24 * 60 * 60 * 1000);
-  if (date > maxTime) {
-    return false;
-  }
-  
-  // Sprawdź wykluczone daty
-  const dateStr = date.toISOString().split('T')[0];
-  if (config.excludedDates.includes(dateStr)) {
-    return false;
-  }
-  
-  // Sprawdź dzień tygodnia
-  const dayOfWeek = date.getDay() === 0 ? 7 : date.getDay();
-  if (!config.availableDaysOfWeek.includes(dayOfWeek)) {
-    return false;
-  }
-  
+/** Polskie święta ustawowo wolne (w tym Wigilia od 2025). */
+function polishHolidays(year: number): Set<string> {
+  const fixed = ["01-01", "01-06", "05-01", "05-03", "08-15", "11-01", "11-11", "12-24", "12-25", "12-26"].map((md) => `${year}-${md}`);
+  const easter = easterSunday(year);
+  return new Set([...fixed, addDays(easter, 1), addDays(easter, 60)]); // poniedziałek wielkanocny, Boże Ciało
+}
+
+/** Czy w dany dzień (YYYY-MM-DD, czas polski) można zarezerwować konsultację. */
+export function isBookableDate(dateStr: string, now: Date = new Date()): boolean {
+  if (!DATE_RE.test(dateStr)) return false;
+  const today = warsawDateStr(now);
+  if (dateStr < addDays(today, bookingConfig.minDaysAhead)) return false;
+  if (dateStr > addDays(today, bookingConfig.maxDaysInAdvance)) return false;
+  const dow = new Date(`${dateStr}T12:00:00Z`).getUTCDay() || 7;
+  if (!bookingConfig.availableDaysOfWeek.includes(dow)) return false;
+  if (bookingConfig.excludedDates.includes(dateStr)) return false;
+  if (polishHolidays(Number(dateStr.slice(0, 4))).has(dateStr)) return false;
   return true;
 }
 
+/** Kolejne dni z możliwością rezerwacji, od jutra. */
+export function getBookableDates(count: number, now: Date = new Date()): string[] {
+  const result: string[] = [];
+  let day = addDays(warsawDateStr(now), bookingConfig.minDaysAhead);
+  const last = addDays(warsawDateStr(now), bookingConfig.maxDaysInAdvance);
+  while (result.length < count && day <= last) {
+    if (isBookableDate(day, now)) result.push(day);
+    day = addDays(day, 1);
+  }
+  return result;
+}
+
+/** Chwila (UTC) odpowiadająca godzinie ściennej w Warszawie w danym dniu. */
+function warsawTime(dateStr: string, hour: number, minute: number): Date {
+  const naive = new Date(`${dateStr}T${String(hour).padStart(2, "0")}:${String(minute).padStart(2, "0")}:00Z`);
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: bookingConfig.timezone,
+    hourCycle: "h23",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+  }).formatToParts(naive);
+  const get = (t: string) => Number(parts.find((p) => p.type === t)?.value);
+  const asIfUtc = Date.UTC(get("year"), get("month") - 1, get("day"), get("hour"), get("minute"));
+  return new Date(naive.getTime() - (asIfUtc - naive.getTime()));
+}
+
+/** Wszystkie sloty w danym dniu (przed odjęciem zajętości z kalendarza). */
+export function getSlotsForDate(dateStr: string, now: Date = new Date()): Date[] {
+  if (!isBookableDate(dateStr, now)) return [];
+  const { firstSlot, lastSlot, meetingDuration } = bookingConfig;
+  const start = warsawTime(dateStr, firstSlot.hour, firstSlot.minute);
+  const last = warsawTime(dateStr, lastSlot.hour, lastSlot.minute);
+  const slots: Date[] = [];
+  for (let t = start.getTime(); t <= last.getTime(); t += meetingDuration * 60_000) slots.push(new Date(t));
+  return slots;
+}
+
+/** Czy slot [start, start+30 min) nachodzi na któryś z zajętych przedziałów. */
+export function overlapsBusy(slot: Date, busy: { start: Date; end: Date }[]): boolean {
+  const end = slot.getTime() + bookingConfig.meetingDuration * 60_000;
+  return busy.some((b) => slot.getTime() < b.end.getTime() && end > b.start.getTime());
+}

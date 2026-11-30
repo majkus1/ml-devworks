@@ -3,43 +3,20 @@
 import { motion } from "framer-motion";
 import { useState, useMemo } from "react";
 import { track } from "@/lib/analytics";
+import { getBookableDates } from "@/lib/bookingConfig";
 
 interface BookingCalendarProps {
   lang?: "pl" | "en";
 }
 
-const AVAILABLE_DAYS = [1, 2, 3, 4, 5]; // poniedziałek-piątek
-const DAYS_TO_SHOW = 21;
+const DAYS_TO_SHOW = 15;
 
-// Ustaw na false, aby ponownie włączyć wybór terminów i rezerwację online.
-const COMING_SOON = true;
-
-function getNextWeekdays(count: number): Date[] {
-  const result: Date[] = [];
-  const now = new Date();
-  let day = new Date(now);
-  day.setHours(0, 0, 0, 0);
-  day.setDate(day.getDate() + 1); // pomiń dzisiaj, zacznij od jutra
-
-  while (result.length < count) {
-    const dow = day.getDay() === 0 ? 7 : day.getDay();
-    if (AVAILABLE_DAYS.includes(dow)) {
-      result.push(new Date(day));
-    }
-    day.setDate(day.getDate() + 1);
-  }
-  return result;
-}
-
-function formatDateKey(d: Date): string {
-  return d.toISOString().split("T")[0];
-}
-
-function formatDateDisplay(d: Date, lang: "pl" | "en"): string {
-  return d.toLocaleDateString(lang === "pl" ? "pl-PL" : "en-GB", {
+function formatDateDisplay(dateStr: string, lang: "pl" | "en"): string {
+  return new Date(`${dateStr}T12:00:00Z`).toLocaleDateString(lang === "pl" ? "pl-PL" : "en-GB", {
     weekday: "short",
     day: "numeric",
     month: "short",
+    timeZone: "Europe/Warsaw",
   });
 }
 
@@ -63,35 +40,38 @@ export default function BookingCalendar({ lang = "pl" }: BookingCalendarProps) {
   const [submitStatus, setSubmitStatus] = useState<"idle" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState("");
 
-  const weekdays = useMemo(() => getNextWeekdays(DAYS_TO_SHOW), []);
+  const days = useMemo(() => getBookableDates(DAYS_TO_SHOW), []);
+  const [slotsError, setSlotsError] = useState(false);
 
   const content = {
     pl: {
       title: "Zarezerwuj bezpłatną konsultację (30 min)",
-      subtitle: "Wybierz dogodny termin i umów bezpłatne 30-minutowe spotkanie online.",
-      comingSoon: "Wkrótce udostępnię terminy rezerwacji online. W międzyczasie napisz do mnie przez formularz powyżej - odpowiem i zaproponuję dogodny termin.",
+      subtitle: "Pon–pt od 16:00, najwcześniej na jutro. Po rezerwacji dostaniesz potwierdzenie mailem, a link do Google Meet przed spotkaniem.",
+      slotsError: "Nie udało się pobrać terminów. Spróbuj za chwilę albo napisz przez formularz powyżej.",
+      slotTaken: "Ten termin został właśnie zajęty. Wybierz inną godzinę.",
       pickDate: "Wybierz dzień",
       pickTime: "Wybierz godzinę",
-      noSlots: "Brak dostępnych terminów tego dnia.",
+      noSlots: "Ten dzień jest już zajęty. Wybierz inny.",
       yourEmail: "Twój email",
       yourName: "Imię (opcjonalnie)",
       book: "Zarezerwuj",
       submitting: "Rezerwowanie...",
-      success: "Rezerwacja potwierdzona! Wysłaliśmy potwierdzenie na email.",
+      success: "Rezerwacja potwierdzona. Potwierdzenie wysłałem na Twój email.",
       error: "Wystąpił błąd. Spróbuj ponownie.",
     },
     en: {
       title: "Book a free consultation (30 min)",
-      subtitle: "Choose a convenient time and schedule a free 30-minute online meeting.",
-      comingSoon: "Online booking slots will be available soon. In the meantime, send me a message using the form above — I will get back to you and arrange a convenient time.",
+      subtitle: "Mon–Fri from 4:00 pm (Polish time), from tomorrow onwards. You'll get a confirmation by email and a Google Meet link before the call.",
+      slotsError: "Couldn't load available times. Try again in a moment or use the form above.",
+      slotTaken: "This slot was just taken. Please pick another time.",
       pickDate: "Pick a day",
       pickTime: "Pick a time",
-      noSlots: "No available slots for this day.",
+      noSlots: "This day is fully booked. Please pick another.",
       yourEmail: "Your email",
       yourName: "Name (optional)",
       book: "Book",
       submitting: "Booking...",
-      success: "Booking confirmed! We've sent a confirmation to your email.",
+      success: "Booking confirmed. I've sent a confirmation to your email.",
       error: "An error occurred. Please try again.",
     },
   };
@@ -102,16 +82,17 @@ export default function BookingCalendar({ lang = "pl" }: BookingCalendarProps) {
     setLoadingSlots(true);
     setSlots([]);
     setSelectedSlot(null);
+    setSlotsError(false);
     try {
-      const res = await fetch(`/api/booking/availability?date=${dateStr}`);
+      const res = await fetch(`/api/booking/availability?date=${dateStr}`, { cache: "no-store" });
       const data = await res.json();
-      if (res.ok && data.availableSlots) {
+      if (res.ok && Array.isArray(data.availableSlots)) {
         setSlots(data.availableSlots);
       } else {
-        setSlots([]);
+        setSlotsError(true);
       }
     } catch {
-      setSlots([]);
+      setSlotsError(true);
     } finally {
       setLoadingSlots(false);
     }
@@ -148,6 +129,12 @@ export default function BookingCalendar({ lang = "pl" }: BookingCalendarProps) {
           datetime: selectedSlot,
         }),
       });
+      if (res.status === 409 && selectedDate) {
+        setSubmitStatus("error");
+        setErrorMessage(t.slotTaken);
+        fetchSlots(selectedDate);
+        return;
+      }
       const data = await res.json();
       if (res.ok && data.success) {
         setSubmitStatus("success");
@@ -159,7 +146,7 @@ export default function BookingCalendar({ lang = "pl" }: BookingCalendarProps) {
         setName("");
       } else {
         setSubmitStatus("error");
-        setErrorMessage(data.error || t.error);
+        setErrorMessage(t.error);
       }
     } catch {
       setSubmitStatus("error");
@@ -193,18 +180,10 @@ export default function BookingCalendar({ lang = "pl" }: BookingCalendarProps) {
           {t.title}
         </h3>
         <p className="text-base text-muted text-left mb-6" style={{ fontSize: "16px" }}>
-          {COMING_SOON ? t.comingSoon : t.subtitle}
+          {t.subtitle}
         </p>
 
-        {COMING_SOON ? (
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary/10 border border-primary/30 text-primary font-medium">
-            <span className="relative flex h-2.5 w-2.5">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75" />
-              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-primary" />
-            </span>
-            {lang === "pl" ? "Terminy dostępne wkrótce" : "Slots available soon"}
-          </div>
-        ) : submitStatus === "success" ? (
+        {submitStatus === "success" ? (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -223,8 +202,7 @@ export default function BookingCalendar({ lang = "pl" }: BookingCalendarProps) {
           <>
             <p className="text-sm font-medium text-muted mb-3">{t.pickDate}</p>
             <div className="flex flex-wrap gap-2 mb-6">
-              {weekdays.map((d) => {
-                const key = formatDateKey(d);
+              {days.map((key) => {
                 const isSelected = selectedDate === key;
                 return (
                   <button
@@ -237,7 +215,7 @@ export default function BookingCalendar({ lang = "pl" }: BookingCalendarProps) {
                         : "bg-background/50 border border-primary/30 text-ink hover:border-primary"
                     }`}
                   >
-                    {formatDateDisplay(d, lang)}
+                    {formatDateDisplay(key, lang)}
                   </button>
                 );
               })}
@@ -248,6 +226,8 @@ export default function BookingCalendar({ lang = "pl" }: BookingCalendarProps) {
                 <p className="text-sm font-medium text-muted mb-3">{t.pickTime}</p>
                 {loadingSlots ? (
                   <p className="text-muted mb-6">{lang === "pl" ? "Ładowanie..." : "Loading..."}</p>
+                ) : slotsError ? (
+                  <p className="text-muted mb-6">{t.slotsError}</p>
                 ) : slots.length === 0 ? (
                   <p className="text-muted mb-6">{t.noSlots}</p>
                 ) : (

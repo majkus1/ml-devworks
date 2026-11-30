@@ -1,153 +1,76 @@
 import { NextRequest, NextResponse } from "next/server";
-import { createServerClient } from "@/lib/supabase";
-import { createCalendarEvent } from "@/lib/googleCalendar";
-import { bookingConfig } from "@/lib/bookingConfig";
+import { createCalendarEvent, getBusyIntervals } from "@/lib/googleCalendar";
+import { bookingConfig, getSlotsForDate, overlapsBusy, warsawDateStr } from "@/lib/bookingConfig";
 import nodemailer from "nodemailer";
 
+/**
+ * Rezerwacja bezpłatnej konsultacji. Kalendarz Google jest jedynym źródłem prawdy:
+ * termin musi być jednym ze slotów dnia (pon–pt 16:00–20:00, najwcześniej jutro) i nie może kolidować z niczym w kalendarzu.
+ */
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
-    const { email, name, datetime } = body;
+    const email = typeof body.email === "string" ? body.email.trim() : "";
+    const name = typeof body.name === "string" ? body.name.replace(/[<>&"']/g, "").trim().slice(0, 80) || null : null;
+    const datetime = typeof body.datetime === "string" ? body.datetime : "";
 
-    // Walidacja
     if (!email || !datetime) {
-      return NextResponse.json(
-        { error: "Email and datetime are required" },
-        { status: 400 }
-      );
+      return NextResponse.json({ error: "missing_fields" }, { status: 400 });
+    }
+    if (!/^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/.test(email) || email.length > 200) {
+      return NextResponse.json({ error: "invalid_email" }, { status: 400 });
     }
 
-    // Sprawdź format emaila
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(email)) {
-      return NextResponse.json(
-        { error: "Invalid email format" },
-        { status: 400 }
-      );
-    }
-
-    // Sprawdź format daty
     const bookingDate = new Date(datetime);
     if (isNaN(bookingDate.getTime())) {
-      return NextResponse.json(
-        { error: "Invalid datetime format" },
-        { status: 400 }
-      );
+      return NextResponse.json({ error: "invalid_datetime" }, { status: 400 });
     }
 
-    // Sprawdź czy data jest dostępna
-    const now = new Date();
-    const minTime = new Date(now.getTime() + bookingConfig.minHoursBeforeBooking * 60 * 60 * 1000);
-    if (bookingDate < minTime) {
-      return NextResponse.json(
-        { error: `Booking must be at least ${bookingConfig.minHoursBeforeBooking} hours in advance` },
-        { status: 400 }
-      );
+    // Termin musi być dokładnie jednym z dozwolonych slotów (w tym: nie dziś, pon–pt, 16:00–20:00).
+    const daySlots = getSlotsForDate(warsawDateStr(bookingDate));
+    if (!daySlots.some((slot) => slot.getTime() === bookingDate.getTime())) {
+      return NextResponse.json({ error: "slot_not_allowed" }, { status: 400 });
     }
 
-    const supabase = createServerClient();
+    const endTime = new Date(bookingDate.getTime() + bookingConfig.meetingDuration * 60_000);
 
-    // Sprawdź czy slot nie jest już zarezerwowany
-    const startCheck = new Date(bookingDate);
-    startCheck.setMinutes(startCheck.getMinutes() - bookingConfig.meetingDuration);
-    const endCheck = new Date(bookingDate);
-    endCheck.setMinutes(endCheck.getMinutes() + bookingConfig.meetingDuration);
-
-    const { data: existingBookings } = await supabase
-      .from("bookings")
-      .select("id")
-      .gte("datetime", startCheck.toISOString())
-      .lte("datetime", endCheck.toISOString())
-      .eq("cancelled", false);
-
-    if (existingBookings && existingBookings.length > 0) {
-      return NextResponse.json(
-        { error: "This time slot is already booked" },
-        { status: 409 }
-      );
+    // Ponowne sprawdzenie zajętości tuż przed zapisem.
+    try {
+      const busy = await getBusyIntervals(bookingDate, endTime);
+      if (overlapsBusy(bookingDate, busy)) {
+        return NextResponse.json({ error: "slot_taken" }, { status: 409 });
+      }
+    } catch (error) {
+      console.error("Free/busy check failed:", error);
+      return NextResponse.json({ error: "calendar_unavailable" }, { status: 503 });
     }
 
-    // Oblicz czas zakończenia
-    const endTime = new Date(bookingDate);
-    endTime.setMinutes(endTime.getMinutes() + bookingConfig.meetingDuration);
-
-    // Utwórz wydarzenie w Google Calendar
-    const summary = name
-      ? `Konsultacja z ${name} (${email})`
-      : `Konsultacja z ${email}`;
-    const description = `Konsultacja z klientem.\nEmail: ${email}${name ? `\nImię: ${name}` : ""}`;
+    const summary = name ? `Konsultacja z ${name} (${email})` : `Konsultacja z ${email}`;
+    const description = `Bezpłatna konsultacja (30 min) zarezerwowana przez stronę.\nEmail: ${email}${name ? `\nImię: ${name}` : ""}`;
 
     let eventId: string;
-
     try {
-      const calendarResult = await createCalendarEvent(
-        summary,
-        description,
-        bookingDate,
-        endTime,
-        email
-      );
-      eventId = calendarResult.eventId;
+      ({ eventId } = await createCalendarEvent(summary, description, bookingDate, endTime, email));
     } catch (error) {
       console.error("Error creating calendar event:", error);
-      return NextResponse.json(
-        { error: "Failed to create calendar event" },
-        { status: 500 }
-      );
+      return NextResponse.json({ error: "calendar_unavailable" }, { status: 503 });
     }
 
-    // Zapisz rezerwację w bazie danych
-    const { data: booking, error: dbError } = await supabase
-      .from("bookings")
-      .insert({
-        email,
-        name: name || null,
-        datetime: bookingDate.toISOString(),
-        google_event_id: eventId,
-        meet_link: null, // Google Meet będzie dodawany ręcznie
-        cancelled: false,
-      })
-      .select()
-      .single();
-
-    if (dbError || !booking) {
-      console.error("Error saving booking:", dbError);
-      // TODO: Można by tu spróbować usunąć wydarzenie z kalendarza, ale to opcjonalne
-      return NextResponse.json(
-        { error: "Failed to save booking" },
-        { status: 500 }
-      );
-    }
-
-    // Wyślij email z potwierdzeniem do klienta
     try {
       await sendConfirmationEmail(email, name, bookingDate);
     } catch (emailError) {
       console.error("Error sending confirmation email:", emailError);
-      // Nie przerywamy procesu - rezerwacja została już utworzona
     }
-
-    // Wyślij powiadomienie do właściciela
     try {
       await sendOwnerNotificationEmail(email, name, bookingDate);
     } catch (emailError) {
       console.error("Error sending owner notification email:", emailError);
-      // Nie przerywamy procesu - rezerwacja została już utworzona
     }
 
-    return NextResponse.json({
-      success: true,
-      booking: {
-        id: booking.id,
-        datetime: booking.datetime,
-      },
-    });
+    return NextResponse.json({ success: true, booking: { id: eventId, datetime: bookingDate.toISOString() } });
   } catch (error) {
     console.error("Booking error:", error);
-    return NextResponse.json(
-      { error: "Internal server error" },
-      { status: 500 }
-    );
+    return NextResponse.json({ error: "server_error" }, { status: 500 });
   }
 }
 
