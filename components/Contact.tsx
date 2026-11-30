@@ -81,7 +81,7 @@ export default function Contact({ lang = "pl", compact = false }: ContactProps) 
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({ ...formData, lang }),
       });
 
       if (response.ok) {
