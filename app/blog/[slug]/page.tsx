@@ -52,20 +52,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       modifiedTime: post.dateModified ?? post.publishedAt,
       locale: "pl_PL",
       siteName: "ML DevWorks",
-      images: [
-        {
-          url: post.image ? (post.image.startsWith("http") ? post.image : `${baseUrl}${post.image}`) : `${baseUrl}/ogimg.png`,
-          width: 1200,
-          height: 630,
-          alt: post.title.pl,
-        },
-      ],
     },
     twitter: {
       card: "summary_large_image",
       title: post.metaTitle?.pl ?? post.title.pl,
       description: post.excerpt.pl,
-      images: [post.image ? (post.image.startsWith("http") ? post.image : `${baseUrl}${post.image}`) : `${baseUrl}/ogimg.png`],
     },
     robots: { index: true, follow: true },
   };
@@ -93,7 +84,7 @@ function ArticleSchema({ post, slug }: { post: BlogPost; slug: string }) {
     description: post.excerpt.pl,
     datePublished: post.publishedAt,
     dateModified: post.dateModified ?? post.publishedAt,
-    image: { "@type": "ImageObject", url: post.image ? (post.image.startsWith("http") ? post.image : `${baseUrl}${post.image}`) : `${baseUrl}/ogimg.png`, width: 1200, height: 630 },
+    image: { "@type": "ImageObject", url: `${baseUrl}/blog/${slug}/opengraph-image`, width: 1200, height: 630 },
     author: {
       "@type": "Person",
       "@id": `${baseUrl}/#person`,

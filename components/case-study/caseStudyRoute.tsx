@@ -6,7 +6,6 @@ import StructuredData from "@/components/StructuredData";
 import CaseStudyPage from "@/components/case-study/CaseStudyPage";
 import CaseStudiesIndex from "@/components/case-study/CaseStudiesIndex";
 import { caseStudies, caseStudyHref, getCaseStudy } from "@/lib/case-studies";
-import { projects } from "@/lib/projects";
 import { LINKEDIN_URL } from "@/lib/profile";
 import type { SiteLang } from "@/lib/services";
 
@@ -21,8 +20,6 @@ export function caseStudyMetadata(slug: string, lang: SiteLang): Metadata {
   const item = getCaseStudy(slug, lang);
   if (!item) return { title: lang === "pl" ? "Nie znaleziono" : "Not found" };
   const url = `${BASE}${caseStudyHref(item, lang)}`;
-  const project = item.projectId ? projects.find((p) => p.id === item.projectId) : undefined;
-  const image = project?.images?.[0] ? `${BASE}${project.images[0]}` : `${BASE}/ogimg.png`;
   return {
     title: item.metaTitle[lang],
     description: item.metaDescription[lang],
@@ -36,9 +33,8 @@ export function caseStudyMetadata(slug: string, lang: SiteLang): Metadata {
       url,
       type: "article",
       locale: lang === "pl" ? "pl_PL" : "en_GB",
-      images: [{ url: image, width: 1600, height: 1000, alt: item.name[lang] }],
     },
-    twitter: { card: "summary_large_image", title: item.metaTitle[lang], description: item.metaDescription[lang], images: [image] },
+    twitter: { card: "summary_large_image", title: item.metaTitle[lang], description: item.metaDescription[lang] },
   };
 }
 
