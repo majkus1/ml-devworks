@@ -38,6 +38,7 @@ export default function BookingCalendar({ lang = "pl" }: BookingCalendarProps) {
   const [name, setName] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<"idle" | "success" | "error">("idle");
+  const [emailSent, setEmailSent] = useState(true);
   const [errorMessage, setErrorMessage] = useState("");
 
   const days = useMemo(() => getBookableDates(DAYS_TO_SHOW), []);
@@ -57,6 +58,7 @@ export default function BookingCalendar({ lang = "pl" }: BookingCalendarProps) {
       book: "Zarezerwuj",
       submitting: "Rezerwowanie...",
       success: "Rezerwacja potwierdzona. Potwierdzenie wysłałem na Twój email.",
+      successNoEmail: "Rezerwacja zapisana w moim kalendarzu. Odezwę się mailem z linkiem do spotkania.",
       error: "Wystąpił błąd. Spróbuj ponownie.",
     },
     en: {
@@ -72,6 +74,7 @@ export default function BookingCalendar({ lang = "pl" }: BookingCalendarProps) {
       book: "Book",
       submitting: "Booking...",
       success: "Booking confirmed. I've sent a confirmation to your email.",
+      successNoEmail: "Booking saved in my calendar. I'll email you the meeting link.",
       error: "An error occurred. Please try again.",
     },
   };
@@ -137,6 +140,7 @@ export default function BookingCalendar({ lang = "pl" }: BookingCalendarProps) {
       }
       const data = await res.json();
       if (res.ok && data.success) {
+        setEmailSent(data.emailSent !== false);
         setSubmitStatus("success");
         track("booking", { form: "booking_calendar" });
         setSelectedDate(null);
@@ -189,7 +193,7 @@ export default function BookingCalendar({ lang = "pl" }: BookingCalendarProps) {
             animate={{ opacity: 1 }}
             className="p-6 bg-primary/20 border border-primary rounded-xl"
           >
-            <p className="text-primary font-semibold text-lg mb-4">{t.success}</p>
+            <p className="text-primary font-semibold text-lg mb-4">{emailSent ? t.success : t.successNoEmail}</p>
             <button
               type="button"
               onClick={resetFlow}

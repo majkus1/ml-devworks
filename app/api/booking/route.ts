@@ -56,9 +56,11 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "calendar_unavailable" }, { status: 503 });
     }
 
+    let emailSent = true;
     try {
       await sendConfirmationEmail(email, name, bookingDate);
     } catch (emailError) {
+      emailSent = false;
       console.error("Error sending confirmation email:", emailError);
     }
     try {
@@ -67,7 +69,7 @@ export async function POST(request: NextRequest) {
       console.error("Error sending owner notification email:", emailError);
     }
 
-    return NextResponse.json({ success: true, booking: { id: eventId, datetime: bookingDate.toISOString() } });
+    return NextResponse.json({ success: true, emailSent, booking: { id: eventId, datetime: bookingDate.toISOString() } });
   } catch (error) {
     console.error("Booking error:", error);
     return NextResponse.json({ error: "server_error" }, { status: 500 });
