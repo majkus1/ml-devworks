@@ -6,6 +6,7 @@ import Image from "next/image";
 import BookingCalendar from "./BookingCalendar";
 import { LinkedInIcon } from "@/components/ui/icons";
 import { LINKEDIN_URL } from "@/lib/profile";
+import { track } from "@/lib/analytics";
 
 interface ContactProps {
   lang?: "pl" | "en";
@@ -85,6 +86,7 @@ export default function Contact({ lang = "pl", compact = false }: ContactProps) 
 
       if (response.ok) {
         setSubmitStatus("success");
+        track("generate_lead", { form: "contact", lang, has_budget: Boolean(formData.budget.trim()) });
         setFormData({ email: "", description: "", budget: "" });
       } else {
         setSubmitStatus("error");

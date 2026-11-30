@@ -77,7 +77,7 @@ export default function BlogPostLayout({ lang, post, content, related }: BlogPos
         </header>
 
         <div className="container-site pb-6">
-          <div className="prose-site mx-auto max-w-3xl [&_a]:text-primary [&_a]:underline-offset-4 hover:[&_a]:text-primary-light [&_a]:underline [&_h2]:mt-2 [&_h2]:font-display [&_h2]:tracking-tight [&_strong]:text-ink">
+          <div className="prose-site mx-auto max-w-3xl [&_p]:max-w-[60ch] [&_li]:max-w-[60ch] [&_a]:text-primary [&_a]:underline-offset-4 hover:[&_a]:text-primary-light [&_a]:underline [&_h2]:mt-2 [&_h2]:font-display [&_h2]:tracking-tight [&_strong]:text-ink">
             {content ?? <p>{post.excerpt[lang]}</p>}
           </div>
 

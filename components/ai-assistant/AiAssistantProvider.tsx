@@ -3,6 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import type { SiteLang } from "@/lib/services";
+import { track as trackEvent } from "@/lib/analytics";
 import { AI_ASSISTANT_LIMITS, type ChatMessage } from "@/lib/ai-assistant/types";
 
 const STORAGE_KEY = "mld-ai-assistant-v1";
@@ -47,11 +48,6 @@ function createId() {
   return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
 }
 
-function trackEvent(event: string, payload: Record<string, unknown> = {}) {
-  if (typeof window === "undefined") return;
-  const dataLayer = (window as unknown as { dataLayer?: unknown[] }).dataLayer;
-  if (Array.isArray(dataLayer)) dataLayer.push({ event, ...payload });
-}
 
 function readStorage(): StoredState | null {
   try {

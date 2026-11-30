@@ -3,6 +3,7 @@ import { IBM_Plex_Mono, IBM_Plex_Sans, Schibsted_Grotesk } from "next/font/googl
 import Script from "next/script";
 import CookieBanner from "@/components/CookieBanner";
 import HashNavigationHandler from "@/components/HashNavigationHandler";
+import ContactClickTracker from "@/components/analytics/ContactClickTracker";
 import { AiAssistantProvider } from "@/components/ai-assistant/AiAssistantProvider";
 import AiAssistantFloating from "@/components/ai-assistant/AiAssistantFloating";
 import { isAiAssistantEnabled } from "@/lib/ai-assistant/openai";
@@ -175,6 +176,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <AiAssistantProvider enabled={aiAssistantEnabled}>
           {children}
           <HashNavigationHandler />
+          <ContactClickTracker />
           <CookieBanner />
           <AiAssistantFloating />
         </AiAssistantProvider>

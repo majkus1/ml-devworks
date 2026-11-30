@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { useState, useMemo } from "react";
+import { track } from "@/lib/analytics";
 
 interface BookingCalendarProps {
   lang?: "pl" | "en";
@@ -150,6 +151,7 @@ export default function BookingCalendar({ lang = "pl" }: BookingCalendarProps) {
       const data = await res.json();
       if (res.ok && data.success) {
         setSubmitStatus("success");
+        track("booking", { form: "booking_calendar" });
         setSelectedDate(null);
         setSelectedSlot(null);
         setSlots([]);

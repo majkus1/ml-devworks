@@ -1,4 +1,5 @@
 import Link from "next/link";
+import RoiCalculator from "@/components/tools/RoiCalculator";
 
 interface Props {
   lang: "pl" | "en";
@@ -14,6 +15,8 @@ export default function AutomatyzacjaProcesowAIContent({ lang }: Props) {
           ? "Automatyzacja procesów z AI opłaca się wtedy, gdy firma regularnie wykonuje powtarzalne zadania, które zabierają czas zespołu i spowalniają obsługę klienta. Dobrze zaprojektowana automatyzacja nie zastępuje ludzi - usuwa powtarzalną pracę, dzięki czemu zespół może skupić się na sprzedaży, jakości i rozwoju."
           : "AI process automation becomes profitable when your company performs repetitive tasks that consume team time and slow down customer service. Well-designed automation does not replace people - it removes repetitive work so your team can focus on sales, quality, and growth."}
       </p>
+
+      <RoiCalculator lang={lang} />
 
       <section>
         <h2 className="text-2xl font-bold text-ink mb-4">

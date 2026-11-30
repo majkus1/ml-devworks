@@ -6,6 +6,7 @@ import FaqAccordion from "@/components/ui/FaqAccordion";
 import PageHero from "@/components/ui/PageHero";
 import ProcessSteps from "@/components/ui/ProcessSteps";
 import CtaBand from "@/components/ui/CtaBand";
+import RoiCalculator from "@/components/tools/RoiCalculator";
 import { ArrowRightIcon, CheckIcon, DocIcon } from "@/components/ui/icons";
 import { serviceDetails, type ServiceDetailId } from "@/lib/service-details";
 import { serviceItems } from "@/lib/services";
@@ -269,6 +270,12 @@ export default function ServiceLanding({ serviceId, lang, children }: { serviceI
         moreLabel={isPl ? "Zobacz więcej" : "Learn more"}
       />
       {children}
+      {/* Kalkulator opłacalności na stronie automatyzacji: odpowiada na pytanie „czy to się zwróci” przed kontaktem. */}
+      {serviceId === "automation-ai" && (
+        <Section id="kalkulator" spacing="tight">
+          <RoiCalculator lang={lang} />
+        </Section>
+      )}
       <ProcessSteps lang={lang} tone="default" />
       <ServiceFaq serviceId={serviceId} lang={lang} />
       <CtaBand lang={lang} />

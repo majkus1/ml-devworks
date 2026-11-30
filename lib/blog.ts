@@ -192,7 +192,7 @@ export const blogPosts: BlogPost[] = [
       en: "How Much Does Sales Process Automation Cost? 2026 Pricing",
     },
     metaTitle: {
-      pl: "Ile kosztuje automatyzacja procesu sprzedażowego? Cennik",
+      pl: "Ile kosztuje automatyzacja procesu sprzedaży? Od 2500 zł",
       en: "Sales Process Automation Cost: 2026 Pricing",
     },
     excerpt: {
@@ -200,7 +200,7 @@ export const blogPosts: BlogPost[] = [
       en: "From PLN 2,500 net for enquiries straight to the CRM, PLN 6,000–12,000 for AI lead qualification and follow-ups. Pricing, timelines, and payback.",
     },
     publishedAt: "2026-10-24",
-    dateModified: "2026-10-24",
+    dateModified: "2026-11-30",
     readingTime: { pl: "6 min", en: "6 min" },
     keywords: {
       pl: [
@@ -652,15 +652,15 @@ export const blogPosts: BlogPost[] = [
       en: "How Much Does Business Process Automation Cost? Costs, Examples and ROI",
     },
     metaTitle: {
-      pl: "Ile kosztuje automatyzacja procesów? Cennik 2026 i ROI",
-      en: "Business Process Automation Cost and ROI",
+      pl: "Koszt automatyzacji procesów i ROI: cennik + kalkulator",
+      en: "Process Automation Cost and ROI: Pricing + Calculator",
     },
     excerpt: {
-      pl: "Prosta automatyzacja od 2 500 zł netto, integracje wielu systemów 8 000–18 000 zł. Widełki cen, co wpływa na koszt i jak policzyć ROI przed wdrożeniem.",
-      en: "What business process automation costs, including sales process automation: price ranges, cost drivers, an example calculation and how to estimate ROI.",
+      pl: "Prosta automatyzacja od 2 500 zł netto, integracje 8 000–18 000 zł. Kalkulator zwrotu, przykładowe wyliczenie ROI i co wpływa na koszt wdrożenia.",
+      en: "Simple automation from PLN 2,500 net, integrations PLN 8,000–18,000. A payback calculator, an example ROI calculation, and what drives the cost.",
     },
     publishedAt: "2026-07-06",
-    dateModified: "2026-10-24",
+    dateModified: "2026-11-30",
     readingTime: { pl: "10 min", en: "10 min" },
     keywords: {
       pl: [
@@ -1160,19 +1160,19 @@ export const blogPosts: BlogPost[] = [
     slug: "kiedy-firmie-oplaca-sie-automatyzacja-procesow-z-ai",
     slugEn: "when-ai-process-automation-is-worth-it-for-business",
     title: {
-      pl: "Czy automatyzacja AI opłaca się małej firmie? Kiedy tak, a kiedy nie",
+      pl: "Czy automatyzacja AI opłaca się małej firmie? Kalkulator i odpowiedź",
       en: "Is AI Process Automation Worth It for a Small Business?",
     },
     metaTitle: {
-      pl: "Czy automatyzacja AI opłaca się małej firmie?",
-      en: "Is AI Automation Worth It for a Small Business?",
+      pl: "Czy automatyzacja AI opłaca się małej firmie? [Kalkulator]",
+      en: "Is AI Automation Worth It for a Small Business? [Calculator]",
     },
     excerpt: {
-      pl: "Kiedy automatyzacja z AI daje zwrot, które procesy wybrać najpierw i jak policzyć wpływ na koszty oraz czas zespołu.",
-      en: "When AI automation delivers ROI, which workflows to automate first, and how to estimate impact on cost and team time.",
+      pl: "Policz w kalkulatorze, po ilu miesiącach zwróci się automatyzacja w Twojej firmie. Plus: które procesy zwracają się najszybciej, a kiedy to się nie opłaca.",
+      en: "Use the calculator to see how many months automation takes to pay back in your company. Plus: which processes pay back fastest and when it isn't worth it.",
     },
     publishedAt: "2026-03-11",
-    dateModified: "2026-10-24",
+    dateModified: "2026-11-30",
     readingTime: { pl: "9 min", en: "9 min" },
     keywords: {
       pl: [

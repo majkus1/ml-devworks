@@ -1,4 +1,5 @@
 import Link from "next/link";
+import RoiCalculator from "@/components/tools/RoiCalculator";
 
 interface Props {
   lang: "pl" | "en";
@@ -14,6 +15,8 @@ export default function KosztAutomatyzacjiROIContent({ lang }: Props) {
           ? "Automatyzacja procesów w firmie nie powinna zaczynać się od wyboru narzędzia. Najpierw trzeba policzyć, który proces kosztuje najwięcej czasu, generuje błędy albo blokuje sprzedaż. Dopiero wtedy koszt wdrożenia można porównać z realnym zwrotem."
           : "Business process automation should not start with choosing a tool. First, identify which workflow consumes the most time, creates errors, or blocks sales. Only then can implementation cost be compared with real return."}
       </p>
+
+      <RoiCalculator lang={lang} />
 
       <section>
         <h2 className="text-2xl font-bold text-ink mb-4">

@@ -18,7 +18,7 @@ export default function FaqAccordion({ items, openFirst = true }: FaqAccordionPr
               <PlusIcon size={16} />
             </span>
           </summary>
-          <p className="px-6 pb-6 text-[0.98rem] leading-relaxed text-muted md:px-7">{item.a}</p>
+          <p className="max-w-[68ch] px-6 pb-6 text-[0.98rem] leading-relaxed text-muted md:px-7">{item.a}</p>
         </details>
       ))}
     </div>
