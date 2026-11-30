@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { createCalendarEvent, getBusyIntervals } from "@/lib/googleCalendar";
 import { bookingConfig, getSlotsForDate, overlapsBusy, warsawDateStr } from "@/lib/bookingConfig";
 import nodemailer from "nodemailer";
+import { bookingConfirmationEmail } from "@/lib/emails/bookingConfirmation";
 
 /**
  * Rezerwacja bezpłatnej konsultacji. Kalendarz Google jest jedynym źródłem prawdy:
@@ -13,6 +14,7 @@ export async function POST(request: NextRequest) {
     const email = typeof body.email === "string" ? body.email.trim() : "";
     const name = typeof body.name === "string" ? body.name.replace(/[<>&"']/g, "").trim().slice(0, 80) || null : null;
     const datetime = typeof body.datetime === "string" ? body.datetime : "";
+    const lang: "pl" | "en" = body.lang === "en" ? "en" : "pl";
 
     if (!email || !datetime) {
       return NextResponse.json({ error: "missing_fields" }, { status: 400 });
@@ -58,7 +60,7 @@ export async function POST(request: NextRequest) {
 
     let emailSent = true;
     try {
-      await sendConfirmationEmail(email, name, bookingDate);
+      await sendConfirmationEmail(email, name, bookingDate, endTime, eventId, lang);
     } catch (emailError) {
       emailSent = false;
       console.error("Error sending confirmation email:", emailError);
@@ -79,11 +81,13 @@ export async function POST(request: NextRequest) {
 async function sendConfirmationEmail(
   email: string,
   name: string | null,
-  datetime: Date
+  start: Date,
+  end: Date,
+  eventId: string,
+  lang: "pl" | "en",
 ) {
   const gmailEmail = process.env.GMAIL_EMAIL;
   const gmailPassword = process.env.GMAIL_PASSWORD;
-
   if (!gmailEmail || !gmailPassword) {
     throw new Error("Email service not configured");
   }
@@ -92,68 +96,18 @@ async function sendConfirmationEmail(
     host: "smtp.gmail.com",
     port: 587,
     secure: false,
-    auth: {
-      user: gmailEmail,
-      pass: gmailPassword,
-    },
+    auth: { user: gmailEmail, pass: gmailPassword },
   });
 
-  const formattedDate = new Intl.DateTimeFormat("pl-PL", {
-    weekday: "long",
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-    timeZone: "Europe/Warsaw",
-  }).format(datetime);
-
-  const mailOptions = {
-    from: `"ML DevWorks" <${gmailEmail}>`,
+  const mail = bookingConfirmationEmail({ name, email, start, end, eventId, lang });
+  await transporter.sendMail({
+    from: `"Michał Lipka | ML DevWorks" <${gmailEmail}>`,
     to: email,
-    subject: "Potwierdzenie rezerwacji konsultacji - ML DevWorks",
-    html: `
-      <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-        <h2 style="color: #00ff88; border-bottom: 2px solid #00ff88; padding-bottom: 10px;">
-          Potwierdzenie rezerwacji konsultacji
-        </h2>
-        
-        <p>Witaj${name ? ` ${name}` : ""}!</p>
-        
-        <p>Twoja rezerwacja konsultacji została potwierdzona.</p>
-        
-        <div style="background-color: #f5f5f5; padding: 20px; border-radius: 5px; margin: 20px 0;">
-          <p style="margin: 10px 0;"><strong>Data i godzina:</strong> ${formattedDate}</p>
-        </div>
-        
-        <div style="margin-top: 20px; padding: 15px; background-color: #e3f2fd; border-left: 4px solid #2196f3; border-radius: 5px;">
-          <p style="margin: 0;"><strong>Link do spotkania Google Meet:</strong></p>
-          <p style="margin: 10px 0 0 0;">Wkrótce wyślemy Ci link do spotkania Google Meet na ten adres email.</p>
-        </div>
-        
-        <p style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #ddd; color: #666; font-size: 12px;">
-          Jeśli masz pytania, skontaktuj się ze mną: office@ml-devworks.com
-        </p>
-      </div>
-    `,
-    text: `
-Potwierdzenie rezerwacji konsultacji - ML DevWorks
-
-Witaj${name ? ` ${name}` : ""}!
-
-Twoja rezerwacja konsultacji została potwierdzona.
-
-Data i godzina: ${formattedDate}
-
-Link do spotkania Google Meet:
-Wkrótce wyślemy Ci link do spotkania Google Meet na ten adres email.
-
----
-Jeśli masz pytania, skontaktuj się ze mną: office@ml-devworks.com
-    `,
-  };
-
-  await transporter.sendMail(mailOptions);
+    subject: mail.subject,
+    html: mail.html,
+    text: mail.text,
+    attachments: [{ filename: mail.icsFilename, content: mail.ics, contentType: "text/calendar; charset=utf-8; method=PUBLISH" }],
+  });
 }
 
 async function sendOwnerNotificationEmail(

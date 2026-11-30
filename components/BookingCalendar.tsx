@@ -130,6 +130,7 @@ export default function BookingCalendar({ lang = "pl" }: BookingCalendarProps) {
           email: email.trim(),
           name: name.trim() || undefined,
           datetime: selectedSlot,
+          lang,
         }),
       });
       if (res.status === 409 && selectedDate) {
