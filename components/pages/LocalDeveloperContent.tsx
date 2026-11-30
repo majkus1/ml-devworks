@@ -6,7 +6,30 @@ import AboutIntro from "@/components/AboutIntro";
 import PricingSection from "@/components/PricingSection";
 import CtaBand from "@/components/ui/CtaBand";
 import { FeatureGrid } from "@/components/ServiceSections";
-import { ArrowRightIcon, CheckIcon, SparkIcon } from "@/components/ui/icons";
+import FaqAccordion from "@/components/ui/FaqAccordion";
+import { ArrowRightIcon, CheckIcon, PinIcon, SparkIcon } from "@/components/ui/icons";
+import { projects } from "@/lib/projects";
+
+const MAPS_URL =
+  "https://www.google.com/maps/place/ML+Devworks/@50.0624834,19.9337611,17z/data=!3m1!4b1!4m6!3m5!1s0x425626465742ffe9:0xa1672c4591c41c29!8m2!3d50.06248!4d19.936336!16s%2Fg%2F11yrt8l9fl?entry=ttu";
+
+/** Pytania lokalne — te same treści trafiają do danych strukturalnych FAQ strony. */
+export const localFaq = {
+  pl: [
+    { q: "Czy spotykasz się osobiście w Krakowie?", a: "Tak. Biuro jest przy Rynku Głównym 34/15. Pierwsze spotkanie może być u Ciebie w firmie albo w biurze, a wdrożenie i utrzymanie prowadzę zdalnie, żeby nie zabierać zespołowi czasu na dojazdy." },
+    { q: "Ile kosztuje strona internetowa albo aplikacja w Krakowie?", a: "Prosta strona firmowa od 3 500 zł netto, automatyzacja jednego procesu od 2 500 zł netto, aplikacja lub panel dla firmy od 12 000 zł netto. Dokładną cenę podaję po bezpłatnym prototypie, przed startem prac." },
+    { q: "Czy pracujesz z firmami spoza Krakowa?", a: "Tak. Większość projektów prowadzę zdalnie dla firm z całej Polski, m.in. ze Śląska, i z zagranicy. Z firmami z Krakowa i Małopolski chętnie spotykam się na miejscu." },
+    { q: "Jak szybko możesz zacząć?", a: "Prototyp albo makietę pokazuję zwykle w 2–5 dni od opisu problemu. Pierwsza automatyzacja działa po 3–14 dniach roboczych, strona firmowa po 1–3 tygodniach." },
+    { q: "Czy przejmiesz stronę albo aplikację po innym wykonawcy?", a: "Tak. Zaczynam od diagnozy (od 1 500 zł netto), naprawiam błędy i przyspieszam stronę, a potem mogę przejąć stałą opiekę: aktualizacje, kopie zapasowe i drobne zmiany." },
+  ],
+  en: [
+    { q: "Do you meet in person in Krakow?", a: "Yes. The office is at Rynek Główny 34/15. The first meeting can be at your company or at the office, and delivery and maintenance run remotely so your team does not lose time travelling." },
+    { q: "How much does a website or app cost in Krakow?", a: "A simple business website from PLN 3,500 net, automating one process from PLN 2,500 net, a business app or portal from PLN 12,000 net. I give the exact price after a free prototype, before work starts." },
+    { q: "Do you work with companies outside Krakow?", a: "Yes. Most projects run remotely for companies across Poland and abroad. I am happy to meet companies from Krakow and Lesser Poland in person." },
+    { q: "How fast can you start?", a: "I usually show a prototype or mock-up within 2–5 days of the brief. The first automation works after 3–14 business days, a business website after 1–3 weeks." },
+    { q: "Will you take over a website or app from another vendor?", a: "Yes. I start with a diagnosis (from PLN 1,500 net), fix bugs and speed up the site, and then can take over ongoing care: updates, backups, and small changes." },
+  ],
+};
 
 /** Strona lokalna „Programista Kraków” (PL) i „Software developer Krakow” (EN). */
 export default function LocalDeveloperContent({ lang }: { lang: "pl" | "en" }) {
@@ -55,18 +78,18 @@ export default function LocalDeveloperContent({ lang }: { lang: "pl" | "en" }) {
         title={
           isPl ? (
             <>
-              Programista z Krakowa, który <span className="text-primary">rozumie technologię i biznes</span>
+              Usługi IT w Krakowie: programista, który <span className="text-primary">rozumie technologię i biznes</span>
             </>
           ) : (
             <>
-              A Krakow software developer who <span className="text-primary">understands technology and business</span>
+              IT services in Krakow: a developer who <span className="text-primary">understands technology and business</span>
             </>
           )
         }
         lead={
           isPl
-            ? "Automatyzacje AI, aplikacje, systemy rezerwacji, integracje i strony dla firm z Krakowa i całej Polski. Najpierw rozumiem cel, proces i klienta, potem dobieram rozwiązanie."
-            : "AI automation, apps, booking systems, integrations, and websites for companies in Krakow and across Poland. I understand the goal, process, and customer first, then choose the solution."
+            ? "Strony internetowe, aplikacje, automatyzacje AI, systemy rezerwacji i integracje dla firm z Krakowa i Małopolski. Spotkanie na miejscu, bezpośredni kontakt z programistą i ceny znane przed startem."
+            : "Websites, apps, AI automation, booking systems, and integrations for companies in Krakow and Lesser Poland. Meetings on site, direct contact with the developer, and prices known before we start."
         }
         facts={
           isPl
@@ -84,6 +107,38 @@ export default function LocalDeveloperContent({ lang }: { lang: "pl" | "en" }) {
       />
 
       <AboutIntro lang={lang} />
+
+      <Section id="local-work" labelledBy="local-work-heading">
+        <SectionHeader
+          id="local-work-heading"
+          title={isPl ? "Realizacje, które działają u klientów" : "Projects running for real clients"}
+          lead={
+            isPl
+              ? "Aplikacje i strony, które zaprojektowałem, napisałem i utrzymuję — od panelu z ceną dnia dla dostawcy paliwa po aplikację do ewidencji czasu pracy."
+              : "Apps and websites I designed, built, and maintain — from a daily-price panel for a fuel supplier to a time-tracking app."
+          }
+          action={
+            <Link href={isPl ? "/#realizations" : "/en#realizations"} className="btn-link">
+              {isPl ? "Szczegóły i zrzuty ekranu" : "Details and screenshots"}
+              <ArrowRightIcon size={16} />
+            </Link>
+          }
+        />
+        <ul className="border-b border-ink/15" role="list">
+          {projects.map((project) => (
+            <li key={project.id} className="grid gap-x-8 gap-y-2 border-t border-ink/15 py-6 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.6fr)_minmax(0,1fr)] md:items-baseline">
+              <h3 className="font-display text-xl font-semibold text-ink">
+                {project.name[lang]}
+                <span className="block text-sm font-normal text-muted">{project.projectType[lang]}</span>
+              </h3>
+              <p className="text-[0.98rem] leading-relaxed text-ink-soft">{project.shortDescription[lang]}</p>
+              <p className="text-sm text-muted">
+                <span className="font-display text-lg font-semibold text-primary">{project.results[0].value[lang]}</span> {project.results[0].label[lang]}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </Section>
 
       <FeatureGrid
         id="local-services"
@@ -145,6 +200,34 @@ export default function LocalDeveloperContent({ lang }: { lang: "pl" | "en" }) {
         items={approach}
         columns={3}
       />
+
+      <Section id="local-faq" tone="muted" labelledBy="local-faq-heading">
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-14">
+          <div>
+            <SectionHeader id="local-faq-heading" title={isPl ? "Pytania firm z Krakowa" : "Questions from Krakow companies"} className="!mb-6" />
+            <p className="flex items-start gap-2 text-ink-soft">
+              <PinIcon size={18} className="mt-1 shrink-0 text-primary" />
+              <span>
+                ML DevWorks, Rynek Główny 34/15, 31-010 Kraków
+                <a href={MAPS_URL} target="_blank" rel="noopener noreferrer" className="btn-link mt-2 flex w-fit text-sm">
+                  {isPl ? "Mapa i opinie w Google" : "Map and Google reviews"}
+                  <ArrowRightIcon size={14} />
+                </a>
+              </span>
+            </p>
+            <p className="mt-4 text-ink-soft">
+              <a href="tel:+48516598792" className="font-semibold text-ink hover:text-primary">
+                +48 516 598 792
+              </a>
+              <span className="text-muted"> · </span>
+              <a href="mailto:office@ml-devworks.com" className="hover:text-primary">
+                office@ml-devworks.com
+              </a>
+            </p>
+          </div>
+          <FaqAccordion items={localFaq[lang]} />
+        </div>
+      </Section>
 
       <PricingSection lang={lang} />
       <CtaBand lang={lang} />

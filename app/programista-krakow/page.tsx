@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import StructuredData from "@/components/StructuredData";
-import LocalDeveloperContent from "@/components/pages/LocalDeveloperContent";
+import LocalDeveloperContent, { localFaq } from "@/components/pages/LocalDeveloperContent";
 
 export const metadata: Metadata = {
-  title: "Programista Kraków: automatyzacje AI i aplikacje dla firm",
+  title: "Usługi IT Kraków: programista, strony, aplikacje i AI",
   description:
-    "Programista i analityk z Krakowa: automatyzacje AI, aplikacje, systemy rezerwacji i strony dla firm. Biuro przy Rynku Głównym, prototyp w 2–5 dni gratis.",
+    "Programista z Krakowa: strony internetowe od 3 500 zł, aplikacje i automatyzacje AI dla firm. Biuro przy Rynku Głównym, prototyp w 2–5 dni gratis.",
   alternates: {
     canonical: "https://ml-devworks.com/programista-krakow",
     languages: {
@@ -36,8 +36,17 @@ function LocalSchema() {
     ],
   };
 
+  const faq = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: localFaq.pl.map((item) => ({ "@type": "Question", name: item.q, acceptedAnswer: { "@type": "Answer", text: item.a } })),
+  };
+
   return (
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faq) }} />
+    </>
   );
 }
 
