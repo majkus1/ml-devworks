@@ -129,26 +129,23 @@ export default function SolutionPage({ id, lang }: { id: SolutionId; lang: SiteL
         {/* Problem */}
         <Section id="pains" labelledBy="solution-pains-heading">
           <SectionHeader id="solution-pains-heading" eyebrow={isEnglish ? "The problem" : "Problem"} title={t.painsHeading} />
-          <div className="grid gap-5 md:grid-cols-3">
-            {t.pains.map((pain, index) => (
-              <article key={pain} className="card">
-                <span className="font-display text-sm font-semibold text-primary" aria-hidden="true">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <p className="mt-3 leading-relaxed text-ink">{pain}</p>
-              </article>
+          <ul className="grid gap-x-10 gap-y-6 md:grid-cols-3">
+            {t.pains.map((pain) => (
+              <li key={pain} className="border-t border-ink/15 pt-5 text-[1.05rem] leading-relaxed text-ink">
+                {pain}
+              </li>
             ))}
-          </div>
+          </ul>
         </Section>
 
         {/* Przepływ */}
         <Section id="flow" tone="muted" labelledBy="solution-flow-heading">
           <SectionHeader id="solution-flow-heading" eyebrow={isEnglish ? "How it works" : "Jak to działa"} title={t.flowHeading} lead={t.flowIntro} />
-          <ol className="relative grid gap-4 md:grid-cols-2">
+          <ol className="grid gap-x-10 gap-y-8 md:grid-cols-2">
             {t.flow.map((step, index) => (
-              <li key={step.title} className="card flex gap-5">
-                <span className="font-display text-2xl font-semibold text-primary/80" aria-hidden="true">
-                  {String(index + 1).padStart(2, "0")}
+              <li key={step.title} className="flex gap-5 border-t border-ink/15 pt-5">
+                <span className="font-display text-4xl font-bold leading-none text-primary" aria-hidden="true">
+                  {index + 1}
                 </span>
                 <div>
                   <h3 className="font-sans text-lg font-semibold text-ink">{step.title}</h3>
@@ -195,11 +192,11 @@ export default function SolutionPage({ id, lang }: { id: SolutionId; lang: SiteL
         {/* Przykład */}
         <Section id="example" labelledBy="solution-example-heading">
           <div className="relative overflow-hidden rounded-2xl border border-primary/25 bg-primary/[0.05] p-7 md:p-12">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">{t.example.label}</p>
-            <h2 id="solution-example-heading" className="section-heading mt-3 max-w-3xl">
+            <h2 id="solution-example-heading" className="section-heading max-w-3xl">
+              <span className="text-primary">{t.example.label}: </span>
               {t.example.title}
             </h2>
-            <p className="mt-5 max-w-3xl text-lg leading-relaxed text-ink-soft">{t.example.text}</p>
+            <p className="mt-5 max-w-[58ch] text-lg leading-relaxed text-ink-soft">{t.example.text}</p>
             {t.example.linkHref && t.example.linkLabel ? (
               <Link href={t.example.linkHref} className="btn-link mt-6">
                 {t.example.linkLabel}

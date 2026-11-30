@@ -35,6 +35,12 @@ const ROUTE_MAP: Record<string, string> = {
   "/en/services/class-enrollment-system": "/uslugi/system-zapisow-na-zajecia",
   "/uslugi/system-przypomnien-o-terminach": "/en/services/deadline-reminder-system",
   "/en/services/deadline-reminder-system": "/uslugi/system-przypomnien-o-terminach",
+  "/uslugi/automatyzacja-faktur-ksef": "/en/services/invoice-automation-ksef",
+  "/en/services/invoice-automation-ksef": "/uslugi/automatyzacja-faktur-ksef",
+  "/uslugi/aplikacja-ewidencja-czasu-pracy": "/en/services/time-tracking-app",
+  "/en/services/time-tracking-app": "/uslugi/aplikacja-ewidencja-czasu-pracy",
+  "/uslugi/automatyzacja-zapytan-ofertowych": "/en/services/quote-request-automation",
+  "/en/services/quote-request-automation": "/uslugi/automatyzacja-zapytan-ofertowych",
 };
 
 /**
