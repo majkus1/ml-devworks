@@ -1,3 +1,4 @@
+import Link from "next/link";
 import OpenAssistantButton from "@/components/ai-assistant/OpenAssistantButton";
 import HeroWorkflow from "@/components/HeroWorkflow";
 import { ArrowRightIcon, CheckIcon, SparkIcon, StarIcon } from "@/components/ui/icons";
@@ -72,6 +73,10 @@ export default function Hero({ lang = "pl" }: HeroProps) {
             </span>
             <span className="hidden h-4 w-px bg-ink/10 sm:block" aria-hidden="true" />
             <span>{t.person}</span>
+            <span className="hidden h-4 w-px bg-ink/10 sm:block" aria-hidden="true" />
+            <Link href={isPl ? "/realizacje" : "/en/case-studies"} className="underline decoration-ink/25 underline-offset-4 hover:text-primary">
+              {isPl ? "Realizacje: Planopia, AGMAR, Sweet Steviam" : "Work: Planopia, AGMAR, Sweet Steviam"}
+            </Link>
           </div>
         </div>
 

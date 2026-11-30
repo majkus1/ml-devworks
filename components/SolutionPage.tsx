@@ -8,6 +8,7 @@ import Section from "@/components/ui/Section";
 import SectionHeader from "@/components/ui/SectionHeader";
 import FaqAccordion from "@/components/ui/FaqAccordion";
 import CtaBand from "@/components/ui/CtaBand";
+import MobileContactBar from "@/components/ui/MobileContactBar";
 import { ArrowRightIcon, CheckIcon } from "@/components/ui/icons";
 import type { SiteLang } from "@/lib/services";
 import { getSolution, type SolutionId } from "@/lib/solutions";
@@ -248,6 +249,7 @@ export default function SolutionPage({ id, lang }: { id: SolutionId; lang: SiteL
         </Section>
 
         <CtaBand lang={lang} title={t.ctaHeading} text={t.ctaText} />
+        <MobileContactBar lang={lang} />
       </main>
       <Footer lang={lang} />
     </>

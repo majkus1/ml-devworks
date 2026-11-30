@@ -302,3 +302,15 @@ html[data-menu="open"] .site-nav {
     transition: none;
   }
 }
+
+/* Na stronach z paskiem „Zadzwoń / Napisz” (telefon) przycisk asystenta AI stoi nad paskiem, a nie na nim. */
+@media (max-width: 767px) {
+  body:has(.mobile-contact-bar) .ai-fab {
+    bottom: 5.25rem;
+  }
+}
+
+/* Otwarte menu zakrywa cały ekran — pasek kontaktu chowa się pod nim. */
+html[data-menu="open"] .mobile-contact-bar {
+  display: none;
+}

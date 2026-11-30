@@ -7,6 +7,8 @@ import CtaBand from "@/components/ui/CtaBand";
 import { ArrowRightIcon, ClockIcon, LinkedInIcon } from "@/components/ui/icons";
 import type { BlogPost } from "@/lib/blog";
 import { LINKEDIN_URL } from "@/lib/profile";
+import { relatedCaseStudy } from "@/lib/blog-related";
+import { caseStudyHref } from "@/lib/case-studies";
 
 interface BlogPostLayoutProps {
   lang: "pl" | "en";
@@ -17,6 +19,7 @@ interface BlogPostLayoutProps {
 
 /** Układ artykułu: czytelna typografia, autor, FAQ, powiązana usługa i jedno wezwanie do działania. */
 export default function BlogPostLayout({ lang, post, content, related }: BlogPostLayoutProps) {
+  const caseStudy = relatedCaseStudy(post.slug);
   const isPl = lang === "pl";
   const date = new Date(post.publishedAt).toLocaleDateString(isPl ? "pl-PL" : "en-US", { year: "numeric", month: "long", day: "numeric" });
   const faq = post.faq?.[lang] ?? [];
@@ -90,8 +93,21 @@ export default function BlogPostLayout({ lang, post, content, related }: BlogPos
             </section>
           )}
 
-          {related && (
+          {caseStudy && (
             <aside className="mx-auto mt-12 max-w-3xl">
+              <Link href={caseStudyHref(caseStudy, lang)} className="group grid gap-x-8 gap-y-2 border-y border-ink/15 py-6 !no-underline sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:items-center">
+                <span className="font-display text-4xl font-bold leading-none !text-primary">{caseStudy.results[0].value[lang]}</span>
+                <span>
+                  <span className="block text-sm !text-muted">{isPl ? "Case study" : "Case study"}: {caseStudy.name[lang]}</span>
+                  <span className="mt-1 block font-display text-lg font-semibold !text-ink group-hover:!text-primary">{caseStudy.title[lang]}</span>
+                </span>
+                <ArrowRightIcon size={20} className="hidden !text-faint group-hover:!text-primary sm:block" />
+              </Link>
+            </aside>
+          )}
+
+          {related && (
+            <aside className="mx-auto mt-8 max-w-3xl">
               <Link href={related.href} className="card-accent group flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <span>
                   <span className="block text-xs font-semibold uppercase tracking-[0.14em] text-primary">{isPl ? "Powiązana usługa" : "Related service"}</span>

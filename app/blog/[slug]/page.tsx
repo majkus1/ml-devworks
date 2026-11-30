@@ -116,8 +116,18 @@ function ArticleSchema({ post, slug }: { post: BlogPost; slug: string }) {
 
 const RELATED_SERVICE_BY_SLUG: Record<string, { title: string; href: string; label: string }> = {
   "ile-kosztuje-automatyzacja-procesu-sprzedazowego": {
+    title: "Automatyzacja zapytań ofertowych i wycen",
+    href: "/uslugi/automatyzacja-zapytan-ofertowych",
+    label: "Zobacz usługę i ceny",
+  },
+  "wdrozenie-ai-w-firmie-krok-po-kroku-plan-koszt-czas": {
     title: "Automatyzacje AI dla firm",
     href: "/uslugi/automatyzacja-i-ai",
+    label: "Zobacz usługę i ceny",
+  },
+  "aplikacje-mobilne-dla-firm-przyklady-zastosowan-i-ceny": {
+    title: "Aplikacje mobilne dla firm na zamówienie",
+    href: "/uslugi/aplikacje-mobilne-dla-firm",
     label: "Zobacz usługę i ceny",
   },
   "panel-zapisow-dla-szkoly-jezykowej-studium-przypadku": {

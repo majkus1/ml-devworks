@@ -116,8 +116,18 @@ function ArticleSchema({ post }: { post: BlogPost }) {
 
 const RELATED_SERVICE_BY_SLUG: Record<string, { title: string; href: string; label: string }> = {
   "how-much-does-sales-process-automation-cost": {
+    title: "Quote request automation",
+    href: "/en/services/quote-request-automation",
+    label: "See the service and pricing",
+  },
+  "ai-implementation-in-a-company-step-by-step-plan-cost-timeline": {
     title: "AI automation for companies",
     href: "/en/services/automation-and-ai",
+    label: "See the service and pricing",
+  },
+  "mobile-apps-for-business-examples-and-prices": {
+    title: "Custom mobile apps for companies",
+    href: "/en/services/mobile-apps-for-companies",
     label: "See the service and pricing",
   },
   "enrollment-panel-for-a-language-school-case-study": {

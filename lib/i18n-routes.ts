@@ -1,3 +1,4 @@
+import { caseStudies } from "@/lib/case-studies";
 /**
  * Route mapping PL ↔ EN for language switcher.
  * Add new routes here when adding new pages.
@@ -41,6 +42,8 @@ const ROUTE_MAP: Record<string, string> = {
   "/en/services/time-tracking-app": "/uslugi/aplikacja-ewidencja-czasu-pracy",
   "/uslugi/automatyzacja-zapytan-ofertowych": "/en/services/quote-request-automation",
   "/en/services/quote-request-automation": "/uslugi/automatyzacja-zapytan-ofertowych",
+  "/realizacje": "/en/case-studies",
+  "/en/case-studies": "/realizacje",
 };
 
 /**
@@ -66,6 +69,16 @@ export function getAlternateLangPath(currentPath: string): string {
     const slug = path.slice(9); // everything after "/en/blog/"
     const post = blogPosts.find((entry) => entry.slugEn === slug || entry.slug === slug);
     return post ? `/blog/${post.slug}` : `/blog/${slug}`;
+  }
+
+  // Case studies: /realizacje/[slug] ↔ /en/case-studies/[slug]
+  if (path.startsWith("/realizacje/")) {
+    const item = caseStudies.find((entry) => entry.slug.pl === path.slice(12));
+    return item ? `/en/case-studies/${item.slug.en}` : "/en/case-studies";
+  }
+  if (path.startsWith("/en/case-studies/")) {
+    const item = caseStudies.find((entry) => entry.slug.en === path.slice(17));
+    return item ? `/realizacje/${item.slug.pl}` : "/realizacje";
   }
 
   // Fallback to homepage

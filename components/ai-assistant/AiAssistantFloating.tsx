@@ -122,7 +122,7 @@ export default function AiAssistantFloating() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.85, y: 12 }}
             transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed bottom-5 right-4 md:bottom-6 md:right-6 z-[60] inline-flex items-center gap-2.5 pl-3.5 pr-4 py-3 rounded-full bg-primary text-paper font-semibold hover:bg-primary-light transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
+            className="ai-fab fixed bottom-5 right-4 md:bottom-6 md:right-6 z-[60] inline-flex items-center gap-2.5 pl-3.5 pr-4 py-3 rounded-full bg-primary text-paper font-semibold hover:bg-primary-light transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
           >
             <span className="relative flex w-7 h-7 items-center justify-center rounded-full bg-background/15" aria-hidden="true">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

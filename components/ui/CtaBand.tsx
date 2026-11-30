@@ -21,7 +21,7 @@ export default function CtaBand({ lang = "pl", title, text }: CtaBandProps) {
   return (
     <section className="section-y relative" aria-labelledby="cta-band-heading">
       <div className="container-site">
-        <div className="relative overflow-hidden rounded-2xl border border-primary/25 bg-gradient-to-br from-[#0d1a14] via-background-light to-[#0a1418] px-6 py-12 md:px-14 md:py-16">
+        <div className="relative overflow-hidden rounded-2xl border border-primary/25 bg-primary/[0.05] px-6 py-12 md:px-14 md:py-16">
           <div className="relative grid gap-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:items-center">
             <div>
               <h2 id="cta-band-heading" className="section-heading">
@@ -52,6 +52,10 @@ export default function CtaBand({ lang = "pl", title, text }: CtaBandProps) {
                 <SparkIcon size={18} className="text-primary" />
                 {isPl ? "Zapytaj asystenta AI" : "Ask the AI advisor"}
               </OpenAssistantButton>
+              <Link href={isPl ? "/kontakt#booking" : "/en/contact#booking"} className="btn-link justify-center">
+                {isPl ? "Wolisz rozmowę? Umów 15 minut" : "Prefer a call? Book 15 minutes"}
+                <ArrowRightIcon size={16} />
+              </Link>
               <div className="mt-2 flex flex-wrap justify-center gap-x-5 gap-y-1 text-sm text-muted">
                 <a href="tel:+48516598792" className="inline-flex items-center gap-1.5 hover:text-ink">
                   <PhoneIcon size={15} />

@@ -7,6 +7,7 @@ import PageHero from "@/components/ui/PageHero";
 import ProcessSteps from "@/components/ui/ProcessSteps";
 import CtaBand from "@/components/ui/CtaBand";
 import RoiCalculator from "@/components/tools/RoiCalculator";
+import MobileContactBar from "@/components/ui/MobileContactBar";
 import { ArrowRightIcon, CheckIcon, DocIcon } from "@/components/ui/icons";
 import { serviceDetails, type ServiceDetailId } from "@/lib/service-details";
 import { serviceItems } from "@/lib/services";
@@ -279,6 +280,7 @@ export default function ServiceLanding({ serviceId, lang, children }: { serviceI
       <ProcessSteps lang={lang} tone="default" />
       <ServiceFaq serviceId={serviceId} lang={lang} />
       <CtaBand lang={lang} />
+      <MobileContactBar lang={lang} />
     </>
   );
 }

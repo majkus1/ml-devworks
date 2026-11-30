@@ -180,7 +180,8 @@ export default function BookingCalendar({ lang = "pl" }: BookingCalendarProps) {
 
   return (
     <section
-      className="mt-12 rounded-xl border border-primary/25 bg-primary/[0.06] p-6 md:p-8"
+      id="booking"
+      className="mt-12 scroll-mt-28 rounded-xl border border-primary/25 bg-primary/[0.06] p-6 md:p-8"
     >
       <div>
         <h2 className="text-2xl md:text-3xl font-bold mb-4 text-left text-ink">

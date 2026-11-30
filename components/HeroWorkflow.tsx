@@ -51,7 +51,7 @@ export default function HeroWorkflow({ lang = "pl" }: HeroWorkflowProps) {
           <div className="flex items-center gap-2 text-xs font-medium text-muted">
             <MailIcon size={15} className="text-ink-soft" />
             {t.inbox}
-            <span className="ml-auto font-mono tabular-nums text-muted">09:12</span>
+            <span className="ml-auto tabular-nums text-muted">09:12</span>
           </div>
           <p className="mt-2 text-sm leading-relaxed text-ink-soft">{t.message}</p>
         </div>

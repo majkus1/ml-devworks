@@ -3,6 +3,7 @@ import { serviceDetails, type ServiceDetailId } from "@/lib/service-details";
 import { homeFaq } from "@/lib/home-faq";
 import { blogPosts } from "@/lib/blog";
 import { solutions } from "@/lib/solutions";
+import { caseStudies } from "@/lib/case-studies";
 
 export const dynamic = "force-static";
 
@@ -44,6 +45,12 @@ export function GET() {
     ...solutions.flatMap((solution) => [
       `- [${solution.content.en.breadcrumb}](${BASE_URL}${solution.href.en}): ${solution.content.en.metaDescription}`,
       `- [${solution.content.pl.breadcrumb}](${BASE_URL}${solution.href.pl}) (PL): ${solution.content.pl.metaDescription}`,
+    ]),
+    "",
+    "## Case studies",
+    ...caseStudies.flatMap((item) => [
+      `- [${item.name.en}](${BASE_URL}/en/case-studies/${item.slug.en}): ${item.metaDescription.en}`,
+      `- [${item.name.pl}](${BASE_URL}/realizacje/${item.slug.pl}) (PL): ${item.metaDescription.pl}`,
     ]),
     "",
     "## Indicative pricing (net, PLN)",

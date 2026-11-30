@@ -4,7 +4,9 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useState, useEffect } from "react";
 import { lockScroll } from "@/lib/scroll-lock";
 import Image from "next/image";
+import Link from "next/link";
 import { projects, type Project } from "@/lib/projects";
+import { caseStudies, caseStudyHref } from "@/lib/case-studies";
 
 interface RealizationsProps {
   lang?: "pl" | "en";
@@ -302,6 +304,12 @@ export default function Realizations({ lang = "pl" }: RealizationsProps) {
                 ? "Aplikacje, panele i strony, które sam zaprojektowałem, napisałem i utrzymuję. Kliknij kartę, żeby zobaczyć szczegóły i zrzuty ekranu."
                 : "Apps, portals, and websites I designed, built, and maintain myself. Click a card to see details and screenshots."}
             </p>
+            <Link href={lang === "pl" ? "/realizacje" : "/en/case-studies"} className="btn-link mt-5">
+              {lang === "pl" ? "Case studies: problem, rozwiązanie i efekt" : "Case studies: problem, solution, and result"}
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </Link>
           </div>
 
 
@@ -440,6 +448,15 @@ export default function Realizations({ lang = "pl" }: RealizationsProps) {
                     <figcaption className="mt-2 text-xs text-muted">{selectedProject.quote.author}</figcaption>
                   </figure>
                 )}
+
+                {(() => {
+                  const caseStudy = caseStudies.find((item) => item.projectId === selectedProject.id);
+                  return caseStudy ? (
+                    <Link href={caseStudyHref(caseStudy, lang)} className="btn-primary mt-6">
+                      {lang === "pl" ? "Czytaj pełne case study" : "Read the full case study"}
+                    </Link>
+                  ) : null;
+                })()}
 
                 <div className="mt-6 flex flex-wrap items-center gap-2 border-t border-ink/[0.08] pt-5">
                   <span className="mr-1 text-xs text-muted">{lang === "pl" ? "Technologie:" : "Technologies:"}</span>

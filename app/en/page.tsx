@@ -15,8 +15,8 @@ import AutomationExamplesSection from "@/components/AutomationExamplesSection";
 import HomeProcess from "@/components/HomeProcess";
 
 export const metadata: Metadata = {
-  title: "Web Development & AI Automation for Businesses | ML DevWorks",
-  description: "Web development, business apps, and AI automation for small and mid-sized companies. A free working prototype in 2–5 days. Developer based in Krakow, Poland.",
+  title: "AI Automation and Business Apps for EU Companies | ML DevWorks",
+  description: "AI automation, business apps, and websites for small and mid-sized companies in Poland and the EU. Free working prototype in 2–5 days. Developer in Krakow.",
   alternates: {
     canonical: "https://ml-devworks.com/en",
     languages: {
