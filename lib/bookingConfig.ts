@@ -2,7 +2,7 @@
  * Terminy bezpłatnych konsultacji (30 min), liczone zawsze w czasie polskim (Europe/Warsaw),
  * niezależnie od strefy serwera i przeglądarki.
  *
- * - pon–pt, sloty co 30 min od 16:00, ostatni start 20:00,
+ * - pon–pt, sloty co 30 min od 16:00, ostatnie spotkanie 19:30–20:00,
  * - najwcześniej na jutro (nigdy na ten sam dzień), maksymalnie 30 dni w przód,
  * - bez polskich świąt ustawowo wolnych i dni z `excludedDates` (urlop itp.).
  * Zajętość sprawdzana jest w Kalendarzu Google (lib/googleCalendar.ts).
@@ -15,7 +15,7 @@ export const bookingConfig = {
   /** 1 = poniedziałek … 5 = piątek */
   availableDaysOfWeek: [1, 2, 3, 4, 5],
   firstSlot: { hour: 16, minute: 0 },
-  lastSlot: { hour: 20, minute: 0 },
+  lastSlot: { hour: 19, minute: 30 },
   meetingDuration: 30,
   /** 1 = najwcześniej jutro */
   minDaysAhead: 1,
