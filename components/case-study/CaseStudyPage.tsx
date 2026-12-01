@@ -9,13 +9,33 @@ import { ArrowRightIcon } from "@/components/ui/icons";
 import { caseStudies, caseStudyHref, type CaseStudy } from "@/lib/case-studies";
 import { projects } from "@/lib/projects";
 import type { SiteLang } from "@/lib/services";
+import { BhpHeroVisual, BhpScreens, ScreenshotHero } from "@/components/case-study/CaseVisuals";
+
+/** Zrzut w hero: najlepiej pokazujący produkt (dla aplikacji widok z wnętrza, nie strona marketingowa). */
+const HERO_SHOT: Record<string, string> = {
+  planopia: "/realizacje/planopia-app-dashboard.webp",
+  "agmar-paliwa": "/realizacje/agmar-home-desktop.webp",
+  sweetsteviam: "/realizacje/sweetsteviam-home-desktop.webp",
+};
 
 /** Case study: problem → rozwiązanie → efekt w liczbach → opinia → usługa i kontakt. */
 export default function CaseStudyPage({ item, lang }: { item: CaseStudy; lang: SiteLang }) {
   const isPl = lang === "pl";
   const project = item.projectId ? projects.find((p) => p.id === item.projectId) : undefined;
-  const shots = (project?.images ?? []).filter((src) => !src.includes("-mobile")).slice(0, 4);
+  const heroShot = project ? (HERO_SHOT[project.id] ?? project.images?.[0]) : undefined;
+  const shots = (project?.images ?? []).filter((src) => !src.includes("-mobile") && src !== heroShot).slice(0, 4);
   const others = caseStudies.filter((other) => other.id !== item.id);
+  const isBhp = item.id === "bhp-deadlines";
+  const heroVisual = isBhp ? (
+    <BhpHeroVisual lang={lang} />
+  ) : project && heroShot ? (
+    <ScreenshotHero
+      desktop={heroShot}
+      mobile={project.images?.find((src) => src.includes("-mobile"))}
+      url={project.url.replace("https://", "")}
+      alt={`${item.name[lang]} — ${isPl ? "widok aplikacji" : "app view"}`}
+    />
+  ) : undefined;
 
   return (
     <>
@@ -29,6 +49,7 @@ export default function CaseStudyPage({ item, lang }: { item: CaseStudy; lang: S
         title={item.title[lang]}
         lead={item.lead[lang]}
         primaryCta={{ label: isPl ? "Opisz podobny projekt" : "Describe a similar project", href: isPl ? "/kontakt" : "/en/contact" }}
+        aside={heroVisual}
         facts={[
           { label: isPl ? "Klient" : "Client", value: item.client[lang] },
           { label: isPl ? "Zakres" : "Scope", value: item.scope[lang] },
@@ -52,6 +73,13 @@ export default function CaseStudyPage({ item, lang }: { item: CaseStudy; lang: S
           </dl>
         </div>
       </section>
+
+      {isBhp && (
+        <Section id="screenshots" spacing="tight" labelledBy="case-screens-heading">
+          <SectionHeader id="case-screens-heading" title={isPl ? "Jak to wygląda w praktyce" : "What it looks like in practice"} />
+          <BhpScreens lang={lang} />
+        </Section>
+      )}
 
       {shots.length > 0 && project && (
         <Section id="screenshots" spacing="tight" ariaLabel={isPl ? "Zrzuty ekranu" : "Screenshots"}>

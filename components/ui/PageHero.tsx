@@ -72,7 +72,7 @@ export default function PageHero({
             )}
 
             {facts && facts.length > 0 && (
-              <dl className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-ink/[0.08] bg-ink/[0.06] sm:grid-cols-3">
+              <dl className={`mt-10 grid gap-px overflow-hidden rounded-2xl border border-ink/[0.08] bg-ink/[0.06] ${facts.length === 2 ? "sm:grid-cols-2" : facts.length >= 3 ? "sm:grid-cols-3" : ""}`}>
                 {facts.map((fact) => (
                   <div key={fact.label} className="bg-background/90 px-5 py-4">
                     <dt className="text-xs font-medium uppercase tracking-[0.12em] text-muted">{fact.label}</dt>

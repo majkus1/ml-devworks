@@ -7,6 +7,7 @@ import { ArrowRightIcon } from "@/components/ui/icons";
 import { caseStudies, caseStudyHref } from "@/lib/case-studies";
 import { projects } from "@/lib/projects";
 import type { SiteLang } from "@/lib/services";
+import { BhpPanelMock } from "@/components/case-study/CaseVisuals";
 
 /** Lista case studies: co było problemem, co zbudowałem i jaki jest efekt. */
 export default function CaseStudiesIndex({ lang }: { lang: SiteLang }) {
@@ -46,9 +47,10 @@ export default function CaseStudiesIndex({ lang }: { lang: SiteLang }) {
                       />
                     </span>
                   ) : (
-                    <span className="flex aspect-[16/10] flex-col justify-end rounded-xl border border-ink/10 bg-background-light p-6">
-                      <span className="font-display text-5xl font-bold text-primary">{item.results[0].value[lang]}</span>
-                      <span className="mt-2 max-w-xs text-sm text-muted">{item.results[0].label[lang]}</span>
+                    <span className="flex aspect-[16/10] items-start overflow-hidden rounded-xl border border-ink/10 bg-background-lighter p-4 sm:p-6">
+                      <span className="block w-full transition-transform duration-500 group-hover:scale-[1.02]">
+                        <BhpPanelMock lang={lang} compact />
+                      </span>
                     </span>
                   )}
                   <h2 className="mt-5 font-display text-2xl font-semibold text-ink group-hover:text-primary">{item.name[lang]}</h2>
