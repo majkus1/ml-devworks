@@ -240,10 +240,7 @@ export default function SolutionHeroVisual({ id, lang }: { id: SolutionId; lang:
 
   if (id === "time-tracking") {
     return (
-      <figure>
-        <ScreenshotHero desktop="/realizacje/planopia-app-schedule.webp" mobile="/realizacje/planopia-home-2026-10-mobile.webp" url="planopia.pl" alt={pl ? "Planopia: grafik pracy zespołu" : "Planopia: team work schedule"} />
-        <figcaption className="mt-3 text-xs leading-relaxed text-muted">{pl ? "Planopia, moja aplikacja do ewidencji czasu pracy, urlopów i grafików." : "Planopia, my time tracking, leave, and scheduling app."}</figcaption>
-      </figure>
+      <ScreenshotHero desktop="/realizacje/planopia-app-schedule.webp" mobile="/realizacje/planopia-home-2026-10-mobile.webp" url="planopia.pl" alt={pl ? "Planopia: grafik pracy zespołu" : "Planopia: team work schedule"} />
     );
   }
 
