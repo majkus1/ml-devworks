@@ -12,6 +12,7 @@ import MobileContactBar from "@/components/ui/MobileContactBar";
 import { ArrowRightIcon, CheckIcon } from "@/components/ui/icons";
 import type { SiteLang } from "@/lib/services";
 import { getSolution, type SolutionId } from "@/lib/solutions";
+import SolutionHeroVisual from "@/components/visuals/SolutionVisuals";
 
 const BASE_URL = "https://ml-devworks.com";
 
@@ -120,6 +121,7 @@ export default function SolutionPage({ id, lang }: { id: SolutionId; lang: SiteL
           }
           lead={t.lead}
           primaryCta={{ label: t.ctaPrimary, href: contactHref }}
+          aside={<SolutionHeroVisual id={id} lang={lang} />}
         >
           <p className="mt-8 flex items-start gap-2.5 text-[0.95rem] leading-relaxed text-muted">
             <CheckIcon size={18} className="mt-0.5 shrink-0 text-primary" />

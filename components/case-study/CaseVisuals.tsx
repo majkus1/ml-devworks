@@ -8,7 +8,7 @@ import type { SiteLang } from "@/lib/services";
  *   zawsze podpisane jako wizualizacja poglądowa.
  */
 
-function BrowserFrame({ url, children, className = "" }: { url: string; children: React.ReactNode; className?: string }) {
+export function BrowserFrame({ url, children, className = "" }: { url: string; children: React.ReactNode; className?: string }) {
   return (
     <div className={`overflow-hidden rounded-xl border border-ink/15 bg-[#f4f6f5] shadow-[0_24px_60px_-20px_rgba(0,0,0,0.65)] ${className}`}>
       <div className="flex items-center gap-2 border-b border-black/[0.07] bg-[#e9ecea] px-3.5 py-2.5">
