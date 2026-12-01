@@ -5,7 +5,7 @@ import type { SiteLang } from "@/lib/services";
  * Wizualizacje w case studies.
  * - ScreenshotHero: prawdziwy zrzut w ramce przeglądarki + widok z telefonu.
  * - Bhp*: widoki produktu na przykładowych danych (system klienta jest anonimowy, więc bez prawdziwych zrzutów);
- *   zawsze podpisane jako wizualizacja poglądowa.
+ *   bez podpisu pod spodem (decyzja właściciela).
  */
 
 export function BrowserFrame({ url, children, className = "" }: { url: string; children: React.ReactNode; className?: string }) {
@@ -70,7 +70,6 @@ const T = {
     ] as [string, string, "ok" | "warn"][],
     pickedBadge: "Termin wybrany: 12.01",
     report: "Pobierz raport do kontroli PIP (PDF)",
-    caption: "Wizualizacja poglądowa na przykładowych danych. Prawdziwy panel działa u klienta, którego nie podaję z nazwy.",
     heroLabel: "Wizualizacja panelu terminów szkoleń BHP na przykładowych danych",
     sectionTitle: "Jak to wygląda w praktyce",
     shots: ["Panel biura: wszystkie terminy i statusy na jednej liście", "Przypomnienie dla klienta: wybór terminu jednym kliknięciem", "Strona klienta: stan szkoleń i raport do kontroli PIP"],
@@ -103,7 +102,6 @@ const T = {
     ] as [string, string, "ok" | "warn"][],
     pickedBadge: "Date picked: 12 Jan",
     report: "Download inspection report (PDF)",
-    caption: "Illustrative visualisation with sample data. The real panel runs at a client I don't name.",
     heroLabel: "Visualisation of the safety training deadline panel with sample data",
     sectionTitle: "What it looks like in practice",
     shots: ["Office panel: all deadlines and statuses in one list", "Client reminder: pick a date with one click", "Client page: training status and inspection report"],
@@ -224,7 +222,6 @@ export function BhpHeroVisual({ lang }: { lang: SiteLang }) {
   return (
     <figure role="img" aria-label={T[lang].heroLabel} className="relative">
       <BhpPanelMock lang={lang} compact />
-      <figcaption className="mt-3 text-xs leading-relaxed text-muted">{T[lang].caption}</figcaption>
     </figure>
   );
 }
@@ -242,7 +239,6 @@ export function BhpScreens({ lang }: { lang: SiteLang }) {
           </figure>
         ))}
       </div>
-      <p className="mt-5 text-xs text-muted">{t.caption}</p>
     </div>
   );
 }

@@ -4,7 +4,7 @@ import type { SolutionId } from "@/lib/solutions";
 
 /**
  * Widoki produktu w hero stron branżowych. Prawdziwe zrzuty tam, gdzie są (Planopia),
- * w pozostałych przypadkach wizualizacje na przykładowych danych — zawsze z podpisem „poglądowa”.
+ * w pozostałych przypadkach wizualizacje na przykładowych danych (bez podpisu pod spodem).
  */
 
 type Tone = "green" | "blue" | "amber" | "red" | "gray";
@@ -237,7 +237,6 @@ function ConstructionMock({ lang }: { lang: SiteLang }) {
 
 export default function SolutionHeroVisual({ id, lang }: { id: SolutionId; lang: SiteLang }) {
   const pl = lang === "pl";
-  const caption = pl ? "Wizualizacja poglądowa na przykładowych danych." : "Illustrative visualisation with sample data.";
 
   if (id === "time-tracking") {
     return (
@@ -261,14 +260,15 @@ export default function SolutionHeroVisual({ id, lang }: { id: SolutionId; lang:
       <ConstructionMock lang={lang} />
     );
 
-  const label = id === "deadline-reminders" ? (pl ? "Przykład: panel terminów szkoleń BHP. " : "Example: safety training deadline panel. ") : "";
+  const label =
+    id === "deadline-reminders" ? (pl ? "Panel terminów szkoleń BHP" : "Safety training deadline panel")
+    : id === "invoice-ksef" ? (pl ? "Panel faktur kosztowych z KSeF i e-maila" : "Cost invoice panel with KSeF and email")
+    : id === "quote-requests" ? (pl ? "Panel zapytań ofertowych ze szkicami wycen" : "Quote request panel with draft quotes")
+    : id === "class-enrollment" ? (pl ? "Panel zapisów: grupy i lekcje próbne" : "Enrolment panel: groups and trial lessons")
+    : pl ? "Panel budów i aplikacja dla ekip" : "Site panel and crew app";
   return (
-    <figure role="img" aria-label={`${label}${caption}`}>
+    <div role="img" aria-label={label}>
       {view}
-      <figcaption className="mt-3 text-xs leading-relaxed text-muted">
-        {label}
-        {caption}
-      </figcaption>
-    </figure>
+    </div>
   );
 }
