@@ -1,7 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useState, useMemo } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { scrollToSection } from "@/lib/nav-scroll";
 import { track } from "@/lib/analytics";
 import { getBookableDates } from "@/lib/bookingConfig";
 
@@ -42,6 +43,19 @@ export default function BookingCalendar({ lang = "pl" }: BookingCalendarProps) {
   const [errorMessage, setErrorMessage] = useState("");
 
   const days = useMemo(() => getBookableDates(DAYS_TO_SHOW), []);
+  const sectionRef = useRef<HTMLElement>(null);
+  const successRef = useRef<HTMLDivElement>(null);
+
+  // Po rezerwacji formularz zamienia się w krótki komunikat i strona robi się niższa —
+  // na telefonie komunikat lądowałby nad ekranem. Przewiń do sekcji i ustaw na nim fokus.
+  useEffect(() => {
+    if (submitStatus !== "success" || !sectionRef.current) return;
+    const frame = requestAnimationFrame(() => {
+      if (sectionRef.current) scrollToSection(sectionRef.current);
+      successRef.current?.focus({ preventScroll: true });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [submitStatus]);
   const [slotsError, setSlotsError] = useState(false);
 
   const content = {
@@ -172,6 +186,7 @@ export default function BookingCalendar({ lang = "pl" }: BookingCalendarProps) {
 
   return (
     <section
+      ref={sectionRef}
       id="booking"
       className="mt-12 scroll-mt-28 rounded-xl border border-primary/25 bg-primary/[0.06] p-6 md:p-8"
     >
@@ -190,9 +205,12 @@ export default function BookingCalendar({ lang = "pl" }: BookingCalendarProps) {
 
         {submitStatus === "success" ? (
           <motion.div
+            ref={successRef}
+            tabIndex={-1}
+            role="status"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            className="p-6 bg-primary/20 border border-primary rounded-xl"
+            className="p-6 bg-primary/20 border border-primary rounded-xl outline-none"
           >
             <p className="text-primary font-semibold text-lg mb-4">{emailSent ? t.success : t.successNoEmail}</p>
             <button
