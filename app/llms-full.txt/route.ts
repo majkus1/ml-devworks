@@ -38,7 +38,7 @@ export function GET() {
     "",
     "Contact: office@ml-devworks.com, +48 516 598 792, Rynek Główny 34/15, 31-010 Kraków, Poland.",
     "Contact pages: https://ml-devworks.com/kontakt (PL), https://ml-devworks.com/en/contact (EN).",
-    "Typical response: within 2-5 days after a clear description of the idea or problem, often with a free interactive prototype.",
+    "Typical response: a proposed solution within 2-5 days of receiving the description; a free prototype when the solution can be shown on a simple example.",
     "AI advisor: the website hosts an AI assistant that suggests what to automate in a visitor's company and forwards the conversation to the developer.",
     "",
     "## Services (English)",

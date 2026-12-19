@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { StarIcon } from "@/components/ui/icons";
+import { formatRating, reviewsCount } from "@/lib/plural";
+import { OFFER } from "@/lib/offer";
 
 interface TrustBarProps {
   lang?: "pl" | "en";
@@ -29,28 +31,29 @@ export default function TrustBar({ lang = "pl" }: TrustBarProps) {
     };
   }, [lang]);
 
-  const ratingValue = rating ? rating.value.toFixed(1).replace(".", isPl ? "," : ".") : isPl ? "5,0" : "5.0";
+  const ratingValue = formatRating(rating ? rating.value : 5, lang);
   const reviewsLabel =
     rating && rating.total > 0
       ? isPl
-        ? `${rating.total} ${rating.total === 1 ? "opinia" : rating.total < 5 ? "opinie" : "opinii"} w Google`
-        : `${rating.total} ${rating.total === 1 ? "review" : "reviews"} on Google`
+        ? `${reviewsCount(rating.total, lang)} w Google`
+        : `${reviewsCount(rating.total, lang)} on Google`
       : isPl
         ? "opinie w Google"
         : "Google reviews";
 
   const stats = [
     {
-      value: isPl ? "2–5 dni" : "2–5 days",
-      label: isPl ? "do bezpłatnego prototypu" : "to a free prototype",
+      value: OFFER[lang].proposalTime,
+      label: OFFER[lang].proposalLabel,
     },
     {
       value: isPl ? "3–14 dni" : "3–14 days",
       label: isPl ? "do pierwszej działającej automatyzacji" : "to the first working automation",
     },
     {
-      value: isPl ? "od 2 500 zł" : "from PLN 2,500",
-      label: isPl ? "netto, cena znana przed startem" : "net, price agreed before we start",
+      // Cena jest już w hero — tu inny fakt zamiast powtórzenia.
+      value: isPl ? "1 osoba" : "1 person",
+      label: isPl ? "od analizy po utrzymanie, bez pośredników" : "from analysis to maintenance, no middlemen",
     },
   ];
 

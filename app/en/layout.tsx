@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   metadataBase: new URL("https://ml-devworks.com"),
   title: "Business apps, websites and AI automation | ML DevWorks",
-  description: "Krakow developer building business apps, websites, booking systems, API/CRM integrations and AI automation. Direct cooperation and fast prototypes.",
+  description: "I automate enquiry handling, reports, and copying data between systems for SMEs in Poland and the EU. From PLN 2,500 net. Developer in Krakow.",
   keywords: ["web development", "web applications", "mobile applications", "online stores", "devops", "cloud deployment", "cloud deployments", "development"],
   authors: [{ name: "ML DevWorks" }],
   creator: "ML DevWorks",
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     url: "https://ml-devworks.com/en",
     siteName: "ML DevWorks",
     title: "Business apps, websites and AI automation | ML DevWorks",
-    description: "Krakow developer building business apps, websites, booking systems, API/CRM integrations and AI automation. Direct cooperation and fast prototypes.",
+    description: "I automate enquiry handling, reports, and copying data between systems for SMEs in Poland and the EU. From PLN 2,500 net. Developer in Krakow.",
     images: [
       {
         url: "https://ml-devworks.com/ogimg.png",
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Business apps, websites and AI automation | ML DevWorks",
-    description: "Krakow developer building business apps, websites, booking systems, API/CRM integrations and AI automation. Direct cooperation and fast prototypes.",
+    description: "I automate enquiry handling, reports, and copying data between systems for SMEs in Poland and the EU. From PLN 2,500 net. Developer in Krakow.",
     images: ["https://ml-devworks.com/ogimg.png"],
   },
   alternates: {

@@ -37,7 +37,7 @@ export const blogPosts: BlogPost[] = [
       en: "What construction management software should do, when off-the-shelf is enough and when a custom app pays off. KSeF, split payment, an AI assistant, and prices.",
     },
     publishedAt: "2026-11-30",
-    dateModified: "2026-11-30",
+    dateModified: "2026-12-19",
     readingTime: { pl: "8 min", en: "8 min" },
     keywords: {
       pl: [
@@ -509,7 +509,7 @@ export const blogPosts: BlogPost[] = [
       en: "How to automate tickets and contact center work with AI: three automation levels, a step-by-step flow, integrations, metrics, costs, and risks.",
     },
     publishedAt: "2026-09-04",
-    dateModified: "2026-09-06",
+    dateModified: "2026-12-19",
     readingTime: { pl: "10 min", en: "10 min" },
     keywords: {
       pl: [
@@ -540,7 +540,7 @@ export const blogPosts: BlogPost[] = [
         },
         {
           q: "Jaki procent zgłoszeń może obsłużyć AI bez człowieka?",
-          a: "Realistycznie 40-60% po 2-3 miesiącach dostrajania bazy wiedzy. Pozostałe sprawy trafiają do zespołu już sklasyfikowane i z gotowym kontekstem, co skraca czas ich obsługi.",
+          a: "To zależy od udziału powtarzalnych pytań w Twoich zgłoszeniach, dlatego mierzę go w pilotażu na prawdziwych sprawach, zanim AI zacznie odpowiadać samodzielnie. Pozostałe sprawy trafiają do zespołu już sklasyfikowane i z gotowym kontekstem, co skraca czas ich obsługi.",
         },
         {
           q: "Ile kosztuje automatyzacja procesów w contact center?",
@@ -558,7 +558,7 @@ export const blogPosts: BlogPost[] = [
         },
         {
           q: "What share of tickets can AI handle without a human?",
-          a: "Realistically 40-60% after 2-3 months of tuning the knowledge base. The remaining cases reach the team already classified and with ready context, which shortens handling time.",
+          a: "It depends on the share of repetitive questions in your tickets, so I measure it in a pilot on real cases before AI starts replying on its own. The remaining cases reach the team already classified and with ready context, which shortens handling time.",
         },
         {
           q: "How much does contact center process automation cost?",
@@ -746,7 +746,7 @@ export const blogPosts: BlogPost[] = [
       en: "Simple automation from PLN 2,500 net, integrations PLN 8,000–18,000. A payback calculator, an example ROI calculation, and what drives the cost.",
     },
     publishedAt: "2026-07-06",
-    dateModified: "2026-11-30",
+    dateModified: "2026-12-19",
     readingTime: { pl: "10 min", en: "10 min" },
     keywords: {
       pl: [
@@ -941,7 +941,7 @@ export const blogPosts: BlogPost[] = [
       en: "How to organize API, CRM, ERP, forms, payments, and reporting integrations. A practical plan for companies that want to reduce manual data entry.",
     },
     publishedAt: "2026-06-18",
-    dateModified: "2026-07-06",
+    dateModified: "2026-12-19",
     readingTime: { pl: "10 min", en: "10 min" },
     keywords: {
       pl: [

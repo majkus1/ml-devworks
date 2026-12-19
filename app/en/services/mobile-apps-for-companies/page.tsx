@@ -57,6 +57,7 @@ export default function MobileAppsForCompaniesPage() {
     url: "https://ml-devworks.com/en/services/mobile-apps-for-companies",
     provider: {
       "@type": "ProfessionalService",
+      "@id": "https://ml-devworks.com/#organization",
       name: "ML DevWorks",
       url: "https://ml-devworks.com",
       telephone: "+48 516 598 792",

@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 import { contactConfirmationEmail } from "@/lib/emails/contactConfirmation";
 import { esc } from "@/lib/emails/shell";
+import { CONTACT_TOPICS, isContactTopic } from "@/lib/contact-topics";
 
 /**
  * Formularz kontaktowy: wiadomość do właściciela (odpowiedź trafia do klienta)
@@ -14,6 +15,9 @@ export async function POST(request: NextRequest) {
     const description = typeof body.description === "string" ? body.description.trim().slice(0, 5000) : "";
     const budget = typeof body.budget === "string" ? body.budget.trim().slice(0, 200) : "";
     const lang: "pl" | "en" = body.lang === "en" ? "en" : "pl";
+    // Temat wybrany z karty na stronie: tylko identyfikatory z listy, wszystko inne jest ignorowane.
+    const rawTopic: unknown = body.topic;
+    const topicLabel = isContactTopic(rawTopic) ? CONTACT_TOPICS[rawTopic].pl : "";
 
     if (!email || !description) {
       return NextResponse.json({ error: "Email and description are required" }, { status: 400 });
@@ -43,7 +47,7 @@ export async function POST(request: NextRequest) {
       from: `"ML DevWorks Contact Form" <${gmailEmail}>`,
       to: gmailEmail,
       replyTo: email,
-      subject: "Nowa wiadomość z formularza kontaktowego - ML DevWorks",
+      subject: topicLabel ? `Nowa wiadomość z formularza: ${topicLabel} - ML DevWorks` : "Nowa wiadomość z formularza kontaktowego - ML DevWorks",
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
           <h2 style="color: #14804a; border-bottom: 2px solid #3fd68a; padding-bottom: 10px;">
@@ -51,6 +55,7 @@ export async function POST(request: NextRequest) {
           </h2>
           <div style="background-color: #f5f5f5; padding: 20px; border-radius: 5px; margin: 20px 0;">
             <p style="margin: 10px 0;"><strong>Email klienta:</strong> <a href="mailto:${esc(email)}">${esc(email)}</a></p>
+            ${topicLabel ? `<p style="margin: 10px 0;"><strong>Temat (wybrany na stronie):</strong> ${esc(topicLabel)}</p>` : ""}
             ${budget ? `<p style="margin: 10px 0;"><strong>Budżet:</strong> ${esc(budget)}</p>` : ""}
             <p style="margin: 10px 0;"><strong>Wersja strony:</strong> ${lang === "en" ? "angielska" : "polska"}</p>
           </div>
@@ -67,7 +72,7 @@ export async function POST(request: NextRequest) {
       text: `Nowa wiadomość z formularza kontaktowego - ML DevWorks
 
 Email klienta: ${email}
-${budget ? `Budżet: ${budget}\n` : ""}Wersja strony: ${lang === "en" ? "angielska" : "polska"}
+${topicLabel ? `Temat: ${topicLabel}\n` : ""}${budget ? `Budżet: ${budget}\n` : ""}Wersja strony: ${lang === "en" ? "angielska" : "polska"}
 
 Opis projektu:
 ${description}

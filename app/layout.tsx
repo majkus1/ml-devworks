@@ -19,7 +19,7 @@ const display = Schibsted_Grotesk({ subsets: ["latin", "latin-ext"], variable: "
 export const metadata: Metadata = {
   metadataBase: new URL("https://ml-devworks.com"),
   title: "Automatyzacje AI dla firm i aplikacje na zamówienie | ML DevWorks",
-  description: "Agenci AI, aplikacje i integracje dla małych i średnich firm. Działający prototyp w 2–5 dni za darmo, automatyzacje od 2 500 zł netto. Programista z Krakowa.",
+  description: "Automatyzuję obsługę zapytań, raporty i przepisywanie danych między systemami. Wdrożenia od 2 500 zł netto. Opisz proces i poznaj możliwy zakres prac.",
   keywords: ["strony internetowe", "aplikacje webowe", "aplikacje mobilne", "sklepy internetowe", "devops", "wdrożenia w chmurze", "cloud deployment", "development"],
   authors: [{ name: "ML DevWorks" }],
   creator: "ML DevWorks",
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     url: "https://ml-devworks.com",
     siteName: "ML DevWorks",
     title: "Automatyzacje AI dla firm i aplikacje na zamówienie | ML DevWorks",
-    description: "Agenci AI, aplikacje i integracje dla małych i średnich firm. Działający prototyp w 2–5 dni za darmo, automatyzacje od 2 500 zł netto. Programista z Krakowa.",
+    description: "Automatyzuję obsługę zapytań, raporty i przepisywanie danych między systemami. Wdrożenia od 2 500 zł netto. Opisz proces i poznaj możliwy zakres prac.",
     images: [
       {
         url: "https://ml-devworks.com/ogimg.png",
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Automatyzacje AI dla firm i aplikacje na zamówienie | ML DevWorks",
-    description: "Agenci AI, aplikacje i integracje dla małych i średnich firm. Działający prototyp w 2–5 dni za darmo, automatyzacje od 2 500 zł netto. Programista z Krakowa.",
+    description: "Automatyzuję obsługę zapytań, raporty i przepisywanie danych między systemami. Wdrożenia od 2 500 zł netto. Opisz proces i poznaj możliwy zakres prac.",
     images: ["https://ml-devworks.com/ogimg.png"],
   },
   alternates: {
@@ -121,7 +121,8 @@ export default async function RootLayout({
                   window.__pendingHash = window.location.hash;
                   // Remove hash temporarily to prevent browser scroll
                   if (window.history && window.history.replaceState) {
-                    window.history.replaceState(null, null, window.location.pathname);
+                    // Zachowaj parametry (np. ?temat=… wybranego tematu formularza), zdejmij tylko kotwicę.
+                    window.history.replaceState(null, null, window.location.pathname + window.location.search);
                   }
                 }
               })();

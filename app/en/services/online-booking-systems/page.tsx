@@ -39,6 +39,7 @@ function BookingSystemsSchema() {
     url: "https://ml-devworks.com/en/services/online-booking-systems",
     provider: {
       "@type": "ProfessionalService",
+      "@id": "https://ml-devworks.com/#organization",
       name: "ML DevWorks",
       url: "https://ml-devworks.com",
       telephone: "+48 516 598 792",

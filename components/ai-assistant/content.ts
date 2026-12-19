@@ -10,7 +10,7 @@ export const assistantContent = {
     howItWorks: [
       { title: "Opisz proces", text: "Branża, co robicie ręcznie, jakich narzędzi używacie, ile zapytań albo zamówień obsługujecie." },
       { title: "Dostań propozycje", text: "Asystent zaproponuje 2-3 kierunki automatyzacji z typowym efektem i orientacyjnym budżetem." },
-      { title: "Wyślij rozmowę", text: "Zostaw e-mail, a ja dostanę transkrypt i podsumowanie. Wracam w 2-5 dni z bezpłatnym prototypem lub konkretną propozycją." },
+      { title: "Wyślij rozmowę", text: "Zostaw e-mail, a ja dostanę transkrypt i podsumowanie. W 2–5 dni wracam z propozycją rozwiązania, a gdy to możliwe z bezpłatnym prototypem." },
     ],
     chatTitle: "Asystent ML DevWorks",
     chatStatusOnline: "Odpowiada w kilka sekund",
@@ -37,7 +37,7 @@ export const assistantContent = {
     openFabAria: "Otwórz asystenta AI",
     sendToOwner: "Wyślij rozmowę do ML DevWorks",
     sendToOwnerHint: "Michał dostanie transkrypt i podsumowanie, a Ty odpowiedź w 2-5 dni.",
-    disclaimer: "AI może się mylić. Kwoty są orientacyjne, wycena zawsze po rozmowie.",
+    disclaimer: "AI może się mylić. Kwoty są orientacyjne, wycena zawsze po rozmowie. Nie wpisuj haseł ani danych klientów.",
     limitReached: "To już limit wiadomości w tej rozmowie. Wyślij ją do ML DevWorks, a Michał odpowie osobiście.",
     sentBanner: (email: string) => `Rozmowa wysłana. Michał odezwie się na ${email} w ciągu 2-5 dni.`,
     unavailableTitle: "Asystent chwilowo niedostępny",
@@ -52,7 +52,7 @@ export const assistantContent = {
     retry: "Spróbuj ponownie",
     form: {
       title: "Wyślij rozmowę do ML DevWorks",
-      subtitle: "Zostaw e-mail, żebym mógł odpowiedzieć. Pozostałe pola są opcjonalne, ale przyspieszą przygotowanie prototypu.",
+      subtitle: "Do Michała trafi cała ta rozmowa (transkrypt), krótkie podsumowanie przygotowane przez AI i dane z tego formularza. Wymagany jest tylko e-mail, żeby móc odpowiedzieć.",
       email: "Twój e-mail",
       name: "Imię (opcjonalnie)",
       phone: "Telefon (opcjonalnie)",
@@ -66,10 +66,10 @@ export const assistantContent = {
       consentRequired: "Zgoda jest wymagana, żeby móc odpowiedzieć.",
       successTitle: "Wysłane!",
       successText: (email: string) =>
-        `Dziękuję. Rozmowa trafiła do Michała. Odpowiedź przyjdzie na ${email} zwykle w ciągu 2-5 dni - często razem z bezpłatnym prototypem.`,
+        `Dziękuję. Rozmowa trafiła do Michała. Propozycja rozwiązania przyjdzie na ${email} w ciągu 2–5 dni.`,
       errorGeneric: "Nie udało się wysłać. Spróbuj ponownie albo napisz na office@ml-devworks.com.",
       errorRate: "Za dużo wysyłek w krótkim czasie. Spróbuj za kilka minut.",
-      privacyNote: "Dane wykorzystuję wyłącznie do odpowiedzi na to zapytanie. Nie zapisuję rozmowy w bazie - trafia tylko na moją skrzynkę.",
+      privacyNote: "Dane wykorzystuję wyłącznie do odpowiedzi na to zapytanie. Nie zapisuję rozmowy w bazie - trafia tylko na moją skrzynkę. Odpowiedzi asystenta generuje model AI (OpenAI API) na podstawie wiadomości z czatu.",
     },
     a11y: {
       log: "Rozmowa z asystentem AI",
@@ -88,7 +88,7 @@ export const assistantContent = {
     howItWorks: [
       { title: "Describe the process", text: "Industry, what you do manually, which tools you use, how many enquiries or orders you handle." },
       { title: "Get suggestions", text: "The assistant proposes 2-3 automation directions with typical effects and an indicative budget." },
-      { title: "Send the conversation", text: "Leave your email and I receive the transcript and summary. I reply within 2-5 days with a free prototype or a concrete proposal." },
+      { title: "Send the conversation", text: "Leave your email and I receive the transcript and summary. Within 2–5 days I come back with a proposed solution, and where possible a free prototype." },
     ],
     chatTitle: "ML DevWorks assistant",
     chatStatusOnline: "Replies in seconds",
@@ -115,7 +115,7 @@ export const assistantContent = {
     openFabAria: "Open the AI assistant",
     sendToOwner: "Send conversation to ML DevWorks",
     sendToOwnerHint: "Michał receives the transcript and summary; you get a reply within 2-5 days.",
-    disclaimer: "AI can make mistakes. Amounts are indicative; the estimate follows a conversation.",
+    disclaimer: "AI can make mistakes. Amounts are indicative; the estimate follows a conversation. Don't enter passwords or customer data.",
     limitReached: "You reached the message limit for this conversation. Send it to ML DevWorks and Michał will reply personally.",
     sentBanner: (email: string) => `Conversation sent. Michał will reply to ${email} within 2-5 days.`,
     unavailableTitle: "Assistant temporarily unavailable",
@@ -130,7 +130,7 @@ export const assistantContent = {
     retry: "Try again",
     form: {
       title: "Send conversation to ML DevWorks",
-      subtitle: "Leave your email so I can reply. Other fields are optional but speed up prototype preparation.",
+      subtitle: "Michał will receive this whole conversation (transcript), a short AI-generated summary, and the details from this form. Only your email is required so he can reply.",
       email: "Your email",
       name: "Name (optional)",
       phone: "Phone (optional)",
@@ -144,10 +144,10 @@ export const assistantContent = {
       consentRequired: "Consent is required so I can reply.",
       successTitle: "Sent!",
       successText: (email: string) =>
-        `Thank you. The conversation reached Michał. A reply will arrive at ${email} usually within 2-5 days - often together with a free prototype.`,
+        `Thank you. The conversation reached Michał. A proposed solution will arrive at ${email} within 2–5 days.`,
       errorGeneric: "Sending failed. Try again or write to office@ml-devworks.com.",
       errorRate: "Too many submissions in a short time. Try again in a few minutes.",
-      privacyNote: "I use the data only to reply to this enquiry. The conversation is not stored in a database - it goes only to my inbox.",
+      privacyNote: "I use the data only to reply to this enquiry. The conversation is not stored in a database - it goes only to my inbox. The assistant's replies are generated by an AI model (OpenAI API) from the chat messages.",
     },
     a11y: {
       log: "Conversation with the AI assistant",

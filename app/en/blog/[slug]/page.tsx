@@ -95,6 +95,7 @@ function ArticleSchema({ post }: { post: BlogPost }) {
     },
     publisher: {
       "@type": "Organization",
+      "@id": "https://ml-devworks.com/#organization",
       name: "ML DevWorks",
       url: baseUrl,
       logo: { "@type": "ImageObject", url: `${baseUrl}/primary-on-transparent-logo.png` },

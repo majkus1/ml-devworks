@@ -4,9 +4,9 @@ import Footer from "@/components/Footer";
 import StructuredData from "@/components/StructuredData";
 import ContactPageContent from "@/components/pages/ContactPageContent";
 
-const TITLE = "Kontakt ML DevWorks: e-mail, telefon, Kraków | ML DevWorks";
+const TITLE = "Kontakt i wycena automatyzacji | ML DevWorks";
 const DESCRIPTION =
-  "Kontakt z ML DevWorks (Michał Lipka): office@ml-devworks.com, +48 516 598 792, Kraków. Opisz projekt lub zapytaj asystenta AI. Odpowiedź w 2-5 dni.";
+  "Kontakt z ML DevWorks (Michał Lipka): office@ml-devworks.com, +48 516 598 792, Kraków. Opisz proces do wyceny albo zapytaj asystenta AI. Propozycja w 2–5 dni.";
 
 export const metadata: Metadata = {
   title: TITLE,

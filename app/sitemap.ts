@@ -3,11 +3,10 @@ import { blogPosts } from "@/lib/blog";
 import { serviceItems } from "@/lib/services";
 import { solutions } from "@/lib/solutions";
 import { caseStudies } from "@/lib/case-studies";
+import { CONTENT_DATES, SERVICE_DATES } from "@/lib/content-dates";
 
 const BASE_URL = "https://ml-devworks.com";
-const SITE_LAST_MODIFIED = new Date("2026-09-06");
-/** Usługi zmienione później niż reszta serwisu. */
-const SERVICE_LAST_MODIFIED: Record<string, string> = { devops: "2026-09-27", "automation-ai": "2026-09-27" };
+// lastmod z dat istotnych zmian treści (lib/content-dates.ts), a nie z daty builda.
 
 function localizedEntry({
   plPath,
@@ -57,7 +56,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     localizedEntry({
       plPath: service.href.pl,
       enPath: service.href.en,
-      lastModified: SERVICE_LAST_MODIFIED[service.id] ? new Date(SERVICE_LAST_MODIFIED[service.id]) : SITE_LAST_MODIFIED,
+      lastModified: new Date(SERVICE_DATES[service.id] ?? SERVICE_DATES.default),
       changeFrequency: "monthly",
       priority: 0.9,
     }),
@@ -110,21 +109,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...localizedEntry({
       plPath: "",
       enPath: "/en",
-      lastModified: SITE_LAST_MODIFIED,
+      lastModified: new Date(CONTENT_DATES.home),
       changeFrequency: "monthly",
       priority: 1,
     }),
     ...localizedEntry({
       plPath: "/uslugi",
       enPath: "/en/services",
-      lastModified: SITE_LAST_MODIFIED,
+      lastModified: new Date(CONTENT_DATES.services),
       changeFrequency: "monthly",
       priority: 0.95,
     }),
     ...localizedEntry({
       plPath: "/programista-krakow",
       enPath: "/en/software-developer-krakow",
-      lastModified: SITE_LAST_MODIFIED,
+      lastModified: new Date(CONTENT_DATES.local),
       changeFrequency: "monthly",
       priority: 0.85,
     }),
@@ -134,7 +133,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...localizedEntry({
       plPath: "/kontakt",
       enPath: "/en/contact",
-      lastModified: SITE_LAST_MODIFIED,
+      lastModified: new Date(CONTENT_DATES.contact),
       changeFrequency: "monthly",
       priority: 0.8,
     }),

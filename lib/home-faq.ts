@@ -29,7 +29,7 @@ export const homeFaq: Record<SiteLang, FaqItem[]> = {
     },
     {
       q: "Czy można dostać prototyp przed decyzją o wdrożeniu?",
-      a: "Po dokładnym opisie pomysłu lub problemu wracam zwykle w ciągu 2-5 dni z kierunkiem rozwiązania, zakresem i w wielu przypadkach interaktywnym prototypem do omówienia.",
+      a: "W ciągu 2–5 dni od otrzymania opisu wracam z propozycją rozwiązania i zakresem. Jeśli da się ją pokazać na prostym przykładzie, przygotowuję bezpłatny prototyp do omówienia. Przy większych systemach prototyp powstaje w ramach wdrożenia.",
     },
   ],
   en: [
@@ -55,7 +55,7 @@ export const homeFaq: Record<SiteLang, FaqItem[]> = {
     },
     {
       q: "Can I get a prototype before deciding on implementation?",
-      a: "After a clear description of the idea or problem, I usually return within 2-5 days with a solution direction, scope, and often an interactive prototype for discussion.",
+      a: "Within 2–5 days of receiving your description I come back with a proposed solution and scope. If it can be shown on a simple example, I build a free prototype to discuss. For larger systems the prototype is part of the implementation.",
     },
   ],
 };

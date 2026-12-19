@@ -157,7 +157,7 @@ export default function BookingCalendar({ lang = "pl" }: BookingCalendarProps) {
       if (res.ok && data.success) {
         setEmailSent(data.emailSent !== false);
         setSubmitStatus("success");
-        track("booking", { form: "booking_calendar" });
+        track("booking", { channel: "calendar" });
         setSelectedDate(null);
         setSelectedSlot(null);
         setSlots([]);

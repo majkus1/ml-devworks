@@ -7,6 +7,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { projects, type Project } from "@/lib/projects";
 import { caseStudies, caseStudyHref } from "@/lib/case-studies";
+import { formatRating, reviewsCount } from "@/lib/plural";
+import { track } from "@/lib/analytics";
 
 interface RealizationsProps {
   lang?: "pl" | "en";
@@ -146,12 +148,10 @@ function GoogleReviewsInline({ lang }: { lang: "pl" | "en" }) {
     pl: {
       title: "Opinie klientów",
       viewOnGoogle: "Zobacz wszystkie opinie na Google",
-      reviews: "opinii",
     },
     en: {
       title: "Client Reviews",
       viewOnGoogle: "View all reviews on Google",
-      reviews: "reviews",
     },
   };
 
@@ -182,11 +182,9 @@ function GoogleReviewsInline({ lang }: { lang: "pl" | "en" }) {
                 />
               ))}
             </div>
-            <span className="text-lg md:text-xl font-bold">{overallRating.toFixed(1)}</span>
+            <span className="text-lg md:text-xl font-bold">{formatRating(overallRating, lang)}</span>
           </div>
-          <span className="text-muted">
-            ({totalRatings} {t.reviews})
-          </span>
+          <span className="text-muted">({reviewsCount(totalRatings, lang)})</span>
         </div>
       )}
 
@@ -232,6 +230,9 @@ function GoogleReviewsInline({ lang }: { lang: "pl" | "en" }) {
         ))}
       </div>
 
+
+        </>
+      )}
       <div className="text-center">
         <a
           href="https://www.google.com/maps/place/ML+Devworks/@50.0624834,19.9337611,17z/data=!3m1!4b1!4m6!3m5!1s0x425626465742ffe9:0xa1672c4591c41c29!8m2!3d50.06248!4d19.936336!16s%2Fg%2F11yrt8l9fl?entry=ttu"
@@ -245,8 +246,6 @@ function GoogleReviewsInline({ lang }: { lang: "pl" | "en" }) {
           </svg>
         </a>
       </div>
-        </>
-      )}
 
       <PlanopiaReviews lang={lang} />
     </div>
@@ -259,6 +258,7 @@ export default function Realizations({ lang = "pl" }: RealizationsProps) {
 
   const openModal = (project: Project) => {
     setSelectedProject(project);
+    track("case_open", { channel: "gallery" });
   };
 
   const closeModal = () => {
@@ -591,6 +591,11 @@ function ProjectCard({
             <span className="rounded-full border border-ink/15 bg-paper/95 px-3 py-1 text-xs font-semibold text-ink">
               {project.projectType[lang]}
             </span>
+            {project.ownProduct && (
+              <span className="rounded-full border border-ink/15 bg-paper/95 px-3 py-1 text-xs font-semibold text-ink-soft">
+                {lang === "pl" ? "Projekt własny" : "Own product"}
+              </span>
+            )}
             {project.inDevelopment && (
               <span className="rounded-full border border-primary/30 bg-paper/95 px-3 py-1 text-xs font-semibold text-primary">
                 {lang === "pl" ? "W rozwoju" : "In development"}
@@ -620,13 +625,22 @@ function ProjectCard({
 
         <ResultTiles project={project} lang={lang} className="mt-5" />
 
-        <div className="mt-auto flex items-center gap-3 pt-6">
+        <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 pt-6">
           <button type="button" onClick={onOpenModal} className="btn-link">
             {lang === "pl" ? "Szczegóły i zrzuty ekranu" : "Details and screenshots"}
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M5 12h14M13 6l6 6-6 6" />
             </svg>
           </button>
+          {/* Zwykły link HTML do pełnego opisu (dla wyszukiwarek, czytników ekranu i otwierania w nowej karcie). */}
+          {caseStudies.some((item) => item.projectId === project.id) && (
+            <Link
+              href={caseStudyHref(caseStudies.find((item) => item.projectId === project.id)!, lang)}
+              className="text-sm font-medium text-ink-soft underline decoration-ink/25 underline-offset-4 hover:text-primary"
+            >
+              {lang === "pl" ? "Pełny opis realizacji" : "Full case study"}
+            </Link>
+          )}
           {project.images && project.images.length > 1 && (
             <div className="ml-auto flex -space-x-2">
               {project.images.slice(1, 4).map((image, index) => (

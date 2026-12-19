@@ -1,0 +1,142 @@
+{
+  "base": "http://localhost:3100",
+  "runs": 3,
+  "results": {
+    "/ mobile": {
+      "perf": 74,
+      "a11y": 100,
+      "bp": 100,
+      "seo": 92,
+      "lcp_s": 3.29,
+      "cls": 0,
+      "tbt_ms": 631,
+      "fcp_s": 2.18,
+      "kb": 728,
+      "lcpElement": "",
+      "runs": [
+        74,
+        74,
+        76
+      ]
+    },
+    "/ desktop": {
+      "perf": 99,
+      "a11y": 100,
+      "bp": 100,
+      "seo": 92,
+      "lcp_s": 0.82,
+      "cls": 0,
+      "tbt_ms": 32,
+      "fcp_s": 0.6,
+      "kb": 736,
+      "lcpElement": "",
+      "runs": [
+        99,
+        99,
+        99
+      ]
+    },
+    "/uslugi/automatyzacja-i-ai mobile": {
+      "perf": 73,
+      "a11y": 100,
+      "bp": 100,
+      "seo": 92,
+      "lcp_s": 3.24,
+      "cls": 0,
+      "tbt_ms": 706,
+      "fcp_s": 2.17,
+      "kb": 715,
+      "lcpElement": "",
+      "runs": [
+        75,
+        73,
+        73
+      ]
+    },
+    "/uslugi/automatyzacja-i-ai desktop": {
+      "perf": 99,
+      "a11y": 100,
+      "bp": 100,
+      "seo": 92,
+      "lcp_s": 0.79,
+      "cls": 0,
+      "tbt_ms": 27,
+      "fcp_s": 0.56,
+      "kb": 713,
+      "lcpElement": "",
+      "runs": [
+        99,
+        99,
+        99
+      ]
+    },
+    "/kontakt mobile": {
+      "perf": 73,
+      "a11y": 96,
+      "bp": 100,
+      "seo": 92,
+      "lcp_s": 3.4,
+      "cls": 0,
+      "tbt_ms": 681,
+      "fcp_s": 2.03,
+      "kb": 686,
+      "lcpElement": "",
+      "runs": [
+        73,
+        76,
+        73
+      ]
+    },
+    "/kontakt desktop": {
+      "perf": 100,
+      "a11y": 96,
+      "bp": 100,
+      "seo": 92,
+      "lcp_s": 0.78,
+      "cls": 0.002,
+      "tbt_ms": 19,
+      "fcp_s": 0.52,
+      "kb": 683,
+      "lcpElement": "",
+      "runs": [
+        100,
+        100,
+        99
+      ]
+    },
+    "/realizacje/panel-terminow-szkolen-bhp mobile": {
+      "perf": 75,
+      "a11y": 96,
+      "bp": 100,
+      "seo": 92,
+      "lcp_s": 3.42,
+      "cls": 0,
+      "tbt_ms": 655,
+      "fcp_s": 2.03,
+      "kb": 690,
+      "lcpElement": "",
+      "runs": [
+        75,
+        76,
+        71
+      ]
+    },
+    "/realizacje/panel-terminow-szkolen-bhp desktop": {
+      "perf": 100,
+      "a11y": 96,
+      "bp": 100,
+      "seo": 92,
+      "lcp_s": 0.74,
+      "cls": 0,
+      "tbt_ms": 33,
+      "fcp_s": 0.53,
+      "kb": 688,
+      "lcpElement": "",
+      "runs": [
+        99,
+        100,
+        100
+      ]
+    }
+  }
+}

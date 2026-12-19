@@ -40,13 +40,13 @@ export default function AutomatyzacjaObslugiZgloszenContent({ lang }: Props) {
   const metrics = isPl
     ? [
         ["Czas pierwszej odpowiedzi", "Z godzin do sekund dla spraw powtarzalnych. To metryka, którą klienci czują najbardziej."],
-        ["Procent spraw bez udziału człowieka", "Realistycznie 40-60% po 2-3 miesiącach dostrajania bazy wiedzy."],
+        ["Procent spraw bez udziału człowieka", "Zależy od tego, ile zgłoszeń to powtarzalne pytania. Mierzę go w pilotażu na Twoich zgłoszeniach, zanim AI zacznie odpowiadać samodzielnie."],
         ["Czas obsługi sprawy przez agenta (człowieka)", "Krótszy, bo dostaje sprawę już sklasyfikowaną, z danymi i propozycją odpowiedzi."],
         ["Liczba zgłoszeń na osobę", "Rośnie bez wzrostu zatrudnienia - to główne źródło ROI w contact center."],
       ]
     : [
         ["First response time", "From hours to seconds for repetitive cases. This is the metric customers feel the most."],
-        ["Share of cases without a human", "Realistically 40-60% after 2-3 months of tuning the knowledge base."],
+        ["Share of cases without a human", "Depends on how many tickets are repetitive questions. I measure it in a pilot on your tickets before AI starts replying on its own."],
         ["Handling time per (human) agent", "Shorter, because the case arrives classified, with data and a proposed reply."],
         ["Tickets per person", "Grows without hiring - the main source of ROI in a contact center."],
       ];

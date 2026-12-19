@@ -133,7 +133,7 @@ export function BhpPanelMock({ lang, compact = false }: { lang: SiteLang; compac
           <div className="flex items-start justify-between gap-3">
             <p className="text-[15px] font-bold leading-tight">{t.panelTitle}</p>
             <div className="shrink-0 rounded-lg bg-white px-2.5 py-1.5 text-right shadow-sm">
-              <p className="text-[10px] leading-tight text-[#6b746f]">{t.forecast}</p>
+              <p className="text-[10px] leading-tight text-[#596360]">{t.forecast}</p>
               <p className="text-[13px] font-bold leading-tight text-[#11663b]">{t.forecastValue}</p>
             </div>
           </div>
@@ -145,7 +145,7 @@ export function BhpPanelMock({ lang, compact = false }: { lang: SiteLang; compac
             ))}
           </div>
           <div className="mt-3 overflow-hidden rounded-lg bg-white shadow-sm">
-            <div className={`grid ${compact ? COLS_COMPACT : COLS_FULL} gap-2 border-b border-black/[0.06] px-3 py-2 text-[10px] font-semibold uppercase tracking-wide text-[#6b746f]`}>
+            <div className={`grid ${compact ? COLS_COMPACT : COLS_FULL} gap-2 border-b border-black/[0.06] px-3 py-2 text-[10px] font-semibold uppercase tracking-wide text-[#596360]`}>
               <span>{t.cols[0]}</span>
               {!compact && <span className="hidden sm:block">{t.cols[1]}</span>}
               <span className="hidden sm:block">{t.cols[2]}</span>
@@ -175,7 +175,7 @@ function BhpMailMock({ lang }: { lang: SiteLang }) {
           <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#3fd68a] text-[11px] font-bold text-[#0a0c0b]">BHP</span>
           <div className="min-w-0">
             <p className="truncate text-[12px] font-semibold">{t.mailFrom}</p>
-            <p className="truncate text-[11px] text-[#6b746f]">{t.mailSubject}</p>
+            <p className="truncate text-[11px] text-[#596360]">{t.mailSubject}</p>
           </div>
         </div>
       </div>
@@ -188,7 +188,7 @@ function BhpMailMock({ lang }: { lang: SiteLang }) {
             </span>
           ))}
         </div>
-        <p className="mt-3 text-[11px] leading-relaxed text-[#6b746f]">{t.mailNote}</p>
+        <p className="mt-3 text-[11px] leading-relaxed text-[#596360]">{t.mailNote}</p>
       </div>
     </div>
   );

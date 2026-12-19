@@ -9,8 +9,11 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/api/"],
       },
       {
-        userAgent: ["GPTBot", "ChatGPT-User", "PerplexityBot", "ClaudeBot", "Claude-User"],
+        // Osobna grupa dla robotów AI zastępuje grupę „*”, więc wykluczenie /api/ trzeba powtórzyć.
+        // Decyzja o dostępie (w tym trenowaniu modeli) bez zmian: strony publiczne dozwolone.
+        userAgent: ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "PerplexityBot", "ClaudeBot", "Claude-User"],
         allow: "/",
+        disallow: ["/api/"],
       },
     ],
     sitemap: "https://ml-devworks.com/sitemap.xml",

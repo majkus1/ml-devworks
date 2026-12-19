@@ -41,6 +41,7 @@ export function ServiceOfferCatalogSchema({ serviceId, lang = "pl" }: ServiceSeo
     url: `${baseUrl}${service.href[lang]}`,
     provider: {
       "@type": "ProfessionalService",
+      "@id": "https://ml-devworks.com/#organization",
       name: "ML DevWorks",
       url: baseUrl,
       telephone: "+48 516 598 792",

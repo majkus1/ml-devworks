@@ -32,7 +32,7 @@ export default function Footer({ lang = "pl" }: FooterProps) {
         switchLang: "Polska wersja",
         rights: "All rights reserved.",
         tagline: "AI automation, business apps, and websites for small and mid-sized companies.",
-        promise: "A free working prototype within 2–5 days.",
+        promise: "A proposed solution within 2–5 days.",
       }
     : {
         services: "Usługi",
@@ -47,7 +47,7 @@ export default function Footer({ lang = "pl" }: FooterProps) {
         switchLang: "English version",
         rights: "Wszelkie prawa zastrzeżone.",
         tagline: "Automatyzacje AI, aplikacje i strony dla małych i średnich firm.",
-        promise: "Bezpłatny, działający prototyp w 2–5 dni.",
+        promise: "Propozycja rozwiązania w 2–5 dni.",
       };
 
   const homeHref = isEnglish ? "/en" : "/";

@@ -18,7 +18,7 @@ export default function AboutIntro({ lang = "pl" }: AboutIntroProps) {
         points: [
           "Ta sama osoba robi analizę, prototyp, wdrożenie i utrzymanie — nic nie ginie po drodze.",
           "Narzędzia AI przyspieszają moją pracę, więc płacisz za efekt, a nie za godziny.",
-          "Kod, konta i dane są Twoje od pierwszego dnia. Bez uzależnienia od wykonawcy.",
+          "Konta i dane są po Twojej stronie od pierwszego dnia, a prawa do kodu określa umowa.",
         ],
         name: "Michał Lipka",
         role: "Programista i analityk biznesowy, ML DevWorks",
@@ -32,7 +32,7 @@ export default function AboutIntro({ lang = "pl" }: AboutIntroProps) {
         points: [
           "The same person runs analysis, prototype, delivery, and maintenance — nothing gets lost on the way.",
           "AI tools speed up my work, so you pay for the result, not for hours.",
-          "Code, accounts, and data are yours from day one. No vendor lock-in.",
+          "Accounts and data stay on your side from day one, and code rights are set out in the contract.",
         ],
         name: "Michał Lipka",
         role: "Developer and business analyst, ML DevWorks",

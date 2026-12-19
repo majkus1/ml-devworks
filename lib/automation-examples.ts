@@ -25,7 +25,7 @@ export const automationExamples: AutomationExample[] = [
       pl: "Agent AI odpowiada w kilka sekund, dopytuje o szczegóły i zapisuje zapytanie w Twoim systemie z podsumowaniem.",
       en: "An AI agent replies within seconds, asks follow-ups, and saves the enquiry to your system with a summary.",
     },
-    effect: { pl: "Odpowiedź w sekundy zamiast godzin", en: "Reply in seconds, not hours" },
+    effect: { pl: "Każde zapytanie od razu w systemie, z pytaniem o brakujące dane", en: "Every enquiry in your system right away, with a question about missing data" },
   },
   {
     id: "tickets",
@@ -38,7 +38,7 @@ export const automationExamples: AutomationExample[] = [
       pl: "AI klasyfikuje zgłoszenia, odpowiada na powtarzalne sprawy z bazy wiedzy i przekazuje resztę człowiekowi z gotowym kontekstem.",
       en: "AI classifies tickets, answers repetitive cases from a knowledge base, and hands the rest to a human with context.",
     },
-    effect: { pl: "40-60% zgłoszeń bez udziału człowieka", en: "40-60% of tickets resolved without a human" },
+    effect: { pl: "Typowe pytania z bazy wiedzy, reszta do zespołu z kontekstem", en: "Common questions answered from the knowledge base, the rest to the team with context" },
   },
   {
     id: "orders",
@@ -64,7 +64,7 @@ export const automationExamples: AutomationExample[] = [
       pl: "AI odczytuje PDF-y, skany i maile, wyciąga dane, sprawdza je i przekazuje do systemu.",
       en: "AI reads PDFs, scans, and emails, extracts the data, validates it, and pushes it to the system.",
     },
-    effect: { pl: "Godziny pracy biurowej zamienione na minuty", en: "Hours of office work turned into minutes" },
+    effect: { pl: "Dane z dokumentów w systemie bez przepisywania", en: "Document data in your system without retyping" },
   },
   {
     id: "data-sync",
@@ -129,7 +129,7 @@ export const automationExamples: AutomationExample[] = [
       pl: "Asystent AI przygotowuje szkice odpowiedzi i dokumentów z szablonów i danych firmy.",
       en: "An AI assistant drafts replies and documents from templates and company data.",
     },
-    effect: { pl: "Kilka godzin tygodniowo na osobę z powrotem", en: "Several hours per person per week back" },
+    effect: { pl: "Powtarzalne zadania biura robią się same, zespół sprawdza wyjątki", en: "Repetitive office tasks run on their own; the team checks exceptions" },
   },
   {
     id: "field-service",
@@ -172,6 +172,34 @@ export const automationExamples: AutomationExample[] = [
   },
 ];
 
+/** Karty z dedykowaną stroną usługi albo poradnikiem (link „Zakres i ceny”). */
+const EXAMPLE_LINKS: Record<string, Record<SiteLang, { href: string; label: string }>> = {
+  leads: {
+    pl: { href: "/uslugi/automatyzacja-zapytan-ofertowych", label: "Zakres i ceny obsługi zapytań" },
+    en: { href: "/en/services/quote-request-automation", label: "Enquiry handling: scope and pricing" },
+  },
+  documents: {
+    pl: { href: "/uslugi/automatyzacja-faktur-ksef", label: "Faktury i KSeF: zakres i ceny" },
+    en: { href: "/en/services/invoice-automation-ksef", label: "Invoices and KSeF: scope and pricing" },
+  },
+  "data-sync": {
+    pl: { href: "/blog/integracja-systemow-w-firmie-api-crm-erp-jak-zaczac", label: "Jak zacząć integrację systemów" },
+    en: { href: "/en/blog/business-system-integration-api-crm-erp-how-to-start", label: "How to start system integration" },
+  },
+  booking: {
+    pl: { href: "/uslugi/system-zapisow-na-zajecia", label: "System zapisów: zakres i ceny" },
+    en: { href: "/en/services/class-enrollment-system", label: "Enrolment system: scope and pricing" },
+  },
+  "field-service": {
+    pl: { href: "/uslugi/system-przypomnien-o-terminach", label: "Przypomnienia o terminach: zakres i ceny" },
+    en: { href: "/en/services/deadline-reminder-system", label: "Deadline reminders: scope and pricing" },
+  },
+  hr: {
+    pl: { href: "/uslugi/aplikacja-ewidencja-czasu-pracy", label: "Ewidencja czasu pracy: zakres i ceny" },
+    en: { href: "/en/services/time-tracking-app", label: "Time tracking: scope and pricing" },
+  },
+};
+
 export function getAutomationExamples(lang: SiteLang) {
   return automationExamples.map((item) => ({
     id: item.id,
@@ -179,5 +207,6 @@ export function getAutomationExamples(lang: SiteLang) {
     problem: item.problem[lang],
     solution: item.solution[lang],
     effect: item.effect[lang],
+    link: EXAMPLE_LINKS[item.id]?.[lang],
   }));
 }

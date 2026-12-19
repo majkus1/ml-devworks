@@ -113,6 +113,11 @@ export default function AutomationExamplesSection({
                 {example.effect}
               </span>
             </p>
+            {example.link && !compact && (
+              <Link href={example.link.href} className="mt-3 text-sm font-medium text-ink-soft underline decoration-ink/25 underline-offset-4 hover:text-primary">
+                {example.link.label}
+              </Link>
+            )}
           </article>
         );
       })}

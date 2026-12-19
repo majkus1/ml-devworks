@@ -1,12 +1,14 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import BookingCalendar from "./BookingCalendar";
 import { LinkedInIcon } from "@/components/ui/icons";
 import { LINKEDIN_URL } from "@/lib/profile";
 import { track } from "@/lib/analytics";
+import { OFFER } from "@/lib/offer";
+import { CONTACT_TOPICS, TOPIC_EVENT, topicFromSearch, type ContactTopic } from "@/lib/contact-topics";
 
 interface ContactProps {
   lang?: "pl" | "en";
@@ -14,107 +16,197 @@ interface ContactProps {
   compact?: boolean;
 }
 
-export default function Contact({ lang = "pl", compact = false }: ContactProps) {
-  const [formData, setFormData] = useState({
-    email: "",
-    description: "",
-    budget: "",
-  });
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitStatus, setSubmitStatus] = useState<"idle" | "success" | "error">("idle");
+type Status = "idle" | "success" | "error";
+type ErrorKind = "validation" | "rate_limit" | "server" | "network";
+type FieldErrors = Partial<Record<"email" | "description", string>>;
 
-  const content = {
-    pl: {
-      title: "Opisz swój pomysł albo problem do rozwiązania",
-      subtitle: "Napisz, czy chodzi o aplikację, automatyzację, stronę, system rezerwacji, integrację albo naprawę istniejącego projektu.",
-      email: "Email",
-      phone: "Telefon",
-      address: "Adres",
-      role: "Programista i analityk biznesowy",
-      form: {
-        email: "Twój Email",
-        description: "Opisz dokładnie pomysł, proces albo problem",
-        descriptionPlaceholder: "Np. co dziś robicie ręcznie, ile to zajmuje i w jakich programach...",
+const EMAIL_RE = /^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/;
+
+export default function Contact({ lang = "pl", compact = false }: ContactProps) {
+  const [formData, setFormData] = useState({ email: "", description: "", budget: "" });
+  const [topic, setTopic] = useState<ContactTopic | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState<Status>("idle");
+  const [errorKind, setErrorKind] = useState<ErrorKind | null>(null);
+  const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
+  const submittingRef = useRef(false);
+  const startedRef = useRef(false);
+  const emailRef = useRef<HTMLInputElement>(null);
+  const descriptionRef = useRef<HTMLTextAreaElement>(null);
+
+  const isPl = lang === "pl";
+  const offer = OFFER[lang];
+
+  const t = isPl
+    ? {
+        title: "Opisz proces, który chcesz uprościć",
+        subtitle: "Automatyzacja, integracja, raport, aplikacja albo naprawa istniejącego projektu. Wystarczy kilka zdań.",
+        role: "Programista i analityk biznesowy",
+        email: "Twój e-mail",
+        emailPlaceholder: "twoj@email.com",
+        description: "Co chcesz uprościć?",
+        descriptionPlaceholder: "Np. codziennie przenosimy 30 zamówień z e-maili do Excela. Chcemy sprawdzać tylko wyjątki.",
+        descriptionHelp: "Wystarczą 2–3 zdania. Pomiń dane klientów, hasła i informacje poufne.",
         budget: "Szacunkowy budżet (opcjonalnie)",
-        submit: "Wyślij opis projektu",
-        submitting: "Wysyłanie...",
-        success: "Wiadomość wysłana! Skontaktuję się wkrótce.",
-        error: "Wystąpił błąd. Spróbuj ponownie lub skontaktuj się bezpośrednio.",
-        responseTime: "Po dokładnym opisie pomysłu na aplikację lub automatyzację wrócę zwykle w ciągu 2-5 dni z bezpłatnym, interaktywnym prototypem albo konkretną propozycją kolejnych kroków.",
-        prototypeTitle: "Bezpłatny prototyp po dobrym opisie",
-        prototypeText: "Jeśli opiszesz cel, użytkowników, obecny proces i oczekiwany efekt, mogę przygotować pierwszy interaktywny prototyp aplikacji lub automatyzacji za darmo. Dzięki temu szybciej zobaczysz, czy kierunek ma sens.",
-      },
-    },
-    en: {
-      title: "Describe your idea or the problem you want to solve",
-      subtitle: "Tell me whether it is an app, automation, website, booking system, integration, or an existing project that needs fixing.",
-      email: "Email",
-      phone: "Phone",
-      address: "Address",
-      role: "Developer and business analyst",
-      form: {
-        email: "Your Email",
-        description: "Describe your idea, process, or problem in detail",
-        descriptionPlaceholder: "E.g. what you do manually today, how long it takes, and in which tools...",
+        budgetPlaceholder: "np. 5 000–10 000 zł",
+        submit: "Wyślij opis procesu",
+        submitting: "Wysyłanie…",
+        topicLabel: "Temat",
+        topicRemove: "Usuń temat",
+        success: "Dziękuję, opis dotarł. Potwierdzenie wysłałem na podany e-mail.",
+        errors: {
+          emailEmpty: "Podaj adres e-mail, na który mam odpowiedzieć.",
+          emailInvalid: "Sprawdź adres e-mail, np. jan@firma.pl.",
+          descriptionEmpty: "Opisz w 2–3 zdaniach, co chcesz uprościć.",
+          validation: "Popraw zaznaczone pola i wyślij ponownie.",
+          rate_limit: "Za dużo prób w krótkim czasie. Spróbuj za kilka minut albo napisz na office@ml-devworks.com.",
+          server: "Nie udało się wysłać. Twój opis został w formularzu — spróbuj ponownie albo napisz na office@ml-devworks.com lub zadzwoń: +48 516 598 792.",
+          network: "Brak połączenia. Twój opis został w formularzu — spróbuj ponownie za chwilę.",
+        },
+        privacy: "Wiadomość trafia bezpośrednio do mnie (Michał Lipka, ML DevWorks). Na podany adres wyślę potwierdzenie i odpowiedź.",
+        nextTitle: "Co dzieje się po wysłaniu",
+        nextSteps: [
+          "Czytam opis i w razie potrzeby dopytuję mailem.",
+          "W 2–5 dni wracam z propozycją rozwiązania. Gdy da się ją pokazać na prostym przykładzie, przygotowuję bezpłatny prototyp.",
+          "Ty decydujesz, czy idziemy dalej — bez zobowiązań.",
+        ],
+        prototypeTitle: "Kiedy przygotowuję bezpłatny prototyp",
+        prototypeText:
+          "Gdy rozwiązanie da się pokazać na prostym przykładzie, np. na kilku Twoich zapytaniach, fakturach albo plikach. Przy większych systemach zaczynam od propozycji zakresu i ceny, a prototyp powstaje w ramach wdrożenia.",
+        formLabel: "Formularz kontaktowy",
+      }
+    : {
+        title: "Describe the process you want to simplify",
+        subtitle: "Automation, an integration, a report, an app, or fixing an existing project. A few sentences are enough.",
+        role: "Developer and business analyst",
+        email: "Your email",
+        emailPlaceholder: "you@company.com",
+        description: "What do you want to simplify?",
+        descriptionPlaceholder: "E.g. every day we copy 30 orders from emails into a spreadsheet. We only want to check the exceptions.",
+        descriptionHelp: "2–3 sentences are enough. Leave out customer data, passwords, and confidential information.",
         budget: "Estimated budget (optional)",
-        submit: "Send project brief",
-        submitting: "Sending...",
-        success: "Message sent! I will contact you soon.",
-        error: "An error occurred. Please try again or contact me directly.",
-        responseTime: "After a detailed description of an app or automation idea, I usually come back within 2-5 days with a free interactive prototype or a concrete proposal for next steps.",
-        prototypeTitle: "Free prototype after a clear brief",
-        prototypeText: "If you describe the goal, users, current process, and expected result, I can prepare a first interactive prototype for your app or automation for free. This helps you quickly see whether the direction makes sense.",
-      },
-    },
+        budgetPlaceholder: "e.g. PLN 5,000–10,000",
+        submit: "Send process description",
+        submitting: "Sending…",
+        topicLabel: "Topic",
+        topicRemove: "Remove topic",
+        success: "Thank you, your description arrived. I've sent a confirmation to your email.",
+        errors: {
+          emailEmpty: "Enter the email address I should reply to.",
+          emailInvalid: "Check the email address, e.g. john@company.com.",
+          descriptionEmpty: "Describe in 2–3 sentences what you want to simplify.",
+          validation: "Fix the highlighted fields and send again.",
+          rate_limit: "Too many attempts in a short time. Try again in a few minutes or email office@ml-devworks.com.",
+          server: "Sending failed. Your description is still in the form — try again, email office@ml-devworks.com, or call +48 516 598 792.",
+          network: "No connection. Your description is still in the form — try again in a moment.",
+        },
+        privacy: "Your message goes directly to me (Michał Lipka, ML DevWorks). I'll send a confirmation and my reply to the address you give.",
+        nextTitle: "What happens next",
+        nextSteps: [
+          "I read your description and ask follow-up questions by email if needed.",
+          "Within 2–5 days I come back with a proposed solution. If it can be shown on a simple example, I build a free prototype.",
+          "You decide whether we continue — no commitment.",
+        ],
+        prototypeTitle: "When I build a free prototype",
+        prototypeText:
+          "When the solution can be shown on a simple example, e.g. a few of your enquiries, invoices, or files. For larger systems I start with a proposed scope and price, and the prototype is part of the implementation.",
+        formLabel: "Contact form",
+      };
+
+  // Temat z adresu (?temat=… / ?topic=…) przy wejściu i po kliknięciu karty z tematem na tej samej stronie.
+  const readTopic = useCallback(() => {
+    const fromUrl = topicFromSearch(window.location.search);
+    if (fromUrl) setTopic(fromUrl);
+  }, []);
+  useEffect(() => {
+    readTopic();
+    window.addEventListener(TOPIC_EVENT, readTopic);
+    window.addEventListener("popstate", readTopic);
+    return () => {
+      window.removeEventListener(TOPIC_EVENT, readTopic);
+      window.removeEventListener("popstate", readTopic);
+    };
+  }, [readTopic]);
+
+  const removeTopic = () => {
+    setTopic(null);
+    const url = new URL(window.location.href);
+    url.searchParams.delete("temat");
+    url.searchParams.delete("topic");
+    window.history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
   };
 
-  const t = content[lang];
+  const validate = (): FieldErrors => {
+    const errors: FieldErrors = {};
+    const email = formData.email.trim();
+    if (!email) errors.email = t.errors.emailEmpty;
+    else if (!EMAIL_RE.test(email)) errors.email = t.errors.emailInvalid;
+    if (!formData.description.trim()) errors.description = t.errors.descriptionEmpty;
+    return errors;
+  };
+
+  const fail = (kind: ErrorKind) => {
+    setSubmitStatus("error");
+    setErrorKind(kind);
+    track("form_error", { channel: kind });
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (submittingRef.current) return; // podwójne kliknięcie / Enter
+
+    const errors = validate();
+    setFieldErrors(errors);
+    if (Object.keys(errors).length) {
+      fail("validation");
+      (errors.email ? emailRef : descriptionRef).current?.focus();
+      return;
+    }
+
+    submittingRef.current = true;
     setIsSubmitting(true);
     setSubmitStatus("idle");
+    setErrorKind(null);
 
     try {
       const response = await fetch("/api/contact", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ ...formData, lang }),
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...formData, topic, lang }),
       });
 
       if (response.ok) {
         setSubmitStatus("success");
-        track("generate_lead", { form: "contact", lang, has_budget: Boolean(formData.budget.trim()) });
+        track("generate_lead", { channel: "form", ...(topic ? { service: CONTACT_TOPICS[topic].service } : {}) });
         setFormData({ email: "", description: "", budget: "" });
+        setTopic(null);
+        startedRef.current = false;
       } else {
-        setSubmitStatus("error");
+        // Treść zostaje w formularzu przy każdym błędzie.
+        fail(response.status === 429 ? "rate_limit" : response.status === 400 ? "validation" : "server");
       }
-    } catch (error) {
-      console.error("Form submission error:", error);
-      setSubmitStatus("error");
+    } catch {
+      fail("network");
     } finally {
+      submittingRef.current = false;
       setIsSubmitting(false);
     }
   };
 
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    if (!startedRef.current) {
+      startedRef.current = true;
+      track("form_start", { channel: "form" });
+    }
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+    if (fieldErrors[name as keyof FieldErrors]) setFieldErrors((prev) => ({ ...prev, [name]: undefined }));
+    if (submitStatus !== "idle") setSubmitStatus("idle");
   };
 
   const inputClass =
-    "w-full rounded-xl border border-ink/10 bg-background/70 px-4 py-3 text-base text-ink placeholder:text-muted transition-colors focus:border-primary/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40";
-
-  const nextSteps =
-    lang === "pl"
-      ? ["Czytam opis i w razie potrzeby dopytuję mailem", "W 2–5 dni wracam z prototypem albo konkretną propozycją", "Ty decydujesz, czy idziemy dalej — bez zobowiązań"]
-      : ["I read your brief and ask follow-up questions by email if needed", "Within 2–5 days I come back with a prototype or a concrete proposal", "You decide whether we continue — no commitment"];
+    "w-full rounded-xl border bg-background/70 px-4 py-3 text-base text-ink placeholder:text-muted transition-colors focus:border-primary/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40";
+  const borderFor = (field: keyof FieldErrors) => (fieldErrors[field] ? "border-red-400/80" : "border-ink/10");
 
   return (
     <section id="contact" className="section-y relative scroll-mt-24 overflow-hidden" style={{ scrollMarginTop: "100px" }} aria-labelledby="contact-heading">
@@ -138,7 +230,7 @@ export default function Contact({ lang = "pl", compact = false }: ContactProps) 
                   target="_blank"
                   rel="noopener noreferrer me"
                   className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-ink/10 bg-ink/[0.04] text-[#0a66c2] transition-colors hover:border-[#0a66c2]/60 hover:bg-paper"
-                  aria-label={lang === "pl" ? "Profil Michała Lipki na LinkedIn" : "Michał Lipka on LinkedIn"}
+                  aria-label={isPl ? "Profil Michała Lipki na LinkedIn" : "Michał Lipka on LinkedIn"}
                   title="LinkedIn"
                 >
                   <LinkedInIcon size={18} />
@@ -146,11 +238,7 @@ export default function Contact({ lang = "pl", compact = false }: ContactProps) 
               </div>
               <ul className="mt-5 space-y-3 text-[0.95rem]">
                 <li>
-                  <a
-                    href="mailto:office@ml-devworks.com"
-                    className="flex items-center gap-3 text-ink transition-colors hover:text-primary"
-                    aria-label={lang === "pl" ? "Wyślij email do ML DevWorks" : "Send email to ML DevWorks"}
-                  >
+                  <a href="mailto:office@ml-devworks.com" className="flex items-center gap-3 text-ink transition-colors hover:text-primary">
                     <span className="icon-tile !h-9 !w-9 !rounded-lg">
                       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                         <rect x="3" y="5" width="18" height="14" rx="2" />
@@ -161,11 +249,7 @@ export default function Contact({ lang = "pl", compact = false }: ContactProps) 
                   </a>
                 </li>
                 <li>
-                  <a
-                    href="tel:+48516598792"
-                    className="flex items-center gap-3 text-ink transition-colors hover:text-primary"
-                    aria-label={lang === "pl" ? "Zadzwoń do ML DevWorks" : "Call ML DevWorks"}
-                  >
+                  <a href="tel:+48516598792" className="flex items-center gap-3 text-ink transition-colors hover:text-primary">
                     <span className="icon-tile !h-9 !w-9 !rounded-lg">
                       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                         <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" />
@@ -187,9 +271,9 @@ export default function Contact({ lang = "pl", compact = false }: ContactProps) 
             </address>
 
             <div className="mt-8">
-              <h3 className="font-sans text-base font-semibold text-ink">{lang === "pl" ? "Co dzieje się po wysłaniu" : "What happens next"}</h3>
+              <h3 className="font-sans text-base font-semibold text-ink">{t.nextTitle}</h3>
               <ol className="mt-4 space-y-3">
-                {nextSteps.map((step, index) => (
+                {t.nextSteps.map((step, index) => (
                   <li key={step} className="flex items-start gap-3 text-[0.95rem] text-ink-soft">
                     <span className="font-display text-base font-bold text-primary">{index + 1}.</span>
                     {step}
@@ -200,8 +284,8 @@ export default function Contact({ lang = "pl", compact = false }: ContactProps) 
 
             {!compact && (
               <div className="card-accent mt-8">
-                <h3 className="font-sans text-lg font-semibold text-ink">{t.form.prototypeTitle}</h3>
-                <p className="mt-2 text-[0.95rem] leading-relaxed text-ink-soft">{t.form.prototypeText}</p>
+                <h3 className="font-sans text-lg font-semibold text-ink">{t.prototypeTitle}</h3>
+                <p className="mt-2 text-[0.95rem] leading-relaxed text-ink-soft">{t.prototypeText}</p>
               </div>
             )}
           </div>
@@ -209,54 +293,86 @@ export default function Contact({ lang = "pl", compact = false }: ContactProps) 
           <form
             onSubmit={handleSubmit}
             className="h-fit space-y-5 rounded-2xl border border-ink/10 bg-ink/[0.03] p-6 shadow-card md:p-8"
-            aria-label={lang === "pl" ? "Formularz kontaktowy" : "Contact form"}
+            aria-label={t.formLabel}
             noValidate
           >
+            {topic && (
+              <p className="flex flex-wrap items-center gap-2 text-sm text-ink-soft">
+                {t.topicLabel}:
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/40 bg-primary/10 py-1 pl-3 pr-1.5 font-medium text-ink">
+                  {CONTACT_TOPICS[topic][lang]}
+                  <button
+                    type="button"
+                    onClick={removeTopic}
+                    className="flex h-6 w-6 items-center justify-center rounded-full text-muted transition-colors hover:bg-ink/10 hover:text-ink"
+                    aria-label={`${t.topicRemove}: ${CONTACT_TOPICS[topic][lang]}`}
+                  >
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
+                      <path d="M6 6l12 12M18 6L6 18" />
+                    </svg>
+                  </button>
+                </span>
+              </p>
+            )}
+
             <div>
               <label htmlFor="email" className="mb-2 block text-sm font-medium text-ink">
-                {t.form.email}
+                {t.email}
               </label>
               <input
+                ref={emailRef}
                 type="email"
                 id="email"
                 name="email"
+                autoComplete="email"
+                inputMode="email"
                 required
                 value={formData.email}
                 onChange={handleChange}
-                className={inputClass}
-                placeholder={lang === "pl" ? "twoj@email.com" : "you@company.com"}
+                className={`${inputClass} ${borderFor("email")}`}
+                placeholder={t.emailPlaceholder}
                 aria-required="true"
-                aria-describedby="email-description"
+                aria-invalid={fieldErrors.email ? true : undefined}
+                aria-describedby={fieldErrors.email ? "email-error" : undefined}
               />
-              <span id="email-description" className="sr-only">
-                {lang === "pl" ? "Wprowadź poprawny adres email" : "Enter a valid email address"}
-              </span>
+              {fieldErrors.email && (
+                <p id="email-error" className="mt-1.5 text-sm text-red-300">
+                  {fieldErrors.email}
+                </p>
+              )}
             </div>
 
             <div>
               <label htmlFor="description" className="mb-2 block text-sm font-medium text-ink">
-                {t.form.description}
+                {t.description}
               </label>
               <textarea
+                ref={descriptionRef}
                 id="description"
                 name="description"
                 required
-                rows={7}
+                rows={6}
                 value={formData.description}
                 onChange={handleChange}
-                className={`${inputClass} resize-none`}
-                placeholder={t.form.descriptionPlaceholder}
+                className={`${inputClass} ${borderFor("description")} resize-none`}
+                placeholder={t.descriptionPlaceholder}
                 aria-required="true"
-                aria-describedby="description-description"
+                aria-invalid={fieldErrors.description ? true : undefined}
+                aria-describedby={`description-help${fieldErrors.description ? " description-error" : ""}`}
               />
-              <span id="description-description" className="sr-only">
-                {lang === "pl" ? "Opisz szczegółowo swój projekt" : "Describe your project in detail"}
-              </span>
+              <p id="description-help" className="mt-1.5 text-sm text-muted">
+                {t.descriptionHelp}
+              </p>
+              {fieldErrors.description && (
+                <p id="description-error" className="mt-1 text-sm text-red-300">
+                  {fieldErrors.description}
+                </p>
+              )}
             </div>
 
             <div>
               <label htmlFor="budget" className="mb-2 block text-sm font-medium text-ink">
-                {t.form.budget}
+                {t.budget}
               </label>
               <input
                 type="text"
@@ -264,54 +380,38 @@ export default function Contact({ lang = "pl", compact = false }: ContactProps) 
                 name="budget"
                 value={formData.budget}
                 onChange={handleChange}
-                className={inputClass}
-                placeholder={lang === "pl" ? "np. 5 000–10 000 zł" : "e.g. PLN 5,000–10,000"}
-                aria-describedby="budget-description"
+                className={`${inputClass} border-ink/10`}
+                placeholder={t.budgetPlaceholder}
               />
-              <span id="budget-description" className="sr-only">
-                {lang === "pl" ? "Opcjonalnie podaj swój budżet" : "Optionally provide your budget"}
-              </span>
             </div>
 
-            {submitStatus === "success" && (
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                className="rounded-xl border border-primary/50 bg-primary/10 p-4 text-primary"
-                role="status"
-                aria-live="polite"
-                aria-atomic="true"
-              >
-                {t.form.success}
-              </motion.div>
-            )}
-
-            {submitStatus === "error" && (
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                className="rounded-xl border border-red-500/60 bg-red-500/10 p-4 text-red-300"
-                role="alert"
-                aria-live="assertive"
-                aria-atomic="true"
-              >
-                {t.form.error}
-              </motion.div>
-            )}
+            {/* Komunikaty dopiero po próbie wysłania (nie przy pierwszym wejściu na stronę). */}
+            <div aria-live="polite" aria-atomic="true">
+              {submitStatus === "success" && (
+                <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="rounded-xl border border-primary/50 bg-primary/10 p-4 text-primary" role="status">
+                  {t.success}
+                </motion.p>
+              )}
+              {submitStatus === "error" && errorKind && (
+                <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="rounded-xl border border-red-500/60 bg-red-500/10 p-4 text-red-300" role="alert">
+                  {t.errors[errorKind]}
+                </motion.p>
+              )}
+            </div>
 
             <button
               type="submit"
               disabled={isSubmitting}
+              aria-disabled={isSubmitting}
               className="btn-primary w-full !py-4 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0"
-              aria-label={isSubmitting ? t.form.submitting : t.form.submit}
             >
-              {isSubmitting ? t.form.submitting : t.form.submit}
+              {isSubmitting ? t.submitting : t.submit}
             </button>
-            <p className="text-sm leading-relaxed text-muted">{t.form.responseTime}</p>
+            <p className="text-sm leading-relaxed text-muted">{offer.rule}</p>
+            <p className="text-xs leading-relaxed text-muted">{t.privacy}</p>
           </form>
         </div>
 
-        {/* Booking Calendar */}
         {!compact && <BookingCalendar lang={lang} />}
       </div>
     </section>

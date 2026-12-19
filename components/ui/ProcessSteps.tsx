@@ -15,14 +15,14 @@ interface ProcessStepsProps {
 export const defaultSteps: Record<"pl" | "en", [string, string][]> = {
   pl: [
     ["Opisujesz proces", "Kilka zdań w formularzu albo rozmowa z asystentem AI: co robicie ręcznie, w jakich narzędziach i ile tego jest. Bez specyfikacji."],
-    ["Dostajesz prototyp", "W 2–5 dni pokazuję działający szkic albo klikalny prototyp, zakres i wycenę. Bezpłatnie i bez zobowiązań."],
-    ["Wdrażam etapami", "Pierwszy proces zwykle w 3–14 dni roboczych, aplikacja w 3–8 tygodni. Kod, konta i dane są Twoje od pierwszego dnia."],
+    ["Dostajesz propozycję", "W 2–5 dni od opisu wracam z propozycją rozwiązania, zakresem i wyceną. Gdy da się to pokazać na prostym przykładzie, dokładam bezpłatny prototyp."],
+    ["Wdrażam etapami", "Pierwszy proces zwykle w 3–14 dni roboczych, aplikacja lub panel w 2–8 tygodni. Konta i dane są po Twojej stronie, a prawa do kodu określa umowa."],
     ["Mierzymy efekt", "Porównujemy czas, błędy i liczbę zapytań przed i po. Kolejne usprawnienia dokładamy w Twoim tempie, bez abonamentu."],
   ],
   en: [
     ["You describe the process", "A few sentences in the form or a chat with the AI advisor: what you do manually, in which tools, and how much of it there is. No specification."],
-    ["You get a prototype", "Within 2–5 days I show a working draft or a clickable prototype, the scope, and a price. Free and with no commitment."],
-    ["I deliver in stages", "The first process usually takes 3–14 business days, an app 3–8 weeks. Code, accounts, and data are yours from day one."],
+    ["You get a proposal", "Within 2–5 days of your description I come back with a proposed solution, scope, and price. If it can be shown on a simple example, I add a free prototype."],
+    ["I deliver in stages", "The first process usually takes 3–14 business days, an app or portal 2–8 weeks. Accounts and data stay on your side, and code rights are set out in the contract."],
     ["We measure the effect", "We compare time, errors, and enquiries before and after. Further improvements are added at your pace, with no subscription."],
   ],
 };

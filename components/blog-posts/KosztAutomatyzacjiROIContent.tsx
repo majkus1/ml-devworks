@@ -16,7 +16,9 @@ export default function KosztAutomatyzacjiROIContent({ lang }: Props) {
           : "Business process automation should not start with choosing a tool. First, identify which workflow consumes the most time, creates errors, or blocks sales. Only then can implementation cost be compared with real return."}
       </p>
 
-      <RoiCalculator lang={lang} />
+      <div id="roi-kalkulator" className="scroll-mt-28">
+        <RoiCalculator lang={lang} />
+      </div>
 
       <section>
         <h2 className="text-2xl font-bold text-ink mb-4">
@@ -119,6 +121,11 @@ export default function KosztAutomatyzacjiROIContent({ lang }: Props) {
               ? "Handlowiec spędza godzinę dziennie na przepisywaniu zapytań i ręcznych przypomnieniach, czyli około 20 godzin miesięcznie. Przy koszcie 80 zł za godzinę to 1 600 zł miesięcznie. Automatyzacja za 6 000 zł netto zwraca się w niespełna 4 miesiące, a to bez liczenia klientów, którzy nie odeszli do konkurencji, bo dostali odpowiedź tego samego dnia."
               : "A salesperson spends an hour a day retyping inquiries and sending manual reminders, about 20 hours a month. At PLN 80 per hour that is PLN 1,600 a month. A PLN 6,000 net automation pays back in under 4 months, not counting clients who stayed because they got an answer the same day."}
           </p>
+          <p className="mt-3 text-sm">
+            {isPl
+              ? "Uwaga: 1 600 zł to wartość uwolnionego czasu, a nie gotówka na koncie. Zamienia się w pieniądze, gdy handlowiec wykorzysta te godziny na sprzedaż albo gdy firma obsłuży więcej zapytań bez nowego etatu. Gotówkową oszczędność daje dopiero mniej nadgodzin, mniej zleceń zewnętrznych albo rezygnacja z dodatkowego zatrudnienia."
+              : "Note: PLN 1,600 is the value of freed-up time, not cash in the bank. It turns into money when the salesperson uses those hours to sell, or when the company handles more enquiries without a new hire. Cash savings come only from less overtime, fewer outsourced tasks, or not hiring."}
+          </p>
         </div>
       </section>
 
@@ -143,13 +150,18 @@ export default function KosztAutomatyzacjiROIContent({ lang }: Props) {
             ? "Zaczynam od krótkiego audytu procesu, kosztu czasu i potencjału zwrotu. Dzięki temu wdrażam automatyzację tam, gdzie ma największy sens biznesowy."
             : "We start with a short audit of the process, time cost, and return potential. This helps implement automation where it makes the strongest business sense."}
         </p>
-        <Link
-          href={isPl ? "/uslugi/automatyzacja-i-ai" : "/en/services/automation-and-ai"}
-          className="btn-primary !text-paper !no-underline"
-        >
-          {isPl ? "Zobacz usługę automatyzacji AI" : "View AI automation service"}
-          <span aria-hidden="true">→</span>
-        </Link>
+        <div className="flex flex-wrap gap-3">
+          <Link href={isPl ? "/kontakt#contact" : "/en/contact#contact"} data-cta="blog_roi" className="btn-primary !text-paper !no-underline">
+            {isPl ? "Opisz proces do wyceny" : "Describe a process for a quote"}
+            <span aria-hidden="true">→</span>
+          </Link>
+          <Link href={isPl ? "/uslugi/automatyzacja-i-ai" : "/en/services/automation-and-ai"} className="btn-secondary !text-ink !no-underline">
+            {isPl ? "Zobacz usługę automatyzacji AI" : "View AI automation service"}
+          </Link>
+        </div>
+        <p className="mt-4 text-sm">
+          <a href="#roi-kalkulator">{isPl ? "Wróć do kalkulatora i policz na swoich liczbach" : "Back to the calculator to use your own numbers"}</a>
+        </p>
       </section>
     </div>
   );

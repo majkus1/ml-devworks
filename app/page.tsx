@@ -8,15 +8,16 @@ import Navbar from "@/components/Navbar";
 import StructuredData from "@/components/StructuredData";
 import AboutIntro from "@/components/AboutIntro";
 import HomeFAQ from "@/components/HomeFAQ";
-import AiAssistantSection from "@/components/ai-assistant/AiAssistantSection";
 import TrustBar from "@/components/TrustBar";
-import AutomationExamplesSection from "@/components/AutomationExamplesSection";
+import HomeProof from "@/components/HomeProof";
+import HomePaths from "@/components/HomePaths";
 import HomeProcess from "@/components/HomeProcess";
 import PricingSection from "@/components/PricingSection";
 
 export const metadata: Metadata = {
   title: "Automatyzacje AI dla firm i aplikacje na zamówienie | ML DevWorks",
-  description: "Agenci AI, aplikacje i integracje dla małych i średnich firm. Działający prototyp w 2–5 dni za darmo, automatyzacje od 2 500 zł netto. Programista z Krakowa.",
+  // Wariant tytułu do osobnego testu (nie zmieniamy bez danych z GSC): „Automatyzacje AI dla firm i integracje systemów | ML DevWorks”.
+  description: "Automatyzuję obsługę zapytań, raporty i przepisywanie danych między systemami. Wdrożenia od 2 500 zł netto. Opisz proces i poznaj możliwy zakres prac.",
   alternates: {
     canonical: "https://ml-devworks.com",
     languages: {
@@ -33,15 +34,17 @@ export default function HomePage() {
       <StructuredData lang="pl" />
       <Navbar lang="pl" />
       <main className="min-h-screen">
+        {/* Kolejność wg audytu 12.2026: dowód → ścieżki → cena → realizacje i opinie → współpraca i osoba → usługi → FAQ → formularz.
+            Asystent: przycisk w hero i pływające okno (bez osobnej sekcji, która dublowała okno na telefonie). */}
         <Hero />
         <TrustBar lang="pl" />
-        <AutomationExamplesSection lang="pl" limit={6} moreHref="/uslugi/automatyzacja-i-ai" id="automatyzacje" showCta={false} />
-        <AiAssistantSection lang="pl" showSteps={false} />
-        <AboutIntro />
-        <Services />
+        <HomeProof lang="pl" />
+        <HomePaths lang="pl" />
         <PricingSection lang="pl" />
         <Realizations />
         <HomeProcess lang="pl" />
+        <AboutIntro />
+        <Services />
         <HomeFAQ />
         <Contact compact />
       </main>

@@ -17,8 +17,8 @@ export default function SolutionLinks({ lang }: { lang: SiteLang }) {
         title={isEnglish ? "Ready-made solutions for specific industries" : "Gotowe rozwiązania dla branż"}
         lead={
           isEnglish
-            ? "Proven workflows I adapt to your company. You see a working prototype first, then decide."
-            : "Sprawdzone schematy, które dopasowuję do Twojej firmy. Najpierw widzisz działający prototyp, potem decydujesz."
+            ? "Proven workflows I adapt to your company. You see a proposal first, then decide."
+            : "Sprawdzone schematy, które dopasowuję do Twojej firmy. Najpierw dostajesz propozycję, potem decydujesz."
         }
       />
       <div className="grid gap-5 md:grid-cols-2">

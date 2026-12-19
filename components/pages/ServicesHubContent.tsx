@@ -28,20 +28,20 @@ export default function ServicesHubContent({ lang }: { lang: "pl" | "en" }) {
         }
         lead={
           isPl
-            ? "Bezpośrednia współpraca z programistą, który najpierw rozumie Twój proces. Przy każdej usłudze znasz cenę „od”, czas realizacji i dostajesz prototyp przed decyzją."
-            : "Direct cooperation with a developer who understands your process first. Every service shows a 'from' price and a timeline, and you get a prototype before you decide."
+            ? "Bezpośrednia współpraca z programistą, który najpierw rozumie Twój proces. Przy każdej usłudze znasz cenę „od”, czas realizacji i dostajesz propozycję przed decyzją."
+            : "Direct cooperation with a developer who understands your process first. Every service shows a 'from' price and a timeline, and you get a proposal before you decide."
         }
         facts={
           isPl
             ? [
                 { label: "Najmniejszy projekt", value: "od 1 500 zł netto" },
                 { label: "Pierwszy efekt", value: "zwykle 3–14 dni" },
-                { label: "Prototyp", value: "2–5 dni, gratis" },
+                { label: "Propozycja", value: "2–5 dni" },
               ]
             : [
                 { label: "Smallest project", value: "from PLN 1,500 net" },
                 { label: "First result", value: "usually 3–14 days" },
-                { label: "Prototype", value: "2–5 days, free" },
+                { label: "Proposal", value: "2–5 days" },
               ]
         }
       />

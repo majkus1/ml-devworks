@@ -17,6 +17,8 @@ export interface SolutionContent {
   h1Highlight: string;
   lead: string;
   priceLine: string;
+  /** Krótka odpowiedź (GEO): komu pomagam, co dostarczam, od czego zależy cena, gdzie decyduje człowiek. */
+  summary: { who: string; what: string; price: string; human: string };
   ctaPrimary: string;
   ctaAssistant: string;
   painsHeading: string;
@@ -55,7 +57,7 @@ export const solutions: Solution[] = [
   {
     id: "class-enrollment",
     href: { pl: "/uslugi/system-zapisow-na-zajecia", en: "/en/services/class-enrollment-system" },
-    lastModified: "2026-09-27",
+    lastModified: "2026-12-19",
     content: {
       pl: {
         metaTitle: "System zapisów na zajęcia i szkolenia dla szkół | ML DevWorks",
@@ -82,6 +84,12 @@ export const solutions: Solution[] = [
         h1Highlight: "od lekcji próbnej do zapisu",
         lead: "Zgłoszenia z formularza, lekcja próbna, pytanie o decyzję po zajęciach i odrabianie odwołanych lekcji dzieją się same. Biuro dzwoni tylko tam, gdzie naprawdę trzeba.",
         priceLine: "Działający prototyp w Twoich kolorach i z Twoimi grupami bezpłatnie. Wdrożenie od 2 500 zł netto, pierwsza wersja w około tydzień.",
+        summary: {
+          who: "Szkoły językowe, akademie sportowe i inne firmy z zajęciami grupowymi oraz lekcjami próbnymi.",
+          what: "System zapisów: formularz, lekcja próbna, pytanie o decyzję po zajęciach, odrabianie zajęć i przypomnienia.",
+          price: "Od 2 500 zł netto. Cena zależy od liczby grup i lokalizacji, płatności online i integracji z obecnym systemem.",
+          human: "Biuro decyduje o przydziale do grupy i dzwoni tylko do osób, które nie odpowiedziały.",
+        },
         ctaPrimary: "Poproś o prototyp",
         ctaAssistant: "Zapytaj asystenta AI",
         painsHeading: "Gdzie szkoły tracą zapisy",
@@ -188,7 +196,7 @@ export const solutions: Solution[] = [
       en: {
         metaTitle: "Class Enrollment System for Schools & Academies | ML DevWorks",
         metaDescription:
-          "Class enrollment system: form sign-ups, trial lessons, automatic decision follow-ups and make-up classes for cancelled lessons. Free prototype, from PLN 2,500 net.",
+          "Class enrolment system: form sign-ups, trial lessons, automatic follow-ups after the trial, and make-up classes. Free prototype, from PLN 2,500 net.",
         keywords: [
           "class enrollment system",
           "enrollment system for language schools",
@@ -204,6 +212,12 @@ export const solutions: Solution[] = [
         h1Highlight: "from trial lesson to sign-up",
         lead: "Form sign-ups, trial lessons, decision follow-ups after class and make-up lessons for cancelled classes run on their own. The office only calls where it really matters.",
         priceLine: "A working prototype in your colours and with your groups for free. Implementation from PLN 2,500 net, first version in about a week.",
+        summary: {
+          who: "Language schools, sports academies, and other businesses with group classes and trial lessons.",
+          what: "An enrolment system: form, trial lesson, a follow-up asking for a decision, make-up classes, and reminders.",
+          price: "From PLN 2,500 net. The price depends on the number of groups and locations, online payments, and integration with your current system.",
+          human: "The office decides on group placement and only calls people who didn't reply.",
+        },
         ctaPrimary: "Request a prototype",
         ctaAssistant: "Ask the AI assistant",
         painsHeading: "Where schools lose sign-ups",
@@ -286,7 +300,7 @@ export const solutions: Solution[] = [
   {
     id: "deadline-reminders",
     href: { pl: "/uslugi/system-przypomnien-o-terminach", en: "/en/services/deadline-reminder-system" },
-    lastModified: "2026-09-27",
+    lastModified: "2026-12-19",
     content: {
       pl: {
         metaTitle: "System przypomnień o terminach szkoleń BHP | ML DevWorks",
@@ -308,6 +322,12 @@ export const solutions: Solution[] = [
         h1Highlight: "klient wraca na czas",
         lead: "Program pilnuje dat ważności szkoleń BHP, przeglądów i serwisów u Twoich klientów, sam im przypomina i pozwala wybrać termin jednym kliknięciem. Ty widzisz tylko, do kogo zadzwonić.",
         priceLine: "Działający prototyp na przykładowych danych bezpłatnie. Wdrożenie od 2 500 zł netto, pierwsza wersja w 1–2 tygodnie.",
+        summary: {
+          who: "Firmy szkoleniowe BHP, serwisy i firmy, które pilnują terminów szkoleń, przeglądów lub umów swoich klientów.",
+          what: "Panel, który wylicza kolejne terminy, wysyła przypomnienia 60 i 30 dni wcześniej i pozwala klientowi wybrać datę z wiadomości.",
+          price: "Od 2 500 zł netto. Cena zależy od liczby rodzajów terminów, importu danych i integracji, np. z programem do faktur.",
+          human: "Biuro obsługuje klientów, którzy nie odpowiedzieli, i zatwierdza nietypowe terminy.",
+        },
         ctaPrimary: "Poproś o prototyp",
         ctaAssistant: "Zapytaj asystenta AI",
         painsHeading: "Gdzie uciekają zlecenia",
@@ -359,8 +379,8 @@ export const solutions: Solution[] = [
           label: "Wdrożenie",
           title: "Panel terminów dla firmy szkoleniowej BHP z Krakowa",
           text: "Firma pilnowała terminów szkoleń swoich klientów ręcznie. Zbudowałem panel, który liczy kolejne terminy według przepisów (np. co rok, 3, 5 lub 6 lat), wysyła klientom przypomnienia 60 i 30 dni wcześniej z linkiem do wyboru szkolenia i daje każdemu klientowi stronę ze stanem szkoleń oraz raportem do kontroli PIP. Biuro rano widzi jedną listę: kto wybrał termin, kto nie odpowiedział i ile szkoleń wygasa w najbliższych 90 dniach.",
-          linkLabel: "Poproś o pokaz na przykładowych danych",
-          linkHref: "/kontakt",
+          linkLabel: "Zobacz, jak działa panel terminów BHP",
+          linkHref: "/realizacje/panel-terminow-szkolen-bhp",
         },
         pricingHeading: "Ile to kosztuje",
         pricing: [
@@ -418,6 +438,12 @@ export const solutions: Solution[] = [
         h1Highlight: "clients come back on time",
         lead: "The system tracks expiry dates of safety training, inspections and services for your clients, reminds them automatically and lets them pick a date with one click. You only see who to call.",
         priceLine: "A working prototype on sample data for free. Implementation from PLN 2,500 net, first version in 1–2 weeks.",
+        summary: {
+          who: "Safety training providers, service companies, and anyone tracking training, inspection, or contract deadlines for their clients.",
+          what: "A panel that calculates the next deadlines, sends reminders 60 and 30 days ahead, and lets clients pick a date from the message.",
+          price: "From PLN 2,500 net. The price depends on the types of deadlines, data import, and integrations, e.g. with invoicing software.",
+          human: "The office handles clients who didn't reply and approves unusual dates.",
+        },
         ctaPrimary: "Request a prototype",
         ctaAssistant: "Ask the AI assistant",
         painsHeading: "Where orders slip away",
@@ -460,8 +486,8 @@ export const solutions: Solution[] = [
           label: "Implementation",
           title: "Deadline panel for a health and safety training company in Krakow",
           text: "The company tracked its clients' training deadlines by hand. I built a panel that calculates the next dates according to regulations (e.g. every 1, 3, 5, or 6 years), sends clients reminders 60 and 30 days ahead with a link to pick a session, and gives every client a page with their training status and a report for labour inspections. Every morning the office sees one list: who picked a date, who hasn't replied, and how many trainings expire in the next 90 days.",
-          linkLabel: "Request a demo on sample data",
-          linkHref: "/en/contact",
+          linkLabel: "See how the safety training deadline panel works",
+          linkHref: "/en/case-studies/health-and-safety-training-deadline-panel",
         },
         pricingHeading: "What it costs",
         pricing: [
@@ -501,7 +527,7 @@ export const solutions: Solution[] = [
   {
     id: "invoice-ksef",
     href: { pl: "/uslugi/automatyzacja-faktur-ksef", en: "/en/services/invoice-automation-ksef" },
-    lastModified: "2026-11-30",
+    lastModified: "2026-12-19",
     content: {
       pl: {
         metaTitle: "Automatyzacja faktur i KSeF dla firm | ML DevWorks",
@@ -524,6 +550,12 @@ export const solutions: Solution[] = [
         h1Highlight: "bez przepisywania i pilnowania skrzynki",
         lead: "Faktury kosztowe z KSeF i z maila same trafiają do programu księgowego z opisem i kategorią, a faktury sprzedażowe wystawiają się po zamówieniu albo wykonanej usłudze. Księgowość dostaje komplet, a Ty nie szukasz dokumentów na koniec miesiąca.",
         priceLine: "Działający prototyp na Twoich przykładowych fakturach bezpłatnie. Wdrożenie od 2 500 zł netto, pierwsza wersja w 1–2 tygodnie.",
+        summary: {
+          who: "Firmy handlowe, usługowe i biura rachunkowe, które przepisują faktury kosztowe albo wystawiają sprzedaż ręcznie.",
+          what: "Pobieranie faktur z KSeF i maila, odczyt i opis kosztów, przekazanie do programu księgowego oraz wystawianie faktur sprzedażowych.",
+          price: "Od 2 500 zł netto za pobieranie i opis faktur. Kontrolę z zamówieniami i fakturowanie sprzedaży wyceniam po analizie.",
+          human: "Faktury niezgodne z zamówieniem lub umową trafiają do akceptacji. Kwestie podatkowe rozstrzyga księgowość, nie automatyzacja.",
+        },
         ctaPrimary: "Poproś o prototyp",
         ctaAssistant: "Zapytaj asystenta AI",
         painsHeading: "Gdzie dziś ginie czas",
@@ -594,6 +626,10 @@ export const solutions: Solution[] = [
             a: "Prototyp na Twoich przykładowych fakturach jest bezpłatny. Prosta automatyzacja pobierania i opisu faktur zaczyna się od 2 500 zł netto. Wystawianie sprzedaży, kontrolę z zamówieniami i przypomnienia o płatnościach wyceniam po analizie.",
           },
           {
+            q: "Czy to doradztwo podatkowe?",
+            a: "Nie. Buduję integrację techniczną: pobieranie, odczyt, opis i przekazanie faktur do Twojego programu. Obowiązki podatkowe, np. terminy KSeF czy oznaczenia na fakturach, ustala Twoja księgowość. Aktualne informacje o KSeF publikuje Ministerstwo Finansów na ksef.podatki.gov.pl.",
+          },
+          {
             q: "Czy dane faktur są bezpieczne?",
             a: "Dane są przetwarzane na serwerach w UE, z umową powierzenia przetwarzania danych. Modele AI działają przez API, w którym dane nie służą do trenowania, a każda operacja jest zapisywana.",
           },
@@ -627,6 +663,12 @@ export const solutions: Solution[] = [
         h1Highlight: "no retyping, no inbox hunting",
         lead: "Cost invoices from KSeF and email reach your accounting software with a description and category, and sales invoices are issued after an order or completed service. Your accountant gets everything, and you don't chase documents at month end.",
         priceLine: "A working prototype on your sample invoices for free. Implementation from PLN 2,500 net, first version in 1–2 weeks.",
+        summary: {
+          who: "Trading and service companies and accounting firms that retype cost invoices or issue sales invoices by hand.",
+          what: "Collecting invoices from KSeF and email, reading and describing costs, passing them to accounting software, and issuing sales invoices.",
+          price: "From PLN 2,500 net for collecting and describing invoices. Order matching and sales invoicing are quoted after analysis.",
+          human: "Invoices that don't match the order or contract go for approval. Tax questions are decided by your accountant, not the automation.",
+        },
         ctaPrimary: "Request a prototype",
         ctaAssistant: "Ask the AI assistant",
         painsHeading: "Where time is lost today",
@@ -677,6 +719,7 @@ export const solutions: Solution[] = [
           { q: "Does AI read invoices from PDFs and scans well?", a: "For typical invoices, yes, and reading confidence is checked. If something doesn't match (e.g. line totals, tax ID, or a duplicate), the invoice goes to a person for approval instead of passing automatically." },
           { q: "Do I need to change my accounting software?", a: "No. The automation passes data to the software you or your accounting firm use — via API, file import, or a prepared export." },
           { q: "How much does invoice automation cost?", a: "A prototype on your sample invoices is free. Simple collection and description starts from PLN 2,500 net. Sales invoicing, order matching, and payment reminders are quoted after analysis." },
+          { q: "Is this tax advice?", a: "No. I build the technical integration: collecting, reading, describing, and passing invoices to your software. Tax obligations, such as KSeF deadlines or invoice annotations, are set by your accountant. Up-to-date KSeF information is published by the Polish Ministry of Finance at ksef.podatki.gov.pl." },
           { q: "Is invoice data safe?", a: "Data is processed on EU servers under a data processing agreement. AI models run via an API where data isn't used for training, and every operation is logged." },
         ],
         relatedHeading: "Related",
@@ -695,12 +738,12 @@ export const solutions: Solution[] = [
   {
     id: "time-tracking",
     href: { pl: "/uslugi/aplikacja-ewidencja-czasu-pracy", en: "/en/services/time-tracking-app" },
-    lastModified: "2026-11-30",
+    lastModified: "2026-12-19",
     content: {
       pl: {
         metaTitle: "Aplikacja do ewidencji czasu pracy dla firmy | ML DevWorks",
         metaDescription:
-          "Ewidencja czasu pracy, urlopy i grafik bez arkuszy: gotowa aplikacja Planopia albo system na zamówienie pod Twoje zasady. Bezpłatny prototyp i porada.",
+          "Ewidencja czasu pracy, urlopy i grafik bez arkuszy: gotowa aplikacja Planopia albo system na zamówienie pod Twoje zasady. Bezpłatna porada i propozycja.",
         keywords: [
           "aplikacja do ewidencji czasu pracy",
           "program do ewidencji czasu pracy",
@@ -716,7 +759,13 @@ export const solutions: Solution[] = [
         h1: "Aplikacja do ewidencji czasu pracy:",
         h1Highlight: "godziny, urlopy i grafik bez arkuszy",
         lead: "Pracownicy rejestrują czas i składają wnioski urlopowe z telefonu, przełożony zatwierdza je w jednym miejscu, a kadry dostają gotowy raport. Zaczynasz od gotowej aplikacji Planopia albo od systemu dopasowanego do Twoich zasad pracy.",
-        priceLine: "Planopia: darmowy plan dla zespołów do 5 osób. System na zamówienie od 12 000 zł netto, z bezpłatnym prototypem przed decyzją.",
+        priceLine: "Planopia: darmowy plan dla zespołów do 5 osób. System na zamówienie od 12 000 zł netto, z propozycją zakresu i makietą przed decyzją.",
+        summary: {
+          who: "Firmy z zespołami w biurze i w terenie, które liczą godziny i urlopy w arkuszach.",
+          what: "Gotowa aplikacja Planopia albo system na zamówienie: ewidencja czasu, wnioski urlopowe, grafik i raporty miesięczne.",
+          price: "Planopia: darmowy plan do 5 osób, większe zespoły płacą abonament. System na zamówienie od 12 000 zł netto, zależnie od ról, zasad rozliczania i integracji.",
+          human: "Przełożony zatwierdza wnioski urlopowe i korekty czasu pracy.",
+        },
         ctaPrimary: "Zapytaj, co wybrać",
         ctaAssistant: "Zapytaj asystenta AI",
         painsHeading: "Z czym firmy przychodzą najczęściej",
@@ -800,14 +849,20 @@ export const solutions: Solution[] = [
       en: {
         metaTitle: "Time Tracking App for Companies | ML DevWorks",
         metaDescription:
-          "Time tracking, leave, and schedules without spreadsheets: the ready-made Planopia app or a custom system built around your rules. Free prototype and advice.",
+          "Time tracking, leave, and schedules without spreadsheets: the ready-made Planopia app or a custom system built around your rules. Free advice and a proposal.",
         keywords: ["time tracking app", "employee time tracking software", "custom time tracking system", "leave and schedule app", "qr code time clock"],
         breadcrumb: "Time tracking app",
         eyebrow: "For office, shift-based, and field teams",
         h1: "Time tracking app:",
         h1Highlight: "hours, leave, and schedules without spreadsheets",
         lead: "Employees log time and request leave from their phone, managers approve in one place, and payroll gets a ready report. Start with the ready-made Planopia app or a system built around your working rules.",
-        priceLine: "Planopia: a free plan for teams of up to 5 people. Custom system from PLN 12,000 net, with a free prototype before you decide.",
+        priceLine: "Planopia: a free plan for teams of up to 5 people. Custom system from PLN 12,000 net, with a proposed scope and mock-up before you decide.",
+        summary: {
+          who: "Companies with office and field teams that track hours and leave in spreadsheets.",
+          what: "The ready-made Planopia app or a custom system: time tracking, leave requests, schedules, and monthly reports.",
+          price: "Planopia: free plan for up to 5 people, larger teams pay a subscription. Custom system from PLN 12,000 net, depending on roles, rules, and integrations.",
+          human: "A manager approves leave requests and time corrections.",
+        },
         ctaPrimary: "Ask which to choose",
         ctaAssistant: "Ask the AI assistant",
         painsHeading: "What companies come with most often",
@@ -873,12 +928,12 @@ export const solutions: Solution[] = [
   {
     id: "quote-requests",
     href: { pl: "/uslugi/automatyzacja-zapytan-ofertowych", en: "/en/services/quote-request-automation" },
-    lastModified: "2026-11-30",
+    lastModified: "2026-12-19",
     content: {
       pl: {
         metaTitle: "Automatyzacja zapytań ofertowych i wycen B2B | ML DevWorks",
         metaDescription:
-          "Zapytania ofertowe z maila i formularza trafiają do CRM, AI liczy wstępną wycenę z cennika, a klient dostaje odpowiedź w minuty. Od 2 500 zł netto.",
+          "Zapytania z maila i formularza trafiają do CRM z zadaniem dla handlowca od 2 500 zł netto. Wycena z cennika z ofertą PDF zwykle 6 000–12 000 zł netto.",
         keywords: [
           "automatyzacja zapytań ofertowych",
           "automatyczna wycena dla klienta",
@@ -892,9 +947,15 @@ export const solutions: Solution[] = [
         breadcrumb: "Automatyzacja zapytań ofertowych",
         eyebrow: "Dla producentów, hurtowni i firm usługowych B2B",
         h1: "Automatyzacja zapytań ofertowych:",
-        h1Highlight: "wycena w minuty zamiast w dni",
+        h1Highlight: "szybsza wycena, decyzja zostaje u handlowca",
         lead: "Zapytania z maila, formularza i telefonu trafiają do jednego miejsca, AI wyciąga z nich ilości, terminy i wymagania i liczy wstępną wycenę z Twojego cennika. Handlowiec tylko sprawdza i wysyła, a klient nie czeka do jutra.",
-        priceLine: "Działający prototyp na Twoich przykładowych zapytaniach bezpłatnie. Wdrożenie od 2 500 zł netto, wycena z AI zwykle 6 000–12 000 zł netto.",
+        priceLine: "Przyjęcie zgłoszenia i zadanie dla handlowca od 2 500 zł netto. Kalkulacja z cennika, oferta PDF i przypomnienia zwykle 6 000–12 000 zł netto. Prototyp na kilku Twoich zapytaniach bez opłat.",
+        summary: {
+          who: "Producenci, hurtownie i firmy usługowe B2B, które wyceniają zapytania z maila i formularzy.",
+          what: "Zapytania w jednym miejscu i pytania o brakujące dane, a w pełnym zakresie także wstępna wycena z cennika i oferta PDF.",
+          price: "Przyjęcie zgłoszenia i zadanie dla handlowca od 2 500 zł netto. Kalkulacja z cennika, oferta PDF i przypomnienia zwykle 6 000–12 000 zł netto.",
+          human: "Handlowiec zatwierdza każdą wycenę przed wysłaniem i ustala cenę nietypowych pozycji.",
+        },
         ctaPrimary: "Poproś o prototyp",
         ctaAssistant: "Zapytaj asystenta AI",
         painsHeading: "Gdzie uciekają zamówienia",
@@ -934,9 +995,9 @@ export const solutions: Solution[] = [
         integrations:
           "Poczta (Gmail, Microsoft 365), formularze na stronie, CRM (np. Pipedrive, HubSpot, Bitrix24) albo prosty panel, jeśli CRM-u jeszcze nie ma. Cennik z Excela lub systemu ERP, oferty w PDF i zamówienia przekazywane dalej do programu do faktur.",
         example: {
-          label: "Przykład z życia",
+          label: "Przykład obsługi zapytania",
           title: "„Proszę o wycenę 40 szt. z montażem do końca miesiąca”",
-          text: "Mail przychodzi o 9:12. Agent AI rozpoznaje produkt, ilość i termin, liczy wstępną wycenę z cennika z montażem i rabatem ilościowym, a o 9:13 handlowiec ma gotową ofertę do sprawdzenia, zapytanie w CRM i zadanie na jutro. Wcześniej trwało to kilka godzin.",
+          text: "System zapisuje w CRM liczbę sztuk, montaż i termin, a potem wykrywa, że brakuje miejsca montażu, i przygotowuje pytanie do klienta. Handlowiec sprawdza szkic i zatwierdza wysyłkę. W zakresie podstawowym (od 2 500 zł netto) na tym się kończy: zapytanie jest w CRM z zadaniem. W pełnym zakresie (zwykle 6 000–12 000 zł netto) po uzupełnieniu danych system liczy też wstępną wycenę z cennika i przygotowuje ofertę w PDF.",
           linkLabel: "Ile kosztuje automatyzacja sprzedaży",
           linkHref: "/blog/ile-kosztuje-automatyzacja-procesu-sprzedazowego",
         },
@@ -954,7 +1015,7 @@ export const solutions: Solution[] = [
           },
           {
             q: "Co, jeśli mam nietypowe produkty i wyceniam indywidualnie?",
-            a: "Wtedy AI przygotowuje dane i szkic, a cenę ustala handlowiec. Nawet sam odczyt zapytania, pytania uzupełniające i przypomnienia skracają czas odpowiedzi z godzin do minut.",
+            a: "Wtedy AI przygotowuje dane i szkic, a cenę ustala handlowiec. Sam odczyt zapytania, pytania uzupełniające i przypomnienia sprawiają, że handlowiec zaczyna od gotowych danych zamiast od przepisywania maila.",
           },
           {
             q: "Czy potrzebny jest CRM?",
@@ -962,7 +1023,7 @@ export const solutions: Solution[] = [
           },
           {
             q: "Ile kosztuje automatyzacja zapytań ofertowych?",
-            a: "Zebranie zapytań w jednym miejscu z potwierdzeniem i zadaniem dla handlowca od 2 500 zł netto. Odczyt przez AI z wyceną z cennika, ofertą w PDF i follow-upami zwykle 6 000–12 000 zł netto. Prototyp jest bezpłatny.",
+            a: "Zebranie zapytań w jednym miejscu z potwierdzeniem i zadaniem dla handlowca od 2 500 zł netto. Odczyt przez AI z wyceną z cennika, ofertą w PDF i follow-upami zwykle 6 000–12 000 zł netto. Prototyp na kilku Twoich zapytaniach jest bezpłatny.",
           },
         ],
         relatedHeading: "Powiązane",
@@ -978,14 +1039,20 @@ export const solutions: Solution[] = [
       en: {
         metaTitle: "Quote Request Automation for B2B | ML DevWorks",
         metaDescription:
-          "Quote requests from email and forms reach your CRM, AI drafts a quote from your price list, and customers get an answer in minutes. From PLN 2,500 net.",
+          "Requests from email and forms reach your CRM with a task for sales from PLN 2,500 net. Price-list quoting with a PDF offer usually PLN 6,000–12,000 net.",
         keywords: ["quote request automation", "automated quoting b2b", "ai quote generation", "sales automation b2b", "price list quote automation"],
         breadcrumb: "Quote request automation",
         eyebrow: "For manufacturers, wholesalers, and B2B service companies",
         h1: "Quote request automation:",
-        h1Highlight: "quotes in minutes, not days",
+        h1Highlight: "faster quotes, sales keeps the final say",
         lead: "Requests from email, forms, and phone land in one place, AI extracts quantities, dates, and requirements and drafts a quote from your price list. Sales only checks and sends, and the customer doesn't wait until tomorrow.",
-        priceLine: "A working prototype on your sample requests for free. Implementation from PLN 2,500 net, AI quoting usually PLN 6,000–12,000 net.",
+        priceLine: "Receiving the request and a task for sales from PLN 2,500 net. Price-list calculation, PDF quote, and reminders usually PLN 6,000–12,000 net. A prototype on a few of your requests for free.",
+        summary: {
+          who: "Manufacturers, wholesalers, and B2B service companies that price enquiries from email and forms.",
+          what: "Requests in one place and questions about missing data, and in the full scope also a draft quote from the price list and a PDF offer.",
+          price: "Receiving the request and a task for sales from PLN 2,500 net. Price-list calculation, PDF quote, and reminders usually PLN 6,000–12,000 net.",
+          human: "A salesperson approves every quote before it goes out and prices unusual items.",
+        },
         ctaPrimary: "Request a prototype",
         ctaAssistant: "Ask the AI assistant",
         painsHeading: "Where orders slip away",
@@ -1018,9 +1085,9 @@ export const solutions: Solution[] = [
         integrations:
           "Email (Gmail, Microsoft 365), website forms, CRM (e.g. Pipedrive, HubSpot, Bitrix24) or a simple panel if you don't have a CRM yet. Price list from Excel or ERP, PDF quotes, and orders passed on to your invoicing software.",
         example: {
-          label: "Real-life example",
+          label: "Example of handling an enquiry",
           title: "“Please quote 40 units with installation by month end”",
-          text: "The email arrives at 9:12. The AI agent recognises the product, quantity, and date, drafts a quote from the price list with installation and a volume discount, and at 9:13 sales has a quote to check, the request in the CRM, and a task for tomorrow. It used to take a few hours.",
+          text: "The system saves the quantity, installation, and date to the CRM, spots that the installation site is missing, and drafts a question for the customer. A salesperson checks the draft and approves sending. In the basic scope (from PLN 2,500 net) that's where it ends: the request is in the CRM with a task. In the full scope (usually PLN 6,000–12,000 net), once the data is complete the system also drafts a quote from the price list and prepares a PDF offer.",
           linkLabel: "Sales automation pricing",
           linkHref: "/en/blog/how-much-does-sales-process-automation-cost",
         },
@@ -1033,7 +1100,7 @@ export const solutions: Solution[] = [
         faqHeading: "FAQ",
         faq: [
           { q: "Can AI send quotes to customers on its own?", a: "It can, but at first I recommend that sales approves each quote with one click. Once quotes prove accurate over a few weeks, simple cases can go out automatically." },
-          { q: "What if my products are unusual and priced individually?", a: "Then AI prepares the data and a draft, and sales sets the price. Even reading requests, asking follow-up questions, and sending reminders cuts reply time from hours to minutes." },
+          { q: "What if my products are unusual and priced individually?", a: "Then AI prepares the data and a draft, and sales sets the price. Reading requests, asking follow-up questions, and sending reminders means sales starts from ready data instead of retyping the email." },
           { q: "Do I need a CRM?", a: "Not necessarily. Without one, requests and quotes can go to a simple panel, and a CRM can be added later." },
           { q: "How much does quote request automation cost?", a: "Collecting requests in one place with a confirmation and a task for sales from PLN 2,500 net. AI reading with price list quoting, PDF quotes, and follow-ups usually PLN 6,000–12,000 net. The prototype is free." },
         ],
@@ -1052,13 +1119,13 @@ export const solutions: Solution[] = [
   {
     id: "construction",
     href: { pl: "/uslugi/aplikacja-dla-firmy-budowlanej", en: "/en/services/construction-company-app" },
-    lastModified: "2026-11-30",
+    lastModified: "2026-12-19",
     priceFrom: 12000,
     content: {
       pl: {
         metaTitle: "Aplikacja dla firmy budowlanej na zamówienie | ML DevWorks",
         metaDescription:
-          "Zlecenia, ekipy, protokoły i koszty budów w jednej aplikacji. Faktury z KSeF przypisane do budowy i asystent AI. Prototyp w 2–5 dni gratis.",
+          "Zlecenia, ekipy, protokoły i koszty budów w jednej aplikacji. Faktury z KSeF przypisane do budowy i asystent AI. Propozycja i makieta w 2–5 dni.",
         keywords: [
           "aplikacja dla firmy budowlanej",
           "program dla firmy budowlanej",
@@ -1076,7 +1143,13 @@ export const solutions: Solution[] = [
         h1: "Aplikacja dla firmy budowlanej:",
         h1Highlight: "zlecenia, ekipy i koszty budów w jednym miejscu",
         lead: "Zlecenia, harmonogram ekip, zdjęcia z budowy, protokoły odbioru i faktury za materiały w jednym systemie na komputerze i w telefonie. Faktury z KSeF same trafiają na właściwą budowę, a asystent AI od razu odpowiada, ile kosztowało zlecenie i co czeka na odbiór.",
-        priceLine: "Działający prototyp na Twoich zleceniach bezpłatnie w 2–5 dni. Pierwszy moduł od 12 000 zł netto, bez opłat za każdego pracownika.",
+        priceLine: "Propozycja zakresu i makieta kluczowych ekranów na Twoich zleceniach w 2–5 dni, bez opłat. Pierwszy moduł od 12 000 zł netto, bez opłat za każdego pracownika.",
+        summary: {
+          who: "Firmy budowlane, remontowe i instalacyjne z kilkoma ekipami i podwykonawcami.",
+          what: "Aplikacja: zlecenia, plan ekip w telefonie, protokoły odbioru, koszty budów z faktur KSeF i przypomnienia o terminach.",
+          price: "Pierwszy moduł od 12 000 zł netto. Cena zależy od liczby modułów, integracji (KSeF, program do faktur) i ról użytkowników.",
+          human: "Kierownik zatwierdza protokoły i koszty przypisane do budowy, a biuro wyjątki z faktur.",
+        },
         ctaPrimary: "Poproś o prototyp",
         ctaAssistant: "Zapytaj asystenta AI",
         painsHeading: "Gdzie firma budowlana traci czas i pieniądze",
@@ -1124,7 +1197,7 @@ export const solutions: Solution[] = [
         },
         pricingHeading: "Ile to kosztuje",
         pricing: [
-          { title: "Prototyp", value: "bezpłatnie", text: "Działający szkic na Twoich prawdziwych zleceniach w 2–5 dni, żeby zespół zobaczył aplikację przed decyzją." },
+          { title: "Propozycja i makieta", value: "bezpłatnie", text: "Zakres i makieta kluczowych ekranów na Twoich prawdziwych zleceniach w 2–5 dni, żeby zespół zobaczył aplikację przed decyzją." },
           { title: "Pierwszy moduł", value: "od 12 000 zł netto", text: "Zlecenia i budowy, aplikacja dla ekip, protokoły odbioru z podpisem. Zwykle 4–8 tygodni." },
           { title: "Kolejne moduły", value: "od 2 500 zł netto", text: "KSeF i koszty budów, asystent AI, magazyn materiałów, przypomnienia. Utrzymanie w stałej opłacie, bez opłat za użytkownika." },
         ],
@@ -1169,7 +1242,7 @@ export const solutions: Solution[] = [
       en: {
         metaTitle: "Custom App for Construction Companies | ML DevWorks",
         metaDescription:
-          "Jobs, crews, sign-off reports, and site costs in one app. KSeF invoices assigned to each site and a built-in AI assistant. Free prototype in 2–5 days.",
+          "Jobs, crews, sign-off reports, and site costs in one app. KSeF invoices assigned to each site and a built-in AI assistant. Proposal and mock-up in 2–5 days.",
         keywords: [
           "construction company app",
           "construction management software",
@@ -1184,7 +1257,13 @@ export const solutions: Solution[] = [
         h1: "App for construction companies:",
         h1Highlight: "jobs, crews, and site costs in one place",
         lead: "Jobs, crew schedules, site photos, sign-off reports, and material invoices in one system on desktop and phone. KSeF invoices land on the right site automatically, and the AI assistant tells you what a job has cost so far and what's waiting for sign-off.",
-        priceLine: "A working prototype on your jobs for free in 2–5 days. First module from PLN 12,000 net, with no per-user fees.",
+        priceLine: "A proposed scope and a mock-up of key screens on your jobs in 2–5 days, free. First module from PLN 12,000 net, with no per-user fees.",
+        summary: {
+          who: "Construction, renovation, and installation companies with several crews and subcontractors.",
+          what: "An app with jobs, crew plans on phones, sign-off reports, site costs from KSeF invoices, and deadline reminders.",
+          price: "First module from PLN 12,000 net. The price depends on the number of modules, integrations (KSeF, invoicing software), and user roles.",
+          human: "The site manager approves reports and costs assigned to a site, and the office handles invoice exceptions.",
+        },
         ctaPrimary: "Request a prototype",
         ctaAssistant: "Ask the AI assistant",
         painsHeading: "Where construction companies lose time and money",
@@ -1232,7 +1311,7 @@ export const solutions: Solution[] = [
         },
         pricingHeading: "What it costs",
         pricing: [
-          { title: "Prototype", value: "free", text: "A working draft on your real jobs in 2–5 days, so the team sees the app before you decide." },
+          { title: "Proposal and mock-up", value: "free", text: "Scope and a mock-up of key screens on your real jobs in 2–5 days, so the team sees the app before you decide." },
           { title: "First module", value: "from PLN 12,000 net", text: "Jobs and sites, crew app, and sign-off reports with signatures. Usually 4–8 weeks." },
           { title: "Further modules", value: "from PLN 2,500 net", text: "KSeF and site costs, AI assistant, materials inventory, reminders. Maintenance as a fixed fee, no per-user charges." },
         ],

@@ -18,10 +18,9 @@ export default function HashNavigationHandler() {
 
     const handleHashNavigation = () => {
       const hash = window.location.hash;
-      const currentPath = window.location.pathname;
-      const isHomePage = currentPath === "/" || currentPath === "/en";
-
-      if (hash && isHomePage && !hasScrolledRef.current) {
+      // Każda podstrona (np. /kontakt#contact), nie tylko główna: skrypt w layout.tsx zdejmuje kotwicę przed
+      // hydratacją, więc bez tego wejście z linku zostawało na górze strony.
+      if (hash && !hasScrolledRef.current) {
         hasScrolledRef.current = true;
 
         // Disable smooth scroll temporarily

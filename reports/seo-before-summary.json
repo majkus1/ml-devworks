@@ -1,0 +1,21 @@
+{
+ "pages": 86,
+ "sitemap": 86,
+ "errors": [],
+ "redirects": [],
+ "orphansInSitemap": [],
+ "linkedButNotInSitemap": [],
+ "canonicalNotSelf": [],
+ "titlesOver65": [
+  "69 /uslugi/aplikacje-mobilne-dla-firm",
+  "66 /uslugi/naprawa-optymalizacja-utrzymanie"
+ ],
+ "descriptionMissingOrOver160": [
+  "163 /en/services/class-enrollment-system"
+ ],
+ "h1NotExactlyOne": [],
+ "noHreflang": [],
+ "metaNotInRawHead": 86,
+ "ldParseErrors": [],
+ "brokenAnchors": []
+}

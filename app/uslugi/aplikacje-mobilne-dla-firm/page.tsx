@@ -59,6 +59,7 @@ export default function AplikacjeMobilneDlaFirmPage() {
     url: "https://ml-devworks.com/uslugi/aplikacje-mobilne-dla-firm",
     provider: {
       "@type": "ProfessionalService",
+      "@id": "https://ml-devworks.com/#organization",
       name: "ML DevWorks",
       url: "https://ml-devworks.com",
       telephone: "+48 516 598 792",

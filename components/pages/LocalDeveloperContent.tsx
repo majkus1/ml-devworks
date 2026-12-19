@@ -9,6 +9,7 @@ import { FeatureGrid } from "@/components/ServiceSections";
 import FaqAccordion from "@/components/ui/FaqAccordion";
 import { ArrowRightIcon, CheckIcon, PinIcon, SparkIcon } from "@/components/ui/icons";
 import { projects } from "@/lib/projects";
+import { BhpPanelMock } from "@/components/case-study/CaseVisuals";
 
 const MAPS_URL =
   "https://www.google.com/maps/place/ML+Devworks/@50.0624834,19.9337611,17z/data=!3m1!4b1!4m6!3m5!1s0x425626465742ffe9:0xa1672c4591c41c29!8m2!3d50.06248!4d19.936336!16s%2Fg%2F11yrt8l9fl?entry=ttu";
@@ -19,14 +20,14 @@ export const localFaq = {
     { q: "Czy spotykasz się osobiście w Krakowie?", a: "Tak. Biuro jest przy Rynku Głównym 34/15. Pierwsze spotkanie może być u Ciebie w firmie albo w biurze, a wdrożenie i utrzymanie prowadzę zdalnie, żeby nie zabierać zespołowi czasu na dojazdy." },
     { q: "Ile kosztuje strona internetowa albo aplikacja w Krakowie?", a: "Prosta strona firmowa od 3 500 zł netto, automatyzacja jednego procesu od 2 500 zł netto, aplikacja lub panel dla firmy od 12 000 zł netto. Dokładną cenę podaję po bezpłatnym prototypie, przed startem prac." },
     { q: "Czy pracujesz z firmami spoza Krakowa?", a: "Tak. Większość projektów prowadzę zdalnie dla firm z całej Polski, m.in. ze Śląska, i z zagranicy. Z firmami z Krakowa i Małopolski chętnie spotykam się na miejscu." },
-    { q: "Jak szybko możesz zacząć?", a: "Prototyp albo makietę pokazuję zwykle w 2–5 dni od opisu problemu. Pierwsza automatyzacja działa po 3–14 dniach roboczych, strona firmowa po 1–3 tygodniach." },
+    { q: "Jak szybko możesz zacząć?", a: "Propozycję rozwiązania, a gdy to możliwe prosty prototyp albo makietę, pokazuję w 2–5 dni od opisu problemu. Pierwsza automatyzacja działa po 3–14 dniach roboczych, strona firmowa po 1–3 tygodniach." },
     { q: "Czy przejmiesz stronę albo aplikację po innym wykonawcy?", a: "Tak. Zaczynam od diagnozy (od 1 500 zł netto), naprawiam błędy i przyspieszam stronę, a potem mogę przejąć stałą opiekę: aktualizacje, kopie zapasowe i drobne zmiany." },
   ],
   en: [
     { q: "Do you meet in person in Krakow?", a: "Yes. The office is at Rynek Główny 34/15. The first meeting can be at your company or at the office, and delivery and maintenance run remotely so your team does not lose time travelling." },
     { q: "How much does a website or app cost in Krakow?", a: "A simple business website from PLN 3,500 net, automating one process from PLN 2,500 net, a business app or portal from PLN 12,000 net. I give the exact price after a free prototype, before work starts." },
     { q: "Do you work with companies outside Krakow?", a: "Yes. Most projects run remotely for companies across Poland and abroad. I am happy to meet companies from Krakow and Lesser Poland in person." },
-    { q: "How fast can you start?", a: "I usually show a prototype or mock-up within 2–5 days of the brief. The first automation works after 3–14 business days, a business website after 1–3 weeks." },
+    { q: "How fast can you start?", a: "I show a proposed solution, and where possible a simple prototype or mock-up, within 2–5 days of the brief. The first automation works after 3–14 business days, a business website after 1–3 weeks." },
     { q: "Will you take over a website or app from another vendor?", a: "Yes. I start with a diagnosis (from PLN 1,500 net), fix bugs and speed up the site, and then can take over ongoing care: updates, backups, and small changes." },
   ],
 };
@@ -96,17 +97,44 @@ export default function LocalDeveloperContent({ lang }: { lang: "pl" | "en" }) {
             ? [
                 { label: "Biuro", value: "Rynek Główny 34/15, Kraków" },
                 { label: "Współpraca", value: "na miejscu lub zdalnie" },
-                { label: "Start", value: "prototyp w 2–5 dni, gratis" },
+                { label: "Start", value: "propozycja w 2–5 dni" },
               ]
             : [
                 { label: "Office", value: "Rynek Główny 34/15, Krakow" },
                 { label: "Cooperation", value: "on site or remotely" },
-                { label: "Start", value: "prototype in 2–5 days, free" },
+                { label: "Start", value: "proposal in 2–5 days" },
               ]
         }
       />
 
       <AboutIntro lang={lang} />
+
+      {/* Lokalny przykład z Krakowa (klient anonimowy): panel terminów szkoleń BHP. */}
+      <Section id="krakow-case" labelledBy="krakow-case-heading">
+        <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-14">
+          <div>
+            <h2 id="krakow-case-heading" className="section-heading">
+              {isPl ? "Przykład z Krakowa: firma szkoleniowa BHP" : "A Krakow example: a safety training company"}
+            </h2>
+            <p className="section-lead mt-4">
+              {isPl
+                ? "Krakowska firma szkoleniowa ręcznie sprawdzała, komu kończy się szkolenie. Panel wylicza terminy, wysyła klientom przypomnienia 60 i 30 dni wcześniej, a klient wybiera termin z wiadomości. Biuro zajmuje się tylko tymi, którzy nie odpowiedzieli."
+                : "A Krakow training company checked by hand whose training was expiring. The panel calculates the deadlines, sends clients reminders 60 and 30 days ahead, and the client picks a date from the message. The office only deals with those who didn't reply."}
+            </p>
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <Link href={isPl ? "/realizacje/panel-terminow-szkolen-bhp" : "/en/case-studies/health-and-safety-training-deadline-panel"} className="btn-secondary">
+                {isPl ? "Zobacz opis realizacji" : "Read the case study"}
+                <ArrowRightIcon size={16} />
+              </Link>
+              <Link href={isPl ? "/kontakt?temat=terminy#contact" : "/en/contact?topic=terminy#contact"} data-cta="local_case" className="btn-primary">
+                {isPl ? "Potrzebuję podobnego rozwiązania" : "I need a similar solution"}
+                <ArrowRightIcon size={16} />
+              </Link>
+            </div>
+          </div>
+          <BhpPanelMock lang={lang} compact />
+        </div>
+      </Section>
 
       <Section id="local-work" labelledBy="local-work-heading">
         <SectionHeader

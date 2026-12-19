@@ -66,6 +66,39 @@ export default function IntegracjaSystemowContent({ lang }: Props) {
 
       <section>
         <h2 className="text-2xl font-bold text-ink mb-4">
+          {isPl ? "Przykład decyzji: API czy wymiana plików?" : "Example decision: API or file exchange?"}
+        </h2>
+        <p className="mb-4">
+          {isPl
+            ? "Hurtownia chce, żeby stany magazynowe z ERP trafiały do sklepu. Pytania, od których zależy wybór:"
+            : "A wholesaler wants stock levels from the ERP to reach the online store. The questions that decide the approach:"}
+        </p>
+        <div className="grid gap-4 md:grid-cols-2">
+          {(isPl
+            ? [
+                ["Wymiana plików (CSV, eksport z ERP)", "Wystarcza, gdy dane zmieniają się kilka razy dziennie, ERP nie ma API albo dostęp do niego jest płatny. Prosta, tania, łatwa do sprawdzenia: plik widać i można go otworzyć."],
+                ["API", "Potrzebne, gdy stan musi być aktualny w ciągu minut (np. ryzyko sprzedaży towaru, którego nie ma) albo dane płyną w obie strony, np. zamówienia wracają do ERP."],
+              ]
+            : [
+                ["File exchange (CSV, ERP export)", "Enough when data changes a few times a day, the ERP has no API, or API access costs extra. Simple, cheap, and easy to check: you can see and open the file."],
+                ["API", "Needed when stock must be current within minutes (e.g. a risk of selling items you don't have) or data flows both ways, e.g. orders go back to the ERP."],
+              ]
+          ).map(([title, text]) => (
+            <article key={title} className="rounded-xl border border-ink/[0.08] bg-ink/[0.025] p-5">
+              <h3 className="font-semibold text-ink">{title}</h3>
+              <p className="mt-1.5">{text}</p>
+            </article>
+          ))}
+        </div>
+        <p className="mt-4">
+          {isPl
+            ? "W obu wariantach rekordy bez dopasowania, np. kod SKU, którego nie ma w sklepie, trafiają na listę do sprawdzenia przez człowieka, zamiast znikać bez śladu."
+            : "In both cases, unmatched records, e.g. an SKU missing from the store, go to a list for a person to check instead of disappearing without a trace."}
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-2xl font-bold text-ink mb-4">
           {isPl ? "Jak uniknąć błędów przy integracji?" : "How to avoid integration mistakes?"}
         </h2>
         <ul className="list-disc list-inside space-y-2 ml-2">
@@ -85,13 +118,22 @@ export default function IntegracjaSystemowContent({ lang }: Props) {
             ? "Projektuję integracje API, panele klienta, automatyzacje danych i aplikacje wewnętrzne, które łączą narzędzia firmy w jeden spójny proces."
             : "I design API integrations, client portals, data automations, and internal apps that connect company tools into one coherent process."}
         </p>
-        <Link
-          href={isPl ? "/uslugi/aplikacje-internetowe-i-mobilne" : "/en/services/web-and-mobile-applications"}
-          className="btn-primary !text-paper !no-underline"
-        >
-          {isPl ? "Zobacz aplikacje i integracje" : "View apps and integrations"}
-          <span aria-hidden="true">→</span>
-        </Link>
+        <div className="flex flex-wrap gap-3">
+          <Link href={isPl ? "/kontakt?temat=raporty#contact" : "/en/contact?topic=raporty#contact"} data-cta="blog_integration" className="btn-primary !text-paper !no-underline">
+            {isPl ? "Opisz, co chcesz połączyć" : "Describe what you want to connect"}
+            <span aria-hidden="true">→</span>
+          </Link>
+          <Link href={isPl ? "/uslugi/automatyzacja-i-ai" : "/en/services/automation-and-ai"} className="btn-secondary !text-ink !no-underline">
+            {isPl ? "Automatyzacje i integracje: zakres i ceny" : "Automation and integrations: scope and pricing"}
+          </Link>
+        </div>
+        <p className="mt-4 text-sm">
+          {isPl ? "Integracja jednego procesu zaczyna się od 2 500 zł netto, integracja kilku systemów jest wyceniana po analizie. Większe narzędzia wewnętrzne: " : "Integrating one process starts from PLN 2,500 net; multi-system integration is quoted after analysis. Larger internal tools: "}
+          <Link href={isPl ? "/uslugi/aplikacje-internetowe-i-mobilne" : "/en/services/web-and-mobile-applications"}>
+            {isPl ? "aplikacje i panele dla firm" : "business apps and portals"}
+          </Link>
+          .
+        </p>
       </section>
     </div>
   );

@@ -64,6 +64,7 @@ export default function SolutionPage({ id, lang }: { id: SolutionId; lang: SiteL
     audience: { "@type": "BusinessAudience", audienceType: t.audience.join(", ") },
     provider: {
       "@type": "ProfessionalService",
+      "@id": "https://ml-devworks.com/#organization",
       name: "ML DevWorks",
       url: BASE_URL,
       telephone: "+48 516 598 792",
@@ -128,6 +129,30 @@ export default function SolutionPage({ id, lang }: { id: SolutionId; lang: SiteL
             {t.priceLine}
           </p>
         </PageHero>
+
+        {/* W skrócie: odpowiedź dla czytelnika i wyszukiwarek AI (komu, co, cena i od czego zależy, gdzie decyduje człowiek). */}
+        <section aria-labelledby="solution-summary-heading" className="relative">
+          <div className="container-site">
+            <h2 id="solution-summary-heading" className="sr-only">
+              {isEnglish ? "In short" : "W skrócie"}
+            </h2>
+            <dl className="grid gap-px overflow-hidden rounded-2xl border border-ink/[0.08] bg-ink/[0.06] md:grid-cols-2 lg:grid-cols-4">
+              {(
+                [
+                  [isEnglish ? "Who it helps" : "Komu pomaga", t.summary.who],
+                  [isEnglish ? "What you get" : "Co dostajesz", t.summary.what],
+                  [isEnglish ? "Price and what it depends on" : "Cena i od czego zależy", t.summary.price],
+                  [isEnglish ? "Where a person decides" : "Gdzie decyduje człowiek", t.summary.human],
+                ] as const
+              ).map(([label, value]) => (
+                <div key={label} className="bg-background/90 px-5 py-5">
+                  <dt className="text-sm font-semibold text-ink">{label}</dt>
+                  <dd className="mt-1.5 text-[0.95rem] leading-relaxed text-ink-soft">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
 
         {/* Problem */}
         <Section id="pains" labelledBy="solution-pains-heading">

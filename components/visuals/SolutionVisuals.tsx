@@ -35,7 +35,7 @@ function Shell({ url, title, stat, chips, children }: { url: string; title: stri
             <p className="text-[15px] font-bold leading-tight">{title}</p>
             {stat && (
               <div className="shrink-0 rounded-lg bg-white px-2.5 py-1.5 text-right shadow-sm">
-                <p className="text-[10px] leading-tight text-[#6b746f]">{stat[0]}</p>
+                <p className="text-[10px] leading-tight text-[#596360]">{stat[0]}</p>
                 <p className="text-[13px] font-bold leading-tight text-[#11663b]">{stat[1]}</p>
               </div>
             )}
@@ -61,7 +61,7 @@ function Table({ head, rows, cols }: { head: string[]; rows: React.ReactNode[][]
   const cell = (i: number, n: number) => (i === 0 || i === n - 1 ? "" : "hidden sm:block");
   return (
     <div className="overflow-hidden rounded-lg bg-white shadow-sm">
-      <div className={`grid grid-cols-[1.2fr_1fr] gap-2 border-b border-black/[0.06] px-3 py-2 text-[10px] font-semibold uppercase tracking-wide text-[#6b746f] ${cols}`}>
+      <div className={`grid grid-cols-[1.2fr_1fr] gap-2 border-b border-black/[0.06] px-3 py-2 text-[10px] font-semibold uppercase tracking-wide text-[#596360] ${cols}`}>
         {head.map((h, i) => (
           <span key={h} className={cell(i, head.length)}>
             {h}
@@ -167,7 +167,7 @@ function EnrollmentMock({ lang }: { lang: SiteLang }) {
               </span>
             </div>
             <div className="mt-1.5 flex items-center gap-3">
-              <span className="hidden w-28 shrink-0 text-[10.5px] text-[#6b746f] sm:block">{when}</span>
+              <span className="hidden w-28 shrink-0 text-[10.5px] text-[#596360] sm:block">{when}</span>
               <Bar value={(taken / max) * 100} warn={taken / max > 0.85} />
             </div>
           </div>
@@ -207,7 +207,7 @@ function ConstructionMock({ lang }: { lang: SiteLang }) {
             <div key={name} className="border-b border-black/[0.04] px-3 py-2.5 text-[11.5px] last:border-0">
               <div className="flex items-center justify-between gap-2">
                 <span className="min-w-0 truncate font-semibold">{name}</span>
-                <span className="hidden shrink-0 text-[10.5px] text-[#6b746f] sm:block">{stage}</span>
+                <span className="hidden shrink-0 text-[10.5px] text-[#596360] sm:block">{stage}</span>
               </div>
               <div className="mt-1.5 flex items-center gap-3">
                 <Bar value={pct} warn={warn} />

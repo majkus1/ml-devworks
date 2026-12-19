@@ -7,6 +7,8 @@ import { usePathname } from "next/navigation";
 import { getAlternateLangPath } from "@/lib/i18n-routes";
 import { HOLD_NAV_EVENT, scrollToSection } from "@/lib/nav-scroll";
 import { ArrowRightIcon } from "@/components/ui/icons";
+import { OFFER } from "@/lib/offer";
+import { TOPIC_EVENT } from "@/lib/contact-topics";
 
 interface NavbarProps {
   lang?: "pl" | "en";
@@ -133,7 +135,14 @@ export default function Navbar({ lang = "pl" }: NavbarProps) {
       if (!section) return;
       e.preventDefault();
       hold();
-      requestAnimationFrame(() => requestAnimationFrame(() => scrollToSection(section)));
+      // Adres w pasku odpowiada sekcji (da się go skopiować, „wstecz” wraca do poprzedniego miejsca).
+      // Link z tematem formularza (?temat=…) przekazuje go formularzowi na tej samej stronie.
+      const nextUrl = `${link.search || window.location.search}${link.hash}`;
+      if (`${window.location.search}${window.location.hash}` !== nextUrl) window.history.pushState(null, "", nextUrl);
+      if (link.search) window.dispatchEvent(new Event(TOPIC_EVENT));
+      // e.detail === 0: aktywacja klawiaturą (Enter) — fokus przechodzi do sekcji.
+      const viaKeyboard = e.detail === 0;
+      requestAnimationFrame(() => requestAnimationFrame(() => scrollToSection(section, { focus: viaKeyboard })));
     };
 
     // Ręczne przewijanie (kółko, ruch palcem, klawisze) kończy trzymanie menu; samo stuknięcie w link nie.
@@ -208,7 +217,9 @@ export default function Navbar({ lang = "pl" }: NavbarProps) {
 
   const items = navItems[lang];
   const contactHref = isEnglish ? "/en/contact" : "/kontakt";
-  const ctaLabel = isEnglish ? "Free prototype" : "Bezpłatny prototyp";
+  const ctaLabel = OFFER[lang].ctaNav;
+  // Przycisk w menu prowadzi prosto do formularza (na głównej: sekcja #contact, na podstronach: /kontakt#contact).
+  const ctaHref = isHomePage ? "#contact" : `${contactHref}#contact`;
 
   const resolveHref = (href: string) => {
     if (href.startsWith("/")) return href;
@@ -294,7 +305,7 @@ export default function Navbar({ lang = "pl" }: NavbarProps) {
               >
                 {isEnglish ? "PL" : "EN"}
               </Link>
-              <Link href={contactHref} className="btn-primary hidden !px-4 !py-2.5 !text-sm sm:inline-flex">
+              <Link href={ctaHref} data-cta="nav" className="btn-primary hidden !px-4 !py-2.5 !text-sm sm:inline-flex">
                 {ctaLabel}
                 <ArrowRightIcon size={16} />
               </Link>
@@ -352,7 +363,7 @@ export default function Navbar({ lang = "pl" }: NavbarProps) {
           </ul>
 
           <div className="mobile-menu-item mt-auto flex flex-col gap-3" style={menuRevealDelay(items.length)}>
-            <Link href={contactHref} onClick={() => setIsMobileMenuOpen(false)} className="btn-primary w-full" tabIndex={isMobileMenuOpen ? 0 : -1}>
+            <Link href={ctaHref} data-cta="nav_mobile" onClick={() => setIsMobileMenuOpen(false)} className="btn-primary w-full" tabIndex={isMobileMenuOpen ? 0 : -1}>
               {ctaLabel}
               <ArrowRightIcon size={18} />
             </Link>

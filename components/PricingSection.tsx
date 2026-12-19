@@ -31,7 +31,7 @@ export default function PricingSection({ lang = "pl" }: PricingSectionProps) {
           price: "od 2 500 zł",
           time: "3–14 dni roboczych",
           text: "Jeden powtarzalny proces: zapytania i leady, faktury z maila, raporty albo przepisywanie danych między systemami.",
-          points: ["Agent AI lub integracja Twoich narzędzi", "Prototyp przed decyzją", "Pomiar efektu „przed i po”"],
+          points: ["Agent AI lub integracja Twoich narzędzi", "Propozycja zakresu przed decyzją", "Pomiar efektu „przed i po”"],
           href: "/uslugi/automatyzacja-i-ai",
           featured: true,
         },
@@ -48,7 +48,7 @@ export default function PricingSection({ lang = "pl" }: PricingSectionProps) {
           price: "od 12 000 zł",
           time: "2–8 tygodni (pierwsza wersja)",
           text: "Panel klienta, system zapisów lub terminów, aplikacja mobilna dla pracowników albo narzędzie wewnętrzne.",
-          points: ["Web i mobile (iOS, Android)", "Role, raporty, powiadomienia", "Kod i dane należą do Ciebie"],
+          points: ["Web i mobile (iOS, Android)", "Role, raporty, powiadomienia", "Konta i dane po Twojej stronie"],
           href: "/uslugi/aplikacje-internetowe-i-mobilne",
         },
       ]
@@ -58,7 +58,7 @@ export default function PricingSection({ lang = "pl" }: PricingSectionProps) {
           price: "from PLN 2,500",
           time: "3–14 business days",
           text: "One repetitive process: enquiries and leads, invoices from email, reports, or copying data between systems.",
-          points: ["AI agent or integration of your tools", "Prototype before you decide", "Before/after effect measured"],
+          points: ["AI agent or integration of your tools", "Proposed scope before you decide", "Before/after effect measured"],
           href: "/en/services/automation-and-ai",
           featured: true,
         },
@@ -75,7 +75,7 @@ export default function PricingSection({ lang = "pl" }: PricingSectionProps) {
           price: "from PLN 12,000",
           time: "2–8 weeks (first version)",
           text: "A customer portal, enrolment or deadline system, a mobile app for employees, or an internal tool.",
-          points: ["Web and mobile (iOS, Android)", "Roles, reports, notifications", "Code and data belong to you"],
+          points: ["Web and mobile (iOS, Android)", "Roles, reports, notifications", "Accounts and data on your side"],
           href: "/en/services/web-and-mobile-applications",
         },
       ];
@@ -100,8 +100,8 @@ export default function PricingSection({ lang = "pl" }: PricingSectionProps) {
         title={isPl ? "Ile kosztuje automatyzacja, strona albo aplikacja?" : "How much do automation, a website, or an app cost?"}
         lead={
           isPl
-            ? "Orientacyjne ceny netto. Dokładną kwotę i zakres znasz przed startem — po bezpłatnym prototypie, bez abonamentu i ukrytych kosztów."
-            : "Indicative net prices. You know the exact amount and scope before we start — after the free prototype, with no subscription or hidden costs."
+            ? "Orientacyjne ceny netto za wdrożenie. Dokładną kwotę i zakres znasz przed startem. Utrzymanie (hosting, monitoring, poprawki) to osobna stała opłata ustalona w wycenie, a koszty usług zewnętrznych, np. API modeli AI, zależą od skali."
+            : "Indicative net prices for implementation. You know the exact amount and scope before we start. Maintenance (hosting, monitoring, fixes) is a separate fixed fee agreed in the quote, and external service costs such as AI model APIs depend on volume."
         }
       />
 

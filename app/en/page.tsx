@@ -9,14 +9,14 @@ import StructuredData from "@/components/StructuredData";
 import AboutIntro from "@/components/AboutIntro";
 import PricingSection from "@/components/PricingSection";
 import HomeFAQ from "@/components/HomeFAQ";
-import AiAssistantSection from "@/components/ai-assistant/AiAssistantSection";
 import TrustBar from "@/components/TrustBar";
-import AutomationExamplesSection from "@/components/AutomationExamplesSection";
+import HomeProof from "@/components/HomeProof";
+import HomePaths from "@/components/HomePaths";
 import HomeProcess from "@/components/HomeProcess";
 
 export const metadata: Metadata = {
   title: "AI Automation and Business Apps for EU Companies | ML DevWorks",
-  description: "AI automation, business apps, and websites for small and mid-sized companies in Poland and the EU. Free working prototype in 2–5 days. Developer in Krakow.",
+  description: "I automate enquiry handling, reports, and copying data between systems for SMEs in Poland and the EU. From PLN 2,500 net. Developer in Krakow.",
   alternates: {
     canonical: "https://ml-devworks.com/en",
     languages: {
@@ -35,13 +35,13 @@ export default function EnglishPage() {
       <main className="min-h-screen">
         <Hero lang="en" />
         <TrustBar lang="en" />
-        <AutomationExamplesSection lang="en" limit={6} moreHref="/en/services/automation-and-ai" id="automatyzacje" showCta={false} />
-        <AiAssistantSection lang="en" showSteps={false} />
-        <AboutIntro lang="en" />
-        <Services lang="en" />
+        <HomeProof lang="en" />
+        <HomePaths lang="en" />
         <PricingSection lang="en" />
         <Realizations lang="en" />
         <HomeProcess lang="en" />
+        <AboutIntro lang="en" />
+        <Services lang="en" />
         <HomeFAQ lang="en" />
         <Contact lang="en" compact />
       </main>

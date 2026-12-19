@@ -17,13 +17,13 @@ export interface ServicePageContent {
   };
 }
 
-const plFacts = (price: string, time: string, start = "Prototyp w 2–5 dni, gratis") => [
+const plFacts = (price: string, time: string, start = "Propozycja w 2–5 dni") => [
   { label: "Cena", value: price },
   { label: "Czas", value: time },
   { label: "Start", value: start },
 ];
 
-const enFacts = (price: string, time: string, start = "Prototype in 2–5 days, free") => [
+const enFacts = (price: string, time: string, start = "Proposal in 2–5 days") => [
   { label: "Price", value: price },
   { label: "Timeline", value: time },
   { label: "Start", value: start },

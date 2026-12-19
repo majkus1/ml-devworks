@@ -77,7 +77,7 @@ export default function RoiCalculator({ lang = "pl", className = "" }: RoiCalcul
     setValues((v) => ({ ...v, [key]: n }));
     if (!used.current) {
       used.current = true;
-      track("roi_calculator_used", { lang });
+      track("roi_calculator_used");
     }
   };
 
@@ -123,7 +123,7 @@ export default function RoiCalculator({ lang = "pl", className = "" }: RoiCalcul
               </dd>
             </div>
             <div>
-              <dt className="text-sm text-muted">{isPl ? "Oszczędność po kosztach narzędzi" : "Saving after tool costs"}</dt>
+              <dt className="text-sm text-muted">{isPl ? "Wartość odzyskanego czasu po kosztach narzędzi" : "Value of time won back after tool costs"}</dt>
               <dd className="font-display text-3xl font-bold text-ink">
                 {money(netSaving)} {isPl ? "/ mies." : "/ month"}
               </dd>
@@ -137,15 +137,40 @@ export default function RoiCalculator({ lang = "pl", className = "" }: RoiCalcul
               <dd className={`font-display text-xl font-semibold ${yearResult >= 0 ? "text-ink" : "text-muted"}`}>{money(yearResult)}</dd>
             </div>
           </dl>
-          <Link href={isPl ? "/kontakt" : "/en/contact"} className="btn-primary mt-7 w-full !text-paper !no-underline sm:w-auto">
+          <Link href={isPl ? "/kontakt#contact" : "/en/contact#contact"} data-cta="roi_calculator" className="btn-primary mt-7 w-full !text-paper !no-underline sm:w-auto">
             {isPl ? "Policzmy to na Twoim procesie" : "Let's calculate it for your process"}
             <ArrowRightIcon size={18} />
           </Link>
           <p className="mt-3 text-sm text-muted">
-            {isPl ? "Bezpłatny prototyp w 2–5 dni, dokładna cena przed startem." : "Free prototype in 2–5 days, exact price before we start."}
+            {isPl ? "Propozycja w 2–5 dni, dokładna cena przed startem." : "A proposal in 2–5 days, exact price before we start."}
           </p>
         </div>
       </div>
+
+      {/* Metoda i założenia: żeby wynik dało się sprawdzić, a nie tylko uwierzyć. */}
+      <details className="mt-8 border-t border-ink/10 pt-5 text-sm leading-relaxed text-muted">
+        <summary className="cursor-pointer font-medium text-ink-soft hover:text-ink">{isPl ? "Jak liczę i jakie są założenia" : "How it's calculated and what it assumes"}</summary>
+        <ul className="mt-3 list-disc space-y-1.5 pl-5">
+          {(isPl
+            ? [
+                "Odzyskany czas = osoby × godziny tygodniowo × 4,33 tygodnia × część pracy przejęta przez automatyzację.",
+                "Wartość czasu = odzyskane godziny × koszt godziny pracy z narzutami, minus miesięczny koszt narzędzi i modeli AI.",
+                "Zwrot = koszt wdrożenia ÷ miesięczna wartość czasu po kosztach narzędzi. Wynik roczny = 12 miesięcy wartości minus koszt wdrożenia.",
+                "To wartość uwolnionego czasu, a nie oszczędność gotówki. Zamienia się w pieniądze dopiero, gdy zespół wykorzysta te godziny, np. obsłuży więcej klientów bez nowego etatu albo ograniczy nadgodziny.",
+                "Kalkulator nie uwzględnia utrzymania rozwiązania ani czasu zespołu na wdrożenie i pilotaż — te koszty podaję w wycenie.",
+              ]
+            : [
+                "Time won back = people × hours per week × 4.33 weeks × share of work taken over by automation.",
+                "Value of time = hours won back × cost of a working hour incl. overheads, minus the monthly cost of tools and AI models.",
+                "Payback = implementation cost ÷ monthly value of time after tool costs. First-year result = 12 months of value minus implementation cost.",
+                "This is the value of freed-up time, not cash savings. It turns into money only when the team uses those hours, e.g. serves more customers without a new hire or cuts overtime.",
+                "The calculator doesn't include maintenance or the team's time for rollout and pilot — I give those costs in the quote.",
+              ]
+          ).map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      </details>
     </section>
   );
 }

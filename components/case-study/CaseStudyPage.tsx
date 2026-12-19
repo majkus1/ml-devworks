@@ -154,8 +154,8 @@ export default function CaseStudyPage({ item, lang }: { item: CaseStudy; lang: S
             </h2>
             <p className="mt-2 text-ink-soft">
               {isPl
-                ? "Zobacz zakres, ceny i odpowiedzi na najczęstsze pytania. Prototyp pokazuję w 2–5 dni, za darmo."
-                : "See the scope, pricing, and answers to common questions. I show a prototype in 2–5 days, free."}
+                ? "Zobacz zakres, ceny i odpowiedzi na najczęstsze pytania. Propozycję dla Twojej firmy przygotuję w 2–5 dni."
+                : "See the scope, pricing, and answers to common questions. I prepare a proposal for your company within 2–5 days."}
             </p>
             <Link href={item.service.href[lang]} className="btn-primary mt-5">
               {isPl ? "Zobacz usługę i ceny" : "See the service and pricing"}

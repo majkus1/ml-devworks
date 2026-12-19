@@ -13,49 +13,18 @@ export default function StructuredData({ lang = "pl" }: StructuredDataProps) {
   const sameAs = [googleMapsUrl, ...socialProfiles];
   const services = getServices(lang);
 
+  // Jedna tożsamość firmy (stałe @id „#organization”) zamiast dwóch osobnych węzłów Organization i LocalBusiness.
+  // ProfessionalService jest podtypem LocalBusiness i Organization w schema.org.
   const organization = {
     "@context": "https://schema.org",
-    "@type": "Organization",
+    "@type": ["Organization", "ProfessionalService"],
     "@id": "https://ml-devworks.com/#organization",
     name: "ML DevWorks",
     url: "https://ml-devworks.com",
     logo: "https://ml-devworks.com/primary-on-transparent-logo.png",
-    email: "office@ml-devworks.com",
-    telephone: "+48-516-598-792",
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "Rynek Główny 34/15",
-      postalCode: "31-010",
-      addressLocality: "Kraków",
-      addressCountry: "PL",
-    },
-    contactPoint: {
-      "@type": "ContactPoint",
-      telephone: "+48-516-598-792",
-      contactType: "customer service",
-      email: "office@ml-devworks.com",
-      availableLanguage: ["Polish", "English"],
-    },
-    sameAs,
-    founder: { "@id": "https://ml-devworks.com/#person" },
-    knowsAbout: services.map((service) => service.title),
-    slogan: lang === "pl" ? "Doświadczony programista wspierany narzędziami AI." : "Experienced developer supported by AI tools.",
-    description:
-      lang === "pl"
-        ? "ML DevWorks to marka doświadczonego programisty z Krakowa, który tworzy strony internetowe, aplikacje webowe i mobilne, automatyzacje AI, sklepy internetowe, systemy rezerwacji, wdrożenia DevOps oraz utrzymuje projekty dla firm."
-        : "ML DevWorks is the brand of an experienced developer from Krakow who builds websites, web and mobile applications, AI automation, online stores, booking systems, DevOps deployments, and maintenance for companies.",
-  };
-
-  const localBusiness = {
-    "@context": "https://schema.org",
-    "@id": "https://ml-devworks.com/#localbusiness",
-    "@type": ["ProfessionalService", "LocalBusiness"],
-    name: "ML DevWorks",
-    url: "https://ml-devworks.com",
     image: "https://ml-devworks.com/ogimg.png",
-    logo: "https://ml-devworks.com/primary-on-transparent-logo.png",
-    telephone: "+48-516-598-792",
     email: "office@ml-devworks.com",
+    telephone: "+48-516-598-792",
     priceRange: "$$",
     address: {
       "@type": "PostalAddress",
@@ -75,8 +44,17 @@ export default function StructuredData({ lang = "pl" }: StructuredDataProps) {
       { "@type": "Country", name: "Poland" },
       { "@type": "AdministrativeArea", name: "European Union" },
     ],
+    contactPoint: {
+      "@type": "ContactPoint",
+      telephone: "+48-516-598-792",
+      contactType: "customer service",
+      email: "office@ml-devworks.com",
+      availableLanguage: ["Polish", "English"],
+    },
     sameAs,
     founder: { "@id": "https://ml-devworks.com/#person" },
+    employee: { "@id": "https://ml-devworks.com/#person" },
+    knowsAbout: services.map((service) => service.title),
     makesOffer: services.map((service) => ({
       "@type": "Offer",
       itemOffered: {
@@ -84,12 +62,17 @@ export default function StructuredData({ lang = "pl" }: StructuredDataProps) {
         name: service.title,
       },
     })),
-    description: organization.description,
+    slogan: lang === "pl" ? "Doświadczony programista wspierany narzędziami AI." : "Experienced developer supported by AI tools.",
+    description:
+      lang === "pl"
+        ? "ML DevWorks to marka Michała Lipki, programisty z Krakowa, który automatyzuje obsługę zapytań, raporty i przepisywanie danych między systemami oraz tworzy aplikacje i strony dla małych i średnich firm."
+        : "ML DevWorks is the brand of Michał Lipka, a developer from Krakow who automates enquiry handling, reports, and copying data between systems, and builds apps and websites for small and mid-sized companies.",
   };
 
   const website = {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": "https://ml-devworks.com/#website",
     name: "ML DevWorks",
     url: "https://ml-devworks.com",
     description:
@@ -107,7 +90,7 @@ export default function StructuredData({ lang = "pl" }: StructuredDataProps) {
     name: "Michał Lipka",
     jobTitle: lang === "pl" ? "Programista / Software Developer" : "Software Developer",
     url: "https://ml-devworks.com",
-    worksFor: { "@id": "https://ml-devworks.com/#localbusiness" },
+    worksFor: { "@id": "https://ml-devworks.com/#organization" },
     image: "https://ml-devworks.com/ja.webp",
     sameAs: [LINKEDIN_URL],
     knowsAbout: [
@@ -137,10 +120,6 @@ export default function StructuredData({ lang = "pl" }: StructuredDataProps) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(organization) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusiness) }}
       />
       <script
         type="application/ld+json"

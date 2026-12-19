@@ -4,12 +4,14 @@ import Contact from "@/components/Contact";
 import AiAssistantSection from "@/components/ai-assistant/AiAssistantSection";
 import Section from "@/components/ui/Section";
 import SectionHeader from "@/components/ui/SectionHeader";
-import { MailIcon, PhoneIcon, PinIcon } from "@/components/ui/icons";
+import OpenAssistantButton from "@/components/ai-assistant/OpenAssistantButton";
+import { ArrowRightIcon, MailIcon, PhoneIcon, PinIcon, SparkIcon } from "@/components/ui/icons";
+import { OFFER } from "@/lib/offer";
 
 const MAPS_URL =
   "https://www.google.com/maps/place/ML+Devworks/@50.0624834,19.9337611,17z/data=!3m1!4b1!4m6!3m5!1s0x425626465742ffe9:0xa1672c4591c41c29!8m2!3d50.06248!4d19.936336!16s%2Fg%2F11yrt8l9fl?entry=ttu";
 
-/** Strona kontaktu: dane od razu pod nagłówkiem (także na telefonie), potem asystent AI, wskazówki i formularz. */
+/** Strona kontaktu: dane i dwa wejścia (formularz, asystent) pod nagłówkiem, potem formularz, asystent AI i wskazówki. */
 export default function ContactPageContent({ lang, briefTips }: { lang: "pl" | "en"; briefTips: string[][] }) {
   const isPl = lang === "pl";
 
@@ -37,6 +39,18 @@ export default function ContactPageContent({ lang, briefTips }: { lang: "pl" | "
             </span>
           </p>
 
+          {/* Dwie osobne drogi od razu na górze: formularz albo rozmowa z asystentem. */}
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row md:mt-8">
+            <a href="#contact" className="btn-primary" data-cta="contact_top">
+              {OFFER[lang].ctaPrimary}
+              <ArrowRightIcon size={18} />
+            </a>
+            <OpenAssistantButton fallbackHref="#ai-advisor" className="btn-secondary">
+              <SparkIcon size={18} className="text-primary" />
+              {isPl ? "Zacznij rozmowę z asystentem AI" : "Start a chat with the AI assistant"}
+            </OpenAssistantButton>
+          </div>
+
           <div className="mt-6 grid gap-3 md:mt-10 md:grid-cols-3 md:gap-4">
             {cards.map((card) => {
               const Icon = card.icon;
@@ -61,13 +75,15 @@ export default function ContactPageContent({ lang, briefTips }: { lang: "pl" | "
         </div>
       </header>
 
+      <Contact lang={lang} />
+
       <AiAssistantSection lang={lang} />
 
       <Section id="brief" tone="muted" labelledBy="brief-heading">
         <SectionHeader
           id="brief-heading"
           eyebrow={isPl ? "Dobry opis" : "A good brief"}
-          title={isPl ? "Co napisać, żeby dostać prototyp" : "What to write to get a prototype"}
+          title={isPl ? "Co napisać, żeby szybciej dostać propozycję" : "What to write to get a proposal faster"}
           lead={
             isPl
               ? "Im lepszy opis, tym szybciej wracam z konkretem. Nie potrzebuję specyfikacji — wystarczą odpowiedzi na cztery pytania:"
@@ -87,7 +103,7 @@ export default function ContactPageContent({ lang, briefTips }: { lang: "pl" | "
         </ol>
         <p className="mt-8 text-muted">
           {isPl ? "Nie wiesz, którą usługę wybrać? Zobacz " : "Not sure which service to choose? See "}
-          <Link href={isPl ? "/uslugi" : "/en/services"} className="text-primary underline-offset-4 hover:underline">
+          <Link href={isPl ? "/uslugi" : "/en/services"} className="text-primary underline decoration-primary/50 underline-offset-4 hover:decoration-primary">
             {isPl ? "wszystkie usługi i ceny" : "all services and prices"}
           </Link>
           {isPl ? " albo przeczytaj, jak " : " or read how to "}
@@ -97,15 +113,13 @@ export default function ContactPageContent({ lang, briefTips }: { lang: "pl" | "
                 ? "/blog/kompleksowe-uslugi-programistyczne-dla-firm-jak-dobrac-rozwiazanie-do-branzy"
                 : "/en/blog/comprehensive-software-services-for-businesses-how-to-match-solutions-to-industry"
             }
-            className="text-primary underline-offset-4 hover:underline"
+            className="text-primary underline decoration-primary/50 underline-offset-4 hover:decoration-primary"
           >
             {isPl ? "dobrać rozwiązanie do branży" : "match the solution to your industry"}
           </Link>
           .
         </p>
       </Section>
-
-      <Contact lang={lang} />
     </>
   );
 }

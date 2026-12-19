@@ -5,9 +5,9 @@ import StructuredData from "@/components/StructuredData";
 import Contact from "@/components/Contact";
 import ContactPageContent from "@/components/pages/ContactPageContent";
 
-const TITLE = "Contact ML DevWorks: email, phone, Krakow | ML DevWorks";
+const TITLE = "Contact and Automation Quotes | ML DevWorks";
 const DESCRIPTION =
-  "Contact ML DevWorks (Michał Lipka): office@ml-devworks.com, +48 516 598 792, Krakow. Describe your project or ask the AI advisor. Reply in 2-5 days.";
+  "Contact ML DevWorks (Michał Lipka): office@ml-devworks.com, +48 516 598 792, Krakow. Describe a process for a quote or ask the AI assistant.";
 
 export const metadata: Metadata = {
   title: TITLE,

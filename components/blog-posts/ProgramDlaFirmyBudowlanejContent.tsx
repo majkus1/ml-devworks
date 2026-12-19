@@ -194,8 +194,8 @@ export default function ProgramDlaFirmyBudowlanejContent({ lang }: Props) {
         <h2 className="mb-4 text-2xl font-semibold text-ink md:text-3xl">{isPl ? "KSeF i podzielona płatność w firmie budowlanej" : "KSeF and split payment in a construction company"}</h2>
         <p>
           {isPl
-            ? "Od 2026 roku faktury w Polsce wystawia się przez Krajowy System e-Faktur: największe firmy od 1 lutego, pozostałe od 1 kwietnia. Dla firmy budowlanej to szansa, a nie tylko obowiązek. Faktury kosztowe są w jednym miejscu w ustrukturyzowanej formie, więc program może je sam pobrać i przypisać do budowy."
-            : "Since 2026, invoices in Poland are issued through the National e-Invoicing System (KSeF): the largest companies from 1 February, the rest from 1 April. For a construction company this is an opportunity, not just an obligation. Cost invoices are in one place in a structured format, so software can collect them and assign them to a site on its own."}
+            ? "Od 2026 roku faktury w Polsce wystawia się przez Krajowy System e-Faktur: największe firmy od 1 lutego, pozostałe od 1 kwietnia (według harmonogramu Ministerstwa Finansów; aktualne informacje: ksef.podatki.gov.pl, szczegóły dla Twojej firmy potwierdza księgowość). Dla firmy budowlanej to szansa, a nie tylko obowiązek. Faktury kosztowe są w jednym miejscu w ustrukturyzowanej formie, więc program może je sam pobrać i przypisać do budowy."
+            : "Since 2026, invoices in Poland are issued through the National e-Invoicing System (KSeF): the largest companies from 1 February, the rest from 1 April (according to the Ministry of Finance schedule; current information: ksef.podatki.gov.pl, details for your company are confirmed by your accountant). For a construction company this is an opportunity, not just an obligation. Cost invoices are in one place in a structured format, so software can collect them and assign them to a site on its own."}
         </p>
         <ul className="mt-4 space-y-2.5">
           {(isPl

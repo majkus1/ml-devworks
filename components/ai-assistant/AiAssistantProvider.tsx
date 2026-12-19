@@ -215,10 +215,12 @@ export function AiAssistantProvider({ enabled, children }: { enabled: boolean; c
       const userMessage: ChatMessage = { id: createId(), role: "user", content: text, createdAt: Date.now() };
       const history = [...messagesRef.current, userMessage];
       commitMessages(history);
-      trackEvent("ai_assistant_message", { lang, user_messages: history.filter((m) => m.role === "user").length });
+      // Bez treści rozmowy: tylko fakt pierwszej wiadomości (assistant_start) i kolejnych.
+      if (history.filter((m) => m.role === "user").length === 1) trackEvent("assistant_start", { channel: "assistant" });
+      trackEvent("ai_assistant_message");
       await runConversation(history);
     },
-    [commitMessages, enabled, lang, runConversation, status],
+    [commitMessages, enabled, runConversation, status],
   );
 
   /** Ponawia ostatnie zapytanie bez dodawania kolejnej wiadomości użytkownika. */
@@ -236,22 +238,24 @@ export function AiAssistantProvider({ enabled, children }: { enabled: boolean; c
     setError(null);
     setSentAt(null);
     setSentEmail(null);
-    trackEvent("ai_assistant_reset", { lang });
-  }, [commitMessages, lang]);
+    trackEvent("ai_assistant_reset");
+  }, [commitMessages]);
 
   const markSent = useCallback(
     (email: string) => {
       setSentAt(Date.now());
       setSentEmail(email);
-      trackEvent("ai_assistant_send", { lang });
+      trackEvent("ai_assistant_send");
+      // Backend potwierdził przyjęcie rozmowy (SendToOwnerForm woła markSent po odpowiedzi OK).
+      trackEvent("generate_lead", { channel: "assistant" });
     },
-    [lang],
+    [],
   );
 
   const open = useCallback(() => {
     setIsOpen(true);
-    trackEvent("ai_assistant_open", { lang, path: pathname });
-  }, [lang, pathname]);
+    trackEvent("ai_assistant_open");
+  }, []);
 
   const close = useCallback(() => setIsOpen(false), []);
 

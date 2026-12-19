@@ -38,3 +38,7 @@ next-env.d.ts
 
 # lokalne materialy sprzedazowe
 /outreach
+
+# testy Playwright (wyniki lokalne)
+/test-results
+/playwright-report

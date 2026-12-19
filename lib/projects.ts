@@ -32,6 +32,8 @@ export interface Project {
   technologies: TechIcon[];
   images?: string[];
   inDevelopment: boolean;
+  /** Produkt własny (nie wdrożenie na zlecenie klienta). */
+  ownProduct?: boolean;
   projectType: {
     pl: string;
     en: string;
@@ -78,6 +80,7 @@ export const projects: Project[] = [
       "/realizacje/planopia-home-2026-10-mobile.webp",
     ],
     inDevelopment: false,
+    ownProduct: true,
     projectType: { pl: "Aplikacja SaaS", en: "SaaS app" },
   },
   {
@@ -167,6 +170,7 @@ export const projects: Project[] = [
       "/realizacje/czatsportowy-home-mobile.webp",
     ],
     inDevelopment: true,
+    ownProduct: true,
     projectType: { pl: "Aplikacja z AI", en: "AI app" },
   },
 ];

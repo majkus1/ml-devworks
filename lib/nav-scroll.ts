@@ -18,11 +18,22 @@ function sectionScrollTop(el: HTMLElement) {
   return Math.round(Math.max(0, Math.min(top, maxTop)));
 }
 
-/** Płynnie przewija do sekcji (id z „#” lub bez, albo element) z widocznym menu. */
-export function scrollToSection(target: string | HTMLElement) {
+function prefersReducedMotion() {
+  return typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+}
+
+/**
+ * Przewija do sekcji (id z „#” lub bez, albo element) z widocznym menu. Płynnie, chyba że użytkownik
+ * wyłączył animacje. focus: true przenosi fokus klawiatury na sekcję (nawigacja klawiaturą, czytniki ekranu).
+ */
+export function scrollToSection(target: string | HTMLElement, { focus = false }: { focus?: boolean } = {}) {
   const el = typeof target === "string" ? document.getElementById(target.replace(/^#/, "")) : target;
   if (!el) return false;
   holdNavDuringScroll();
-  window.scrollTo({ top: sectionScrollTop(el), behavior: "smooth" });
+  window.scrollTo({ top: sectionScrollTop(el), behavior: prefersReducedMotion() ? "auto" : "smooth" });
+  if (focus) {
+    if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "-1");
+    el.focus({ preventScroll: true });
+  }
   return true;
 }

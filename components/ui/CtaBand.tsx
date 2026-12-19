@@ -15,8 +15,8 @@ interface CtaBandProps {
 export default function CtaBand({ lang = "pl", title, text }: CtaBandProps) {
   const isPl = lang === "pl";
   const points = isPl
-    ? ["Działający prototyp w 2–5 dni", "Za darmo, bez zobowiązań", "Cena znana przed startem"]
-    : ["A working prototype in 2–5 days", "Free, no commitment", "Price agreed before we start"];
+    ? ["Propozycja w 2–5 dni", "Bezpłatny prototyp, gdy da się go pokazać na przykładzie", "Cena znana przed startem"]
+    : ["A proposal in 2–5 days", "A free prototype when it can be shown on an example", "Price agreed before we start"];
 
   return (
     <section className="section-y relative" aria-labelledby="cta-band-heading">
@@ -25,13 +25,13 @@ export default function CtaBand({ lang = "pl", title, text }: CtaBandProps) {
           <div className="relative grid gap-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:items-center">
             <div>
               <h2 id="cta-band-heading" className="section-heading">
-                {title ?? (isPl ? "Opisz proces. Pokażę, jak może działać — zanim zapłacisz." : "Describe the process. I'll show how it can work — before you pay.")}
+                {title ?? (isPl ? "Opisz proces. Wrócę z propozycją, zanim cokolwiek zapłacisz." : "Describe the process. I'll come back with a proposal before you pay anything.")}
               </h2>
               <p className="section-lead mt-4">
                 {text ??
                   (isPl
-                    ? "Wystarczy kilka zdań: co dziś robicie ręcznie i ile to zajmuje. Wrócę z działającym prototypem, zakresem i ceną."
-                    : "A few sentences are enough: what you do manually today and how long it takes. I'll come back with a working prototype, scope, and price.")}
+                    ? "Wystarczy kilka zdań: co dziś robicie ręcznie i ile to zajmuje. Wrócę z zakresem, ceną i — gdy to możliwe — prostym prototypem."
+                    : "A few sentences are enough: what you do manually today and how long it takes. I'll come back with a scope, a price, and — where possible — a simple prototype.")}
               </p>
               <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
                 {points.map((point) => (

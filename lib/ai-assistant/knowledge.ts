@@ -26,8 +26,8 @@ export function buildKnowledgeBase(lang: SiteLang): string {
   );
   lines.push(
     isPl
-      ? "Kontakt: office@ml-devworks.com, +48 516 598 792, Rynek Główny 34/15, 31-010 Kraków. Po dokładnym opisie problemu Michał wraca zwykle w ciągu 2-5 dni z bezpłatnym, interaktywnym prototypem albo konkretną propozycją kolejnych kroków."
-      : "Contact: office@ml-devworks.com, +48 516 598 792, Rynek Główny 34/15, 31-010 Kraków. After a clear description of the problem, Michał usually comes back within 2-5 days with a free interactive prototype or a concrete proposal of next steps.",
+      ? "Kontakt: office@ml-devworks.com, +48 516 598 792, Rynek Główny 34/15, 31-010 Kraków. W ciągu 2–5 dni od otrzymania opisu Michał wraca z propozycją rozwiązania. Bezpłatny prototyp przygotowuje tylko wtedy, gdy rozwiązanie da się pokazać na prostym przykładzie — nie obiecuj go w każdym przypadku."
+      : "Contact: office@ml-devworks.com, +48 516 598 792, Rynek Główny 34/15, 31-010 Kraków. Within 2–5 days of receiving the description, Michał comes back with a proposed solution. He builds a free prototype only when the solution can be shown on a simple example — do not promise one in every case.",
   );
   lines.push("");
 
