@@ -198,7 +198,13 @@ test.describe("wersja angielska", () => {
     await page.goto("/en");
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
     await expect(page.getByRole("heading", { level: 1 })).toContainText("AI automation for companies");
-    await expect(page.getByText("Example: handling an enquiry")).toBeVisible();
+    await expect(page.locator("#hero-example-title")).toHaveText("Automation examples");
+    // Zakładki: klik i strzałki przełączają przykład.
+    await page.getByRole("tab", { name: "Report" }).click();
+    await expect(page.getByText("Builds the weekly report in Excel")).toBeVisible();
+    await page.keyboard.press("ArrowRight");
+    await expect(page.getByRole("tab", { name: "Invoice" })).toHaveAttribute("aria-selected", "true");
+    await expect(page.getByText("Reads the supplier, amount, and due date")).toBeVisible();
     await expect(page.locator("#contact form").getByRole("button", { name: "Send process description" })).toBeVisible();
     await page.getByRole("link", { name: "Try the ready-made Planopia" }).isVisible();
   });

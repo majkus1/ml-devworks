@@ -68,8 +68,11 @@ test.describe("ceny i terminy w różnych miejscach", () => {
     const t = visible(await text(request, "/"));
     expect(t).not.toContain("poniżej minuty");
     expect(t).not.toContain("40-60% zgłoszeń");
-    expect(t).toContain("Przykład obsługi zapytania");
+    expect(t).toContain("Przykłady automatyzacji");
     expect(t).toContain("Handlowiec sprawdza szkic i zatwierdza wysyłkę");
+    // Wszystkie zakładki są w HTML (zapytanie, raport, faktura), nie tylko aktywna.
+    expect(t).toContain("Kierownik sprawdza 2 pozycje");
+    expect(t).toContain("Księgowość zatwierdza wyjątek");
   });
 });
 
@@ -91,7 +94,7 @@ test.describe("SEO w surowym HTML (boty bez JS)", () => {
   }
   test("hero i przykład dostępne bez JS (nie aria-hidden)", async ({ request }) => {
     const html = await text(request, "/");
-    expect(html).toContain("Przykład obsługi zapytania");
+    expect(html).toContain("Przykłady automatyzacji");
     expect(html).not.toMatch(/aria-hidden="true"[^>]*>\s*<div[^>]*>\s*<p[^>]*>\s*<span[^>]*>Przykład/);
   });
   test("robots.txt: /api/ wyłączone także dla robotów AI", async ({ request }) => {

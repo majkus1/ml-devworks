@@ -1,46 +1,153 @@
+"use client";
+
 import Link from "next/link";
+import { useRef, useState, type KeyboardEvent } from "react";
 import { CheckIcon, MailIcon, SparkIcon, UserIcon } from "@/components/ui/icons";
 
 interface HeroWorkflowProps {
   lang?: "pl" | "en";
 }
 
+interface Example {
+  id: string;
+  tab: string;
+  inbox: string;
+  time: string;
+  message: string;
+  saved: string;
+  missing: string;
+  draft: string;
+  human: string;
+  humanText: string;
+  approve: string;
+  link: string;
+  href: string;
+  service: string;
+}
+
 /**
- * Przykład obsługi zapytania w hero: co robi system, a gdzie decyduje człowiek.
- * Treść dostępna dla czytników ekranu i wyszukiwarek (bez aria-hidden); ozdobne łączniki są ukryte.
+ * Przykłady w hero (zakładki): zapytanie, raport, faktura — co robi system, a gdzie decyduje człowiek.
+ * Wszystkie panele są w HTML (nieaktywne z atrybutem hidden), więc czytają je czytniki ekranu i wyszukiwarki.
  * Bez deklaracji oszczędności czasu — to opis działania, nie pomiar.
  */
 export default function HeroWorkflow({ lang = "pl" }: HeroWorkflowProps) {
   const isPl = lang === "pl";
-  const t = isPl
-    ? {
-        title: "Przykład obsługi zapytania",
-        inbox: "Nowy e-mail od klienta",
-        message: "„Dzień dobry, proszę o wycenę 40 szt. z montażem do końca miesiąca.”",
-        system: "System",
-        saved: "Zapisuje w CRM: 40 szt., montaż, termin do końca miesiąca",
-        missing: "Wykrywa brak: miejsca montażu",
-        draft: "Przygotowuje pytanie do klienta: „Gdzie ma się odbyć montaż?”",
-        human: "Handlowiec",
-        humanText: "sprawdza szkic i zatwierdza wysyłkę",
-        approve: "Zatwierdź i wyślij",
-        link: "Sprawdź zakres i ceny obsługi zapytań",
-        href: "/uslugi/automatyzacja-zapytan-ofertowych",
-      }
-    : {
-        title: "Example: handling an enquiry",
-        inbox: "New email from a customer",
-        message: "“Hello, could you quote 40 units with installation by the end of the month?”",
-        system: "System",
-        saved: "Saves to the CRM: 40 units, installation, due by month end",
-        missing: "Spots what's missing: the installation site",
-        draft: "Drafts a question for the customer: “Where should the installation take place?”",
-        human: "Salesperson",
-        humanText: "checks the draft and approves sending",
-        approve: "Approve and send",
-        link: "See scope and pricing for enquiry handling",
-        href: "/en/services/quote-request-automation",
-      };
+  const [active, setActive] = useState(0);
+  const tabsRef = useRef<(HTMLButtonElement | null)[]>([]);
+
+  const title = isPl ? "Przykłady automatyzacji" : "Automation examples";
+  const systemLabel = isPl ? "System" : "System";
+
+  const examples: Example[] = isPl
+    ? [
+        {
+          id: "zapytanie",
+          tab: "Zapytanie",
+          inbox: "Nowy e-mail od klienta",
+          time: "09:12",
+          message: "„Dzień dobry, proszę o wycenę 40 szt. z montażem do końca miesiąca.”",
+          saved: "Zapisuje w CRM: 40 szt., montaż, termin do końca miesiąca",
+          missing: "Wykrywa brak: miejsca montażu",
+          draft: "Przygotowuje pytanie do klienta: „Gdzie ma się odbyć montaż?”",
+          human: "Handlowiec",
+          humanText: "sprawdza szkic i zatwierdza wysyłkę",
+          approve: "Zatwierdź i wyślij",
+          link: "Obsługa zapytań: zakres i ceny",
+          href: "/uslugi/automatyzacja-zapytan-ofertowych",
+          service: "quote_requests",
+        },
+        {
+          id: "raport",
+          tab: "Raport",
+          inbox: "Eksport z ERP i plik CSV ze sklepu",
+          time: "pon. 7:00",
+          message: "Sprzedaż z ostatniego tygodnia i aktualne stany magazynowe.",
+          saved: "Łączy dane po kodzie produktu i liczy sumy",
+          missing: "Wykrywa 2 pozycje bez dopasowania w ERP",
+          draft: "Przygotowuje raport tygodniowy w Excelu",
+          human: "Kierownik",
+          humanText: "sprawdza 2 pozycje i wysyła raport zespołowi",
+          approve: "Wyślij raport",
+          link: "Automatyzacje i integracje: zakres i ceny",
+          href: "/uslugi/automatyzacja-i-ai",
+          service: "reports_integrations",
+        },
+        {
+          id: "faktura",
+          tab: "Faktura",
+          inbox: "Nowa faktura w KSeF",
+          time: "11:40",
+          message: "Faktura od dostawcy materiałów, 4 182,00 zł brutto.",
+          saved: "Odczytuje dostawcę, kwotę i termin płatności",
+          missing: "Wykrywa: kwota inna niż w zamówieniu",
+          draft: "Opisuje koszt i przygotowuje go do programu księgowego",
+          human: "Księgowość",
+          humanText: "zatwierdza wyjątek, zgodne faktury przechodzą same",
+          approve: "Zatwierdź",
+          link: "Faktury i KSeF: zakres i ceny",
+          href: "/uslugi/automatyzacja-faktur-ksef",
+          service: "invoices",
+        },
+      ]
+    : [
+        {
+          id: "enquiry",
+          tab: "Enquiry",
+          inbox: "New email from a customer",
+          time: "09:12",
+          message: "“Hello, could you quote 40 units with installation by the end of the month?”",
+          saved: "Saves to the CRM: 40 units, installation, due by month end",
+          missing: "Spots what's missing: the installation site",
+          draft: "Drafts a question for the customer: “Where should the installation take place?”",
+          human: "Salesperson",
+          humanText: "checks the draft and approves sending",
+          approve: "Approve and send",
+          link: "Enquiry handling: scope and pricing",
+          href: "/en/services/quote-request-automation",
+          service: "quote_requests",
+        },
+        {
+          id: "report",
+          tab: "Report",
+          inbox: "ERP export and a CSV file from the store",
+          time: "Mon 7:00",
+          message: "Last week's sales and current stock levels.",
+          saved: "Joins the data by product code and checks totals",
+          missing: "Spots 2 items with no match in the ERP",
+          draft: "Builds the weekly report in Excel",
+          human: "Manager",
+          humanText: "checks the 2 items and sends the report to the team",
+          approve: "Send report",
+          link: "Automation and integrations: scope and pricing",
+          href: "/en/services/automation-and-ai",
+          service: "reports_integrations",
+        },
+        {
+          id: "invoice",
+          tab: "Invoice",
+          inbox: "New invoice in KSeF",
+          time: "11:40",
+          message: "An invoice from a materials supplier, PLN 4,182.00 gross.",
+          saved: "Reads the supplier, amount, and due date",
+          missing: "Spots: the amount differs from the order",
+          draft: "Describes the cost and prepares it for the accounting software",
+          human: "Accounting",
+          humanText: "approves the exception; matching invoices go through on their own",
+          approve: "Approve",
+          link: "Invoices and KSeF: scope and pricing",
+          href: "/en/services/invoice-automation-ksef",
+          service: "invoices",
+        },
+      ];
+
+  // Strzałki w lewo/prawo przełączają zakładki (wzorzec ARIA Tabs).
+  const onKeyDown = (e: KeyboardEvent<HTMLButtonElement>, index: number) => {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    e.preventDefault();
+    const next = (index + (e.key === "ArrowRight" ? 1 : -1) + examples.length) % examples.length;
+    setActive(next);
+    tabsRef.current[next]?.focus();
+  };
 
   const Connector = ({ delay = "" }: { delay?: string }) => (
     <div className="relative mx-auto my-2 h-6 w-px overflow-hidden bg-ink/10" aria-hidden="true">
@@ -51,69 +158,95 @@ export default function HeroWorkflow({ lang = "pl" }: HeroWorkflowProps) {
   return (
     <figure className="relative mx-auto w-full max-w-md lg:max-w-none" aria-labelledby="hero-example-title">
       <div className="relative rounded-2xl border border-ink/10 bg-paper p-5 md:p-6">
-        <figcaption id="hero-example-title" className="font-display text-lg font-semibold text-ink">
-          {t.title}
-        </figcaption>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <figcaption id="hero-example-title" className="font-display text-lg font-semibold text-ink">
+            {title}
+          </figcaption>
+          <div role="tablist" aria-label={title} className="flex gap-1 rounded-xl border border-ink/10 bg-ink/[0.03] p-1">
+            {examples.map((example, index) => (
+              <button
+                key={example.id}
+                ref={(el) => {
+                  tabsRef.current[index] = el;
+                }}
+                type="button"
+                role="tab"
+                id={`hero-tab-${example.id}`}
+                aria-selected={active === index}
+                aria-controls={`hero-panel-${example.id}`}
+                tabIndex={active === index ? 0 : -1}
+                onClick={() => setActive(index)}
+                onKeyDown={(e) => onKeyDown(e, index)}
+                className={`rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
+                  active === index ? "bg-primary text-paper" : "text-ink-soft hover:text-ink"
+                }`}
+              >
+                {example.tab}
+              </button>
+            ))}
+          </div>
+        </div>
 
-        <ol className="mt-4 list-none p-0">
-          {/* Wejście */}
-          <li className="rounded-2xl border border-ink/[0.08] bg-ink/[0.03] p-4">
-            <p className="flex items-center gap-2 text-xs font-medium text-muted">
-              <MailIcon size={15} className="text-ink-soft" aria-hidden="true" />
-              {t.inbox}
-              <span className="ml-auto tabular-nums text-muted">09:12</span>
-            </p>
-            <p className="mt-2 text-sm leading-relaxed text-ink-soft">{t.message}</p>
-          </li>
-
-          <Connector />
-
-          {/* System */}
-          <li className="rounded-2xl border border-primary/30 bg-primary/[0.05] p-4">
-            <p className="flex items-center gap-2">
-              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary/15 text-primary" aria-hidden="true">
-                <SparkIcon size={16} />
-              </span>
-              <span className="text-sm font-semibold text-ink">{t.system}</span>
-            </p>
-            <ul className="mt-2.5 space-y-1.5 text-sm leading-relaxed text-ink-soft">
-              <li className="flex items-start gap-2">
-                <CheckIcon size={15} strokeWidth={2.4} className="mt-1 shrink-0 text-primary" aria-hidden="true" />
-                {t.saved}
+        {examples.map((example, index) => (
+          <div key={example.id} role="tabpanel" id={`hero-panel-${example.id}`} aria-labelledby={`hero-tab-${example.id}`} hidden={active !== index}>
+            <ol className="mt-4 list-none p-0">
+              <li className="rounded-2xl border border-ink/[0.08] bg-ink/[0.03] p-4">
+                <p className="flex items-center gap-2 text-xs font-medium text-muted">
+                  <MailIcon size={15} className="text-ink-soft" aria-hidden="true" />
+                  {example.inbox}
+                  <span className="ml-auto tabular-nums text-muted">{example.time}</span>
+                </p>
+                <p className="mt-2 text-sm leading-relaxed text-ink-soft">{example.message}</p>
               </li>
-              <li className="flex items-start gap-2">
-                <span className="mt-[0.45rem] h-2 w-2 shrink-0 rounded-full bg-amber-400" aria-hidden="true" />
-                {t.missing}
+
+              <Connector />
+
+              <li className="rounded-2xl border border-primary/30 bg-primary/[0.05] p-4">
+                <p className="flex items-center gap-2">
+                  <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary/15 text-primary" aria-hidden="true">
+                    <SparkIcon size={16} />
+                  </span>
+                  <span className="text-sm font-semibold text-ink">{systemLabel}</span>
+                </p>
+                <ul className="mt-2.5 space-y-1.5 text-sm leading-relaxed text-ink-soft">
+                  <li className="flex items-start gap-2">
+                    <CheckIcon size={15} strokeWidth={2.4} className="mt-1 shrink-0 text-primary" aria-hidden="true" />
+                    {example.saved}
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="mt-[0.45rem] h-2 w-2 shrink-0 rounded-full bg-amber-400" aria-hidden="true" />
+                    {example.missing}
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckIcon size={15} strokeWidth={2.4} className="mt-1 shrink-0 text-primary" aria-hidden="true" />
+                    {example.draft}
+                  </li>
+                </ul>
               </li>
-              <li className="flex items-start gap-2">
-                <CheckIcon size={15} strokeWidth={2.4} className="mt-1 shrink-0 text-primary" aria-hidden="true" />
-                {t.draft}
+
+              <Connector delay="[animation-delay:0.8s]" />
+
+              <li className="flex flex-wrap items-center gap-3 rounded-2xl border border-ink/[0.08] bg-ink/[0.03] p-4">
+                <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-ink/10 text-ink" aria-hidden="true">
+                  <UserIcon size={16} />
+                </span>
+                <p className="min-w-0 flex-1 text-sm leading-relaxed text-ink-soft">
+                  <span className="font-semibold text-ink">{example.human}</span> {example.humanText}
+                </p>
+                <span className="rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-paper" aria-hidden="true">
+                  {example.approve}
+                </span>
               </li>
-            </ul>
-          </li>
+            </ol>
 
-          <Connector delay="[animation-delay:0.8s]" />
-
-          {/* Człowiek */}
-          <li className="flex flex-wrap items-center gap-3 rounded-2xl border border-ink/[0.08] bg-ink/[0.03] p-4">
-            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-ink/10 text-ink" aria-hidden="true">
-              <UserIcon size={16} />
-            </span>
-            <p className="min-w-0 flex-1 text-sm leading-relaxed text-ink-soft">
-              <span className="font-semibold text-ink">{t.human}</span> {t.humanText}
-            </p>
-            <span className="rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-paper" aria-hidden="true">
-              {t.approve}
-            </span>
-          </li>
-        </ol>
-
-        <Link href={t.href} className="btn-link mt-5" data-cta="hero_example" data-service="quote_requests">
-          {t.link}
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M5 12h14M13 6l6 6-6 6" />
-          </svg>
-        </Link>
+            <Link href={example.href} className="btn-link mt-5" data-cta="hero_example" data-service={example.service}>
+              {example.link}
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </Link>
+          </div>
+        ))}
       </div>
     </figure>
   );

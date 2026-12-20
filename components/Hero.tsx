@@ -14,8 +14,8 @@ export default function Hero({ lang = "pl" }: HeroProps) {
   const t = isPl
     ? {
         titleStart: "Automatyzacje AI dla firm. ",
-        titleHighlight: "Mniej przepisywania, szybsza obsługa zapytań.",
-        lead: "Łączę pocztę, Excel i systemy firmowe. Pokaż mi, co robicie ręcznie. W ciągu 2–5 dni wrócę z propozycją rozwiązania, a jeśli da się je pokazać na prostym przykładzie, przygotuję bezpłatny prototyp.",
+        titleHighlight: "Mniej ręcznej pracy: zapytania, raporty, dokumenty.",
+        lead: "Łączę pocztę, Excel, KSeF i systemy firmowe: obsługa zapytań, raporty, faktury, terminy i przepisywanie danych. Pokaż mi, co robicie ręcznie. W ciągu 2–5 dni wrócę z propozycją rozwiązania, a jeśli da się je pokazać na prostym przykładzie, przygotuję bezpłatny prototyp.",
         price: "Proste wdrożenie od 2 500 zł netto",
         priceNote: "cena znana przed startem",
         rating: "5,0 w opiniach Google",
@@ -23,8 +23,8 @@ export default function Hero({ lang = "pl" }: HeroProps) {
       }
     : {
         titleStart: "AI automation for companies. ",
-        titleHighlight: "Less retyping, faster replies to enquiries.",
-        lead: "I connect email, spreadsheets, and company systems. Show me what you do manually. Within 2–5 days I'll come back with a proposed solution, and if it can be shown on a simple example, I'll build a free prototype.",
+        titleHighlight: "Less manual work: enquiries, reports, documents.",
+        lead: "I connect email, spreadsheets, KSeF, and company systems: enquiry handling, reports, invoices, deadlines, and copying data. Show me what you do manually. Within 2–5 days I'll come back with a proposed solution, and if it can be shown on a simple example, I'll build a free prototype.",
         price: "Simple implementation from PLN 2,500 net",
         priceNote: "price agreed before we start",
         rating: "5.0 on Google reviews",
