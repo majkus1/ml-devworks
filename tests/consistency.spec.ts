@@ -107,7 +107,7 @@ test.describe("SEO w surowym HTML (boty bez JS)", () => {
   test("sitemap: lastmod strony głównej z daty zmian treści, nie z builda", async ({ request }) => {
     const xml = await (await request.get("/sitemap.xml")).text();
     const home = xml.split("</url>")[0];
-    expect(home).toContain("<lastmod>2026-12-19");
+    expect(home).toContain("<lastmod>2026-12-20");
     const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
     expect(urls.some((u) => u.includes("automatyzacja-raportow-excel"))).toBe(false); // szkic poza routingiem
   });

@@ -57,7 +57,7 @@ export const solutions: Solution[] = [
   {
     id: "class-enrollment",
     href: { pl: "/uslugi/system-zapisow-na-zajecia", en: "/en/services/class-enrollment-system" },
-    lastModified: "2026-12-19",
+    lastModified: "2026-12-20",
     content: {
       pl: {
         metaTitle: "System zapisów na zajęcia i szkolenia dla szkół | ML DevWorks",
@@ -300,7 +300,7 @@ export const solutions: Solution[] = [
   {
     id: "deadline-reminders",
     href: { pl: "/uslugi/system-przypomnien-o-terminach", en: "/en/services/deadline-reminder-system" },
-    lastModified: "2026-12-19",
+    lastModified: "2026-12-20",
     content: {
       pl: {
         metaTitle: "System przypomnień o terminach szkoleń BHP | ML DevWorks",
@@ -527,7 +527,7 @@ export const solutions: Solution[] = [
   {
     id: "invoice-ksef",
     href: { pl: "/uslugi/automatyzacja-faktur-ksef", en: "/en/services/invoice-automation-ksef" },
-    lastModified: "2026-12-19",
+    lastModified: "2026-12-20",
     content: {
       pl: {
         metaTitle: "Automatyzacja faktur i KSeF dla firm | ML DevWorks",
@@ -738,7 +738,7 @@ export const solutions: Solution[] = [
   {
     id: "time-tracking",
     href: { pl: "/uslugi/aplikacja-ewidencja-czasu-pracy", en: "/en/services/time-tracking-app" },
-    lastModified: "2026-12-19",
+    lastModified: "2026-12-20",
     content: {
       pl: {
         metaTitle: "Aplikacja do ewidencji czasu pracy dla firmy | ML DevWorks",
@@ -928,7 +928,7 @@ export const solutions: Solution[] = [
   {
     id: "quote-requests",
     href: { pl: "/uslugi/automatyzacja-zapytan-ofertowych", en: "/en/services/quote-request-automation" },
-    lastModified: "2026-12-19",
+    lastModified: "2026-12-20",
     content: {
       pl: {
         metaTitle: "Automatyzacja zapytań ofertowych i wycen B2B | ML DevWorks",
@@ -1119,7 +1119,7 @@ export const solutions: Solution[] = [
   {
     id: "construction",
     href: { pl: "/uslugi/aplikacja-dla-firmy-budowlanej", en: "/en/services/construction-company-app" },
-    lastModified: "2026-12-19",
+    lastModified: "2026-12-20",
     priceFrom: 12000,
     content: {
       pl: {

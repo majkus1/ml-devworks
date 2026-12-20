@@ -37,7 +37,7 @@ export const blogPosts: BlogPost[] = [
       en: "What construction management software should do, when off-the-shelf is enough and when a custom app pays off. KSeF, split payment, an AI assistant, and prices.",
     },
     publishedAt: "2026-11-30",
-    dateModified: "2026-12-19",
+    dateModified: "2026-12-20",
     readingTime: { pl: "8 min", en: "8 min" },
     keywords: {
       pl: [
@@ -509,7 +509,7 @@ export const blogPosts: BlogPost[] = [
       en: "How to automate tickets and contact center work with AI: three automation levels, a step-by-step flow, integrations, metrics, costs, and risks.",
     },
     publishedAt: "2026-09-04",
-    dateModified: "2026-12-19",
+    dateModified: "2026-12-20",
     readingTime: { pl: "10 min", en: "10 min" },
     keywords: {
       pl: [
@@ -746,7 +746,7 @@ export const blogPosts: BlogPost[] = [
       en: "Simple automation from PLN 2,500 net, integrations PLN 8,000–18,000. A payback calculator, an example ROI calculation, and what drives the cost.",
     },
     publishedAt: "2026-07-06",
-    dateModified: "2026-12-19",
+    dateModified: "2026-12-20",
     readingTime: { pl: "10 min", en: "10 min" },
     keywords: {
       pl: [
@@ -941,7 +941,7 @@ export const blogPosts: BlogPost[] = [
       en: "How to organize API, CRM, ERP, forms, payments, and reporting integrations. A practical plan for companies that want to reduce manual data entry.",
     },
     publishedAt: "2026-06-18",
-    dateModified: "2026-12-19",
+    dateModified: "2026-12-20",
     readingTime: { pl: "10 min", en: "10 min" },
     keywords: {
       pl: [
