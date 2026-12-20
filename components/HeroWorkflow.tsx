@@ -26,7 +26,7 @@ interface Example {
 }
 
 /**
- * Przykłady w hero (zakładki): zapytanie, raport, faktura — co robi system, a gdzie decyduje człowiek.
+ * Przykłady w hero (zakładki): zapytanie, raport, faktura, terminy, integracja — co robi system, a gdzie decyduje człowiek.
  * Wszystkie panele są w HTML (nieaktywne z atrybutem hidden), więc czytają je czytniki ekranu i wyszukiwarki.
  * Bez deklaracji oszczędności czasu — to opis działania, nie pomiar.
  */
@@ -88,6 +88,38 @@ export default function HeroWorkflow({ lang = "pl" }: HeroWorkflowProps) {
           href: "/uslugi/automatyzacja-faktur-ksef",
           service: "invoices",
         },
+        {
+          id: "terminy",
+          tab: "Terminy",
+          inbox: "Terminy szkoleń klientów",
+          time: "codziennie 6:00",
+          message: "Szkolenie okresowe BHP 3 pracowników klienta wygasa za 30 dni.",
+          saved: "Wylicza termin i wysyła klientowi przypomnienie z wyborem daty",
+          missing: "Wykrywa: klient nie odpowiedział od 7 dni",
+          draft: "Dodaje go do listy „do kontaktu” w panelu biura",
+          human: "Biuro",
+          humanText: "dzwoni tylko do klientów z tej listy",
+          approve: "Zadzwoń",
+          link: "Przypomnienia o terminach: zakres i ceny",
+          href: "/uslugi/system-przypomnien-o-terminach",
+          service: "deadline_reminders",
+        },
+        {
+          id: "integracja",
+          tab: "Integracja",
+          inbox: "Nowe zamówienie w sklepie",
+          time: "14:05",
+          message: "Zamówienie nr 1042: 3 pozycje, dostawa kurierem, faktura na firmę.",
+          saved: "Przenosi zamówienie do ERP i rezerwuje towar",
+          missing: "Wykrywa: jednej pozycji brakuje na stanie",
+          draft: "Przygotowuje fakturę w programie do faktur i list do wysyłki",
+          human: "Obsługa sklepu",
+          humanText: "decyduje: częściowa wysyłka albo kontakt z klientem",
+          approve: "Zdecyduj",
+          link: "Integracja systemów: od czego zacząć i ceny",
+          href: "/blog/integracja-systemow-w-firmie-api-crm-erp-jak-zaczac",
+          service: "reports_integrations",
+        },
       ]
     : [
         {
@@ -138,6 +170,38 @@ export default function HeroWorkflow({ lang = "pl" }: HeroWorkflowProps) {
           href: "/en/services/invoice-automation-ksef",
           service: "invoices",
         },
+        {
+          id: "deadlines",
+          tab: "Deadlines",
+          inbox: "Client training deadlines",
+          time: "daily 6:00",
+          message: "Periodic safety training for 3 of a client's employees expires in 30 days.",
+          saved: "Calculates the deadline and sends the client a reminder with date options",
+          missing: "Spots: the client hasn't replied for 7 days",
+          draft: "Adds them to the “follow up” list in the office panel",
+          human: "Office",
+          humanText: "only calls clients on that list",
+          approve: "Call",
+          link: "Deadline reminders: scope and pricing",
+          href: "/en/services/deadline-reminder-system",
+          service: "deadline_reminders",
+        },
+        {
+          id: "integration",
+          tab: "Integration",
+          inbox: "New order in the online store",
+          time: "14:05",
+          message: "Order no. 1042: 3 items, courier delivery, company invoice.",
+          saved: "Moves the order to the ERP and reserves stock",
+          missing: "Spots: one item is out of stock",
+          draft: "Prepares the invoice in the invoicing software and the shipping list",
+          human: "Store staff",
+          humanText: "decide: partial shipment or contact the customer",
+          approve: "Decide",
+          link: "System integration: where to start and pricing",
+          href: "/en/blog/business-system-integration-api-crm-erp-how-to-start",
+          service: "reports_integrations",
+        },
       ];
 
   // Strzałki w lewo/prawo przełączają zakładki (wzorzec ARIA Tabs).
@@ -158,11 +222,12 @@ export default function HeroWorkflow({ lang = "pl" }: HeroWorkflowProps) {
   return (
     <figure className="relative mx-auto w-full max-w-md lg:max-w-none" aria-labelledby="hero-example-title">
       <div className="relative rounded-2xl border border-ink/10 bg-paper p-5 md:p-6">
-        <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
           <figcaption id="hero-example-title" className="font-display text-lg font-semibold text-ink">
             {title}
           </figcaption>
-          <div role="tablist" aria-label={title} className="flex gap-1 rounded-xl border border-ink/10 bg-ink/[0.03] p-1">
+          {/* Pięć zakładek: pod tytułem, zawijają się na wąskim ekranie (bez przewijania w bok). */}
+          <div role="tablist" aria-label={title} className="mt-3 flex flex-wrap gap-1 rounded-xl border border-ink/10 bg-ink/[0.03] p-1">
             {examples.map((example, index) => (
               <button
                 key={example.id}

@@ -73,6 +73,8 @@ test.describe("ceny i terminy w różnych miejscach", () => {
     // Wszystkie zakładki są w HTML (zapytanie, raport, faktura), nie tylko aktywna.
     expect(t).toContain("Kierownik sprawdza 2 pozycje");
     expect(t).toContain("Księgowość zatwierdza wyjątek");
+    expect(t).toContain("Biuro dzwoni tylko do klientów z tej listy");
+    expect(t).toContain("Obsługa sklepu decyduje");
   });
 });
 
