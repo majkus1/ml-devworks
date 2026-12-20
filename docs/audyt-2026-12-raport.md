@@ -115,16 +115,19 @@ Dłuższa, bo doszedł wymagany blok dowodu (BHP + Planopia) i 3 ścieżki z cen
 - **Ryzyka:** zmiana H1 i meta opisu strony głównej oraz tytułu `/kontakt` (zgodnie z audytem; tytuł strony głównej celowo bez zmian — wariant w komentarzu do testu). `htmlLimitedBots` wyłącza strumieniowanie samych metadanych — przy wolnym `generateMetadata` wydłużyłoby to TTFB, ale wszystkie metadane są statyczne. Nowa kolejność strony głównej może zmienić zachowanie użytkowników — oceniać po zdarzeniach, nie po kliknięciach.
 - **Cofnięcie:** całość jest na gałęzi `audyt-p0-p1`; `main` bez zmian. Pojedyncze elementy: `htmlLimitedBots` (1 linia w `next.config.ts`), kolejność sekcji (`app/page.tsx`, `app/en/page.tsx`), teksty oferty (`lib/offer.ts`).
 
-## 7. Decyzje właściciela przed publikacją
+## 7. Decyzje właściciela
 
-1. **2–5 dni**: od otrzymania opisu czy od uzupełnienia informacji? (obecnie: od otrzymania opisu, `lib/offer.ts`).
-2. **Prawa do kodu**: zastąpiono „kod jest Twój od pierwszego dnia” zdaniem „konta i dane po Twojej stronie, prawa do kodu określa umowa” — potwierdź z umową.
-3. **Utrzymanie i koszty zewnętrzne**: cennik mówi teraz o stałej opłacie za utrzymanie i kosztach API zależnych od skali (zamiast „bez abonamentu”) — potwierdź.
-4. **Polityka prywatności**: nie ma jej w serwisie; nie stworzono fikcyjnej. Braki do uzupełnienia — `docs/prywatnosc-braki.md`.
-5. **Adres Rynek Główny 34/15**: charakter adresu (biuro czy adres korespondencyjny) i „spotkania na miejscu” na `/programista-krakow`.
-6. **Strona raportów Excel**: oferta, ceny i czas — wtedy publikacja ze szkicu.
-7. **Tytuł strony głównej**: wariant „Automatyzacje AI dla firm i integracje systemów” do testu po danych z GSC.
-8. **GTM/GA4**: oznaczyć nowe zdarzenia (`cta_click`, `form_start`, `form_error`, `assistant_start`, `case_open`) i zaktualizować wyzwalacze, jeśli korzystały z usuniętych parametrów (`form`, `method`, `has_budget`).
+Potwierdzone 20.12.2026:
+1. **2–5 dni** liczy się od otrzymania opisu (tak jak w `lib/offer.ts`).
+2. **Prawa do kodu**: „konta i dane po Twojej stronie, prawa do kodu określa umowa” — zgodne z umową.
+3. **Utrzymanie i koszty zewnętrzne**: stała opłata za utrzymanie, koszty API zależne od skali — zostaje.
+4. **Rynek Główny 34/15**: biuro do spotkań i adres korespondencyjny — teksty o spotkaniach na miejscu zostają.
+
+Otwarte:
+5. **Polityka prywatności** — brak w serwisie; braki w `docs/prywatnosc-braki.md`.
+6. **Strona raportów Excel** — oferta, ceny i czas, wtedy publikacja ze szkicu.
+7. **Tytuł strony głównej** — wariant „Automatyzacje AI dla firm i integracje systemów” do testu po danych z GSC.
+8. **GTM/GA4** — oznaczyć nowe zdarzenia (`cta_click`, `form_start`, `form_error`, `assistant_start`, `case_open`) i zaktualizować wyzwalacze, jeśli korzystały z usuniętych parametrów (`form`, `method`, `has_budget`).
 
 ## 8. Pozostałe rekomendacje (nie wykonane w tej iteracji)
 

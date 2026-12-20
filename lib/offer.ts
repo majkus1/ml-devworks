@@ -2,8 +2,8 @@
  * Jedno źródło prawdy dla obietnic sprzedażowych, używane na stronie, w asystencie AI, w meta opisach i mailach.
  * Zmieniając warunki oferty, zmieniaj je tutaj (i w testach: tests/consistency.spec.ts).
  *
- * DO POTWIERDZENIA PRZEZ WŁAŚCICIELA PRZED PUBLIKACJĄ: czy 2–5 dni liczy się od otrzymania opisu,
- * czy od uzupełnienia brakujących informacji. Obecnie: od otrzymania opisu.
+ * Potwierdzone przez właściciela (20.12.2026): 2–5 dni liczy się od otrzymania opisu; prawa do kodu określa umowa;
+ * utrzymanie to stała opłata, koszty API zależą od skali.
  */
 
 export const OFFER = {
