@@ -68,8 +68,8 @@ export default function HeroWorkflow({ lang = "pl" }: HeroWorkflowProps) {
           human: "Kierownik",
           humanText: "sprawdza 2 pozycje i wysyła raport zespołowi",
           approve: "Wyślij raport",
-          link: "Automatyzacje i integracje: zakres i ceny",
-          href: "/uslugi/automatyzacja-i-ai",
+          link: "Automatyzacja raportów Excel: zakres i ceny",
+          href: "/uslugi/automatyzacja-raportow-excel",
           service: "reports_integrations",
         },
         {
@@ -150,8 +150,8 @@ export default function HeroWorkflow({ lang = "pl" }: HeroWorkflowProps) {
           human: "Manager",
           humanText: "checks the 2 items and sends the report to the team",
           approve: "Send report",
-          link: "Automation and integrations: scope and pricing",
-          href: "/en/services/automation-and-ai",
+          link: "Excel report automation: scope and pricing",
+          href: "/en/services/excel-report-automation",
           service: "reports_integrations",
         },
         {

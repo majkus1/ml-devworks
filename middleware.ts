@@ -2,7 +2,6 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
 export function middleware(request: NextRequest) {
-  const pathname = request.nextUrl.pathname;
   const hostname = request.headers.get("host") || "";
   
   // Wymuś przekierowanie z www na non-www (301 Permanent Redirect)
@@ -12,12 +11,8 @@ export function middleware(request: NextRequest) {
     return NextResponse.redirect(url, 301);
   }
   
-  const response = NextResponse.next();
-  
-  // Ustaw header z pathname dla root layout
-  response.headers.set("x-pathname", pathname);
-  
-  return response;
+  // Język strony wynika z layoutu grupy ((pl) / (en)), nie z nagłówka — strony mogą być statyczne.
+  return NextResponse.next();
 }
 
 export const config = {

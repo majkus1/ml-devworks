@@ -46,6 +46,8 @@ const ROUTE_MAP: Record<string, string> = {
   "/en/services/construction-company-app": "/uslugi/aplikacja-dla-firmy-budowlanej",
   "/uslugi/integracja-systemow": "/en/services/system-integration",
   "/en/services/system-integration": "/uslugi/integracja-systemow",
+  "/uslugi/automatyzacja-raportow-excel": "/en/services/excel-report-automation",
+  "/en/services/excel-report-automation": "/uslugi/automatyzacja-raportow-excel",
   "/cennik": "/en/pricing",
   "/en/pricing": "/cennik",
   "/o-mnie": "/en/about",

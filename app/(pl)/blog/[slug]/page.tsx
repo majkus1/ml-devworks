@@ -112,6 +112,11 @@ const RELATED_SERVICE_BY_SLUG: Record<string, { title: string; href: string; lab
     href: "/uslugi/automatyzacja-zapytan-ofertowych",
     label: "Zobacz usługę i ceny",
   },
+  "ksef-w-malej-firmie-jak-zautomatyzowac-faktury": {
+    title: "Automatyzacja faktur i KSeF",
+    href: "/uslugi/automatyzacja-faktur-ksef",
+    label: "Zobacz usługę i ceny",
+  },
   "program-do-zarzadzania-firma-budowlana-funkcje-ksef-koszt": {
     title: "Aplikacja dla firmy budowlanej na zamówienie",
     href: "/uslugi/aplikacja-dla-firmy-budowlanej",

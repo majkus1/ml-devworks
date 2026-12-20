@@ -112,6 +112,11 @@ const RELATED_SERVICE_BY_SLUG: Record<string, { title: string; href: string; lab
     href: "/en/services/quote-request-automation",
     label: "See the service and pricing",
   },
+  "ksef-for-small-businesses-how-to-automate-invoices": {
+    title: "Invoice automation and KSeF",
+    href: "/en/services/invoice-automation-ksef",
+    label: "See the service and pricing",
+  },
   "construction-company-management-software-features-ksef-cost": {
     title: "Custom app for construction companies",
     href: "/en/services/construction-company-app",

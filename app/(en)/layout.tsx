@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import SiteShell from "@/components/layout/SiteShell";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://ml-devworks.com"),
@@ -70,11 +71,6 @@ export const metadata: Metadata = {
   },
 };
 
-export default function EnglishLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
-  return <>{children}</>;
+export default function EnglishRootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return <SiteShell lang="en">{children}</SiteShell>;
 }
-

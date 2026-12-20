@@ -43,7 +43,7 @@ export default function HomePaths({ lang = "pl" }: { lang?: "pl" | "en" }) {
           price: "Automatyzacja jednego procesu od 2 500 zł netto, integracja kilku systemów po analizie",
           links: [
             { label: "Integracja systemów: zakres i ceny", href: "/uslugi/integracja-systemow" },
-            { label: "Od czego zacząć łączenie systemów", href: "/blog/integracja-systemow-w-firmie-api-crm-erp-jak-zaczac" },
+            { label: "Automatyzacja raportów Excel", href: "/uslugi/automatyzacja-raportow-excel" },
           ],
         },
         {
@@ -81,7 +81,7 @@ export default function HomePaths({ lang = "pl" }: { lang?: "pl" | "en" }) {
           price: "One process from PLN 2,500 net, multi-system integration after analysis",
           links: [
             { label: "System integration: scope and pricing", href: "/en/services/system-integration" },
-            { label: "Where to start with system integration", href: "/en/blog/business-system-integration-api-crm-erp-how-to-start" },
+            { label: "Excel report automation", href: "/en/services/excel-report-automation" },
           ],
         },
         {

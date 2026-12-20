@@ -121,6 +121,39 @@ test.describe("nowe strony: cennik, integracja, o mnie", () => {
   });
 });
 
+test.describe("wydajność i struktura po podziale layoutów", () => {
+  test("preload czcionek wskazuje istniejące pliki, które są w CSS", async ({ request }) => {
+    const html = await text(request, "/");
+    const head = html.split("</head>")[0];
+    const fonts = [...head.matchAll(/<link rel="preload" href="([^"]+\.woff2)" as="font"/g)].map((m) => m[1]);
+    expect(fonts.length).toBeGreaterThanOrEqual(2);
+    const cssHref = head.match(/href="(\/_next\/static\/css\/[^"]+\.css)"/)?.[1];
+    const css = await (await request.get(cssHref!)).text();
+    for (const f of fonts) {
+      expect((await request.get(f)).status(), f).toBe(200);
+      expect(css, f).toContain(f);
+    }
+  });
+  test("lang dokumentu: PL i EN, a nieznany adres to 404", async ({ request }) => {
+    expect(await text(request, "/cennik")).toContain('<html lang="pl"');
+    expect(await text(request, "/en/pricing")).toContain('<html lang="en"');
+    const missing = await request.get("/to-nie-istnieje-123");
+    expect(missing.status()).toBe(404);
+    expect(await missing.text()).toContain('content="noindex');
+  });
+  test("raporty Excel i wpis o KSeF: ceny z cennika", async ({ request }) => {
+    const excel = visible(await text(request, "/uslugi/automatyzacja-raportow-excel"));
+    expect(excel).toContain("od 2 500 zł netto");
+    expect(excel).toContain("8 000–18 000 zł netto");
+    const ksef = visible(await text(request, "/blog/ksef-w-malej-firmie-jak-zautomatyzowac-faktury"));
+    expect(ksef).toContain("od 2 500 zł netto");
+    expect(ksef).toContain("ksef.podatki.gov.pl");
+    expect(visible(await text(request, "/cennik"))).toContain("Automatyzacja raportu Excel");
+    expect((await request.get("/en/blog/ksef-for-small-businesses-how-to-automate-invoices")).status()).toBe(200);
+    expect((await request.get("/en/services/excel-report-automation")).status()).toBe(200);
+  });
+});
+
 test.describe("SEO w surowym HTML (boty bez JS)", () => {
   for (const [path, canonical, alt] of [
     ["/", "https://ml-devworks.com", "https://ml-devworks.com/en"],
@@ -157,6 +190,6 @@ test.describe("SEO w surowym HTML (boty bez JS)", () => {
     const home = xml.split("</url>")[0];
     expect(home).toContain("<lastmod>2026-12-20");
     const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-    expect(urls.some((u) => u.includes("automatyzacja-raportow-excel"))).toBe(false); // szkic poza routingiem
+    expect(urls.some((u) => u.endsWith("/uslugi/automatyzacja-raportow-excel"))).toBe(true); // opublikowana 20.12.2026
   });
 });

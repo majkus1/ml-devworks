@@ -233,6 +233,29 @@ function ConstructionMock({ lang }: { lang: SiteLang }) {
   );
 }
 
+function ReportMock({ lang }: { lang: SiteLang }) {
+  const pl = lang === "pl";
+  return (
+    <Shell
+      url={pl ? "raport tygodniowy · sprzedaż i stany" : "weekly report · sales and stock"}
+      title={pl ? "Raport tygodniowy" : "Weekly report"}
+      stat={pl ? ["Sumy zgodne ze źródłem", "tak"] : ["Totals match source", "yes"]}
+      chips={pl ? ["Połączone · 3", "Do sprawdzenia · 2"] : ["Matched · 3", "To review · 2"]}
+    >
+      <Table
+        cols="sm:grid-cols-[0.9fr_1.3fr_0.6fr_0.6fr_1.1fr]"
+        head={pl ? ["SKU", "Produkt", "Sprzedaż", "Stan", "Status"] : ["SKU", "Product", "Sales", "Stock", "Status"]}
+        rows={[
+          ["SKU-1042", pl ? "Uszczelka 20 mm" : "Seal 20 mm", "120", "410", <Pill key="a" t="green">{pl ? "Połączone" : "Matched"}</Pill>],
+          ["SKU-3301", pl ? "Kolano 90°" : "Elbow 90°", "64", "0", <Pill key="b" t="amber">{pl ? "Brak na stanie" : "Out of stock"}</Pill>],
+          ["SKU-2210", pl ? "Zawór kulowy" : "Ball valve", "35", "22", <Pill key="c" t="red">{pl ? "Sprzedaż > stan" : "Sales > stock"}</Pill>],
+          ["SKU-9999", pl ? "Taśma teflonowa" : "PTFE tape", "18", "—", <Pill key="d" t="red">{pl ? "Brak w ERP" : "Missing in ERP"}</Pill>],
+        ]}
+      />
+    </Shell>
+  );
+}
+
 function IntegrationMock({ lang }: { lang: SiteLang }) {
   const pl = lang === "pl";
   return (
@@ -274,6 +297,8 @@ export default function SolutionHeroVisual({ id, lang }: { id: SolutionId; lang:
       <InvoiceMock lang={lang} />
     ) : id === "quote-requests" ? (
       <QuoteMock lang={lang} />
+    ) : id === "excel-reports" ? (
+      <ReportMock lang={lang} />
     ) : id === "system-integration" ? (
       <IntegrationMock lang={lang} />
     ) : id === "class-enrollment" ? (
@@ -288,6 +313,7 @@ export default function SolutionHeroVisual({ id, lang }: { id: SolutionId; lang:
     : id === "quote-requests" ? (pl ? "Panel zapytań ofertowych ze szkicami wycen" : "Quote request panel with draft quotes")
     : id === "class-enrollment" ? (pl ? "Panel zapisów: grupy i lekcje próbne" : "Enrolment panel: groups and trial lessons")
     : id === "system-integration" ? (pl ? "Panel synchronizacji systemów z listą wyjątków" : "System sync panel with an exception list")
+    : id === "excel-reports" ? (pl ? "Raport tygodniowy z listą pozycji do sprawdzenia (dane przykładowe)" : "Weekly report with items to review (sample data)")
     : pl ? "Panel budów i aplikacja dla ekip" : "Site panel and crew app";
   return (
     <div role="img" aria-label={label}>

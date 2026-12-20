@@ -49,6 +49,13 @@ export const PRICE_GROUPS: PriceGroup[] = [
         href: L("/uslugi/automatyzacja-zapytan-ofertowych", "/en/services/quote-request-automation"),
       },
       {
+        name: L("Automatyzacja raportu Excel", "Excel report automation"),
+        scope: L("import z kilku plików lub eksportów ERP, łączenie, kontrola sum, lista wyjątków", "import from several files or ERP exports, matching, total checks, exception list"),
+        price: L("od 2 500 zł netto", "from PLN 2,500 net"),
+        time: L("3–14 dni roboczych", "3–14 business days"),
+        href: L("/uslugi/automatyzacja-raportow-excel", "/en/services/excel-report-automation"),
+      },
+      {
         name: L("Faktury i KSeF", "Invoices and KSeF"),
         scope: L("pobieranie z KSeF i maila, odczyt i opis kosztów, przekazanie do programu księgowego", "collecting from KSeF and email, reading and describing costs, handover to accounting software"),
         price: L("od 2 500 zł netto", "from PLN 2,500 net"),

@@ -6,6 +6,10 @@ const nextConfig: NextConfig = {
   // Domyślnie Next 15 strumieniuje je do <body> poza wąską listą botów; roboty bez JS (np. GPTBot, ClaudeBot,
   // PerplexityBot) widziały wtedy canonical i hreflang poza <head>. Koszt: brak strumieniowania samych metadanych.
   htmlLimitedBots: /.*/,
+  // Dwa layouty główne ((pl) i (en)) — strona 404 dla nieznanych adresów w app/global-not-found.tsx.
+  experimental: {
+    globalNotFound: true,
+  },
   images: {
     formats: ["image/avif", "image/webp"],
     remotePatterns: [

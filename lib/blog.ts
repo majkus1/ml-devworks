@@ -22,6 +22,84 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "ksef-w-malej-firmie-jak-zautomatyzowac-faktury",
+    slugEn: "ksef-for-small-businesses-how-to-automate-invoices",
+    title: {
+      pl: "KSeF w małej firmie: jak zautomatyzować faktury kosztowe i sprzedażowe",
+      en: "KSeF for Small Businesses: How to Automate Cost and Sales Invoices",
+    },
+    metaTitle: {
+      pl: "KSeF w małej firmie: jak zautomatyzować faktury",
+      en: "KSeF for Small Businesses: Automating Invoices",
+    },
+    excerpt: {
+      pl: "Co KSeF zmienia w małej firmie i które kroki z fakturami da się zautomatyzować: pobieranie, opis kosztów, wystawianie po zamówieniu. Od 2 500 zł netto.",
+      en: "What KSeF changes for a small business and which invoice steps can be automated: collecting, describing costs, issuing after orders. From PLN 2,500 net.",
+    },
+    publishedAt: "2026-12-20",
+    dateModified: "2026-12-20",
+    readingTime: { pl: "7 min", en: "7 min" },
+    keywords: {
+      pl: [
+        "ksef w małej firmie",
+        "automatyzacja faktur ksef",
+        "jak zautomatyzować faktury",
+        "pobieranie faktur z ksef",
+        "ksef faktury kosztowe",
+        "integracja ksef z programem księgowym",
+        "automatyczne wystawianie faktur",
+        "ksef 2026",
+      ],
+      en: ["ksef small business", "ksef invoice automation", "how to automate invoices poland", "ksef cost invoices", "ksef accounting software integration"],
+    },
+    faq: {
+      pl: [
+        {
+          q: "Co można zautomatyzować w KSeF w małej firmie?",
+          a: "Najczęściej pobieranie faktur kosztowych z KSeF, ich odczyt i opis (kategoria, projekt, MPK), przekazanie do programu księgowego, wystawianie faktur sprzedażowych po zamówieniu oraz przypomnienia o płatnościach. Decyzje podatkowe zostają po stronie księgowości.",
+        },
+        {
+          q: "Ile kosztuje automatyzacja faktur z KSeF?",
+          a: "Pobieranie i opis faktur kosztowych kosztuje od 2 500 zł netto i trwa zwykle 1–2 tygodnie. Wystawianie sprzedaży po zamówieniu, kontrolę z zamówieniami i przypomnienia wycenia się po analizie. Do tego stała opłata za utrzymanie.",
+        },
+        {
+          q: "Czy muszę zmieniać program księgowy?",
+          a: "Nie. Automatyzacja przekazuje dane do programu, z którego korzysta Ty albo Twoje biuro rachunkowe — przez API, import pliku albo przygotowany eksport.",
+        },
+        {
+          q: "Czy automatyzacja faktur to doradztwo podatkowe?",
+          a: "Nie. To integracja techniczna. Terminy i zasady KSeF dla Twojej firmy sprawdź na ksef.podatki.gov.pl i potwierdź z księgowością.",
+        },
+        {
+          q: "Od czego zacząć automatyzację faktur?",
+          a: "Od faktur kosztowych: policz, ile ich jest miesięcznie i ile czasu zajmuje opis jednej, ustal reguły opisu z księgowością i sprawdź prototyp na kilkunastu prawdziwych fakturach.",
+        },
+      ],
+      en: [
+        {
+          q: "What can a small business automate with KSeF?",
+          a: "Most often collecting cost invoices from KSeF, reading and describing them (category, project, cost centre), passing them to accounting software, issuing sales invoices after orders, and payment reminders. Tax decisions stay with the accountant.",
+        },
+        {
+          q: "How much does KSeF invoice automation cost?",
+          a: "Collecting and describing cost invoices costs from PLN 2,500 net and usually takes 1–2 weeks. Sales invoicing after orders, order matching, and reminders are quoted after analysis. Plus a fixed maintenance fee.",
+        },
+        {
+          q: "Do I need to change my accounting software?",
+          a: "No. The automation passes data to the software you or your accounting firm use — via API, file import, or a prepared export.",
+        },
+        {
+          q: "Is invoice automation tax advice?",
+          a: "No. It's a technical integration. Check KSeF dates and rules for your company at ksef.podatki.gov.pl and confirm them with your accountant.",
+        },
+        {
+          q: "Where should invoice automation start?",
+          a: "With cost invoices: count how many you get monthly and how long describing one takes, agree description rules with your accountant, and check a prototype on a dozen real invoices.",
+        },
+      ],
+    },
+  },
+  {
     slug: "program-do-zarzadzania-firma-budowlana-funkcje-ksef-koszt",
     slugEn: "construction-company-management-software-features-ksef-cost",
     title: {

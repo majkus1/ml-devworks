@@ -19,8 +19,10 @@ import AutomatyzacjaSprzedazyKosztContent from "@/components/blog-posts/Automaty
 import WdrozenieAIKrokPoKrokuContent from "@/components/blog-posts/WdrozenieAIKrokPoKrokuContent";
 import AplikacjeMobilnePrzykladyContent from "@/components/blog-posts/AplikacjeMobilnePrzykladyContent";
 import ProgramDlaFirmyBudowlanejContent from "@/components/blog-posts/ProgramDlaFirmyBudowlanejContent";
+import KsefWMalejFirmieContent from "@/components/blog-posts/KsefWMalejFirmieContent";
 
 const POST_CONTENT: Record<string, (lang: "pl" | "en") => ReactNode> = {
+  "ksef-w-malej-firmie-jak-zautomatyzowac-faktury": (lang) => <KsefWMalejFirmieContent lang={lang} />,
   "program-do-zarzadzania-firma-budowlana-funkcje-ksef-koszt": (lang) => <ProgramDlaFirmyBudowlanejContent lang={lang} />,
   "wdrozenie-ai-w-firmie-krok-po-kroku-plan-koszt-czas": (lang) => <WdrozenieAIKrokPoKrokuContent lang={lang} />,
   "aplikacje-mobilne-dla-firm-przyklady-zastosowan-i-ceny": (lang) => <AplikacjeMobilnePrzykladyContent lang={lang} />,
