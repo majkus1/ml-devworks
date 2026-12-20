@@ -44,6 +44,12 @@ const ROUTE_MAP: Record<string, string> = {
   "/en/services/quote-request-automation": "/uslugi/automatyzacja-zapytan-ofertowych",
   "/uslugi/aplikacja-dla-firmy-budowlanej": "/en/services/construction-company-app",
   "/en/services/construction-company-app": "/uslugi/aplikacja-dla-firmy-budowlanej",
+  "/uslugi/integracja-systemow": "/en/services/system-integration",
+  "/en/services/system-integration": "/uslugi/integracja-systemow",
+  "/cennik": "/en/pricing",
+  "/en/pricing": "/cennik",
+  "/o-mnie": "/en/about",
+  "/en/about": "/o-mnie",
   "/realizacje": "/en/case-studies",
   "/en/case-studies": "/realizacje",
 };

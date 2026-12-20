@@ -27,6 +27,10 @@ function getActiveNavItem(pathname: string | null): string {
     return "services";
   }
 
+  if (pathname === "/cennik" || pathname === "/en/pricing") {
+    return "pricing-page";
+  }
+
   if (pathname === "/kontakt" || pathname === "/en/contact") {
     return "contact-page";
   }
@@ -199,7 +203,8 @@ export default function Navbar({ lang = "pl" }: NavbarProps) {
   const navItems = {
     pl: [
       { href: "/uslugi", label: "Usługi", key: "services" },
-      { href: "#pricing", label: "Ceny", key: "#pricing" },
+      // Ceny: osobna strona z pełnym cennikiem (wcześniej kotwica #pricing na głównej, sekcja nadal tam jest).
+      { href: "/cennik", label: "Ceny", key: "pricing-page" },
       { href: "#realizations", label: "Realizacje", key: "#realizations" },
       { href: "#client-reviews", label: "Opinie", key: "#client-reviews" },
       { href: "/blog", label: "Blog", key: "blog" },
@@ -207,7 +212,7 @@ export default function Navbar({ lang = "pl" }: NavbarProps) {
     ],
     en: [
       { href: "/en/services", label: "Services", key: "services" },
-      { href: "#pricing", label: "Pricing", key: "#pricing" },
+      { href: "/en/pricing", label: "Pricing", key: "pricing-page" },
       { href: "#realizations", label: "Work", key: "#realizations" },
       { href: "#client-reviews", label: "Reviews", key: "#client-reviews" },
       { href: "/en/blog", label: "Blog", key: "blog" },

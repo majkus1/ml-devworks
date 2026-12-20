@@ -10,6 +10,8 @@ export const CONTENT_DATES = {
   services: "2026-12-20",
   local: "2026-12-20",
   contact: "2026-12-20",
+  pricing: "2026-12-20",
+  about: "2026-12-20",
 } as const;
 
 /** Strony usług (lib/services): zmiana faktów w nagłówku (zasada propozycji/prototypu) 2026-12-20. */

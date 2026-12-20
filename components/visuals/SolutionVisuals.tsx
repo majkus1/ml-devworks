@@ -233,6 +233,29 @@ function ConstructionMock({ lang }: { lang: SiteLang }) {
   );
 }
 
+function IntegrationMock({ lang }: { lang: SiteLang }) {
+  const pl = lang === "pl";
+  return (
+    <Shell
+      url={pl ? "integracje · monitoring" : "integrations · monitoring"}
+      title={pl ? "Synchronizacja systemów" : "System sync"}
+      stat={pl ? ["Ostatnia synchronizacja", "2 min temu"] : ["Last sync", "2 min ago"]}
+      chips={pl ? ["Wszystkie", "Wyjątki · 3", "Błędy · 0"] : ["All", "Exceptions · 3", "Errors · 0"]}
+    >
+      <Table
+        cols="sm:grid-cols-[1.25fr_0.9fr_0.6fr_1fr]"
+        head={pl ? ["Przepływ", "Kierunek", "Dziś", "Status"] : ["Flow", "Direction", "Today", "Status"]}
+        rows={[
+          [pl ? "Zamówienia" : "Orders", pl ? "sklep → ERP" : "store → ERP", "48", <Pill key="a" t="green">{pl ? "Działa" : "Running"}</Pill>],
+          [pl ? "Stany magazynowe" : "Stock levels", pl ? "ERP → sklep" : "ERP → store", "312", <Pill key="b" t="amber">{pl ? "2 bez dopasowania" : "2 unmatched"}</Pill>],
+          [pl ? "Faktury" : "Invoices", pl ? "ERP → program, KSeF" : "ERP → software, KSeF", "41", <Pill key="c" t="green">{pl ? "Działa" : "Running"}</Pill>],
+          [pl ? "Leady" : "Leads", pl ? "formularz → CRM" : "form → CRM", "6", <Pill key="d" t="amber">{pl ? "1 duplikat?" : "1 duplicate?"}</Pill>],
+        ]}
+      />
+    </Shell>
+  );
+}
+
 /* ---------- Hero ---------- */
 
 export default function SolutionHeroVisual({ id, lang }: { id: SolutionId; lang: SiteLang }) {
@@ -251,6 +274,8 @@ export default function SolutionHeroVisual({ id, lang }: { id: SolutionId; lang:
       <InvoiceMock lang={lang} />
     ) : id === "quote-requests" ? (
       <QuoteMock lang={lang} />
+    ) : id === "system-integration" ? (
+      <IntegrationMock lang={lang} />
     ) : id === "class-enrollment" ? (
       <EnrollmentMock lang={lang} />
     ) : (
@@ -262,6 +287,7 @@ export default function SolutionHeroVisual({ id, lang }: { id: SolutionId; lang:
     : id === "invoice-ksef" ? (pl ? "Panel faktur kosztowych z KSeF i e-maila" : "Cost invoice panel with KSeF and email")
     : id === "quote-requests" ? (pl ? "Panel zapytań ofertowych ze szkicami wycen" : "Quote request panel with draft quotes")
     : id === "class-enrollment" ? (pl ? "Panel zapisów: grupy i lekcje próbne" : "Enrolment panel: groups and trial lessons")
+    : id === "system-integration" ? (pl ? "Panel synchronizacji systemów z listą wyjątków" : "System sync panel with an exception list")
     : pl ? "Panel budów i aplikacja dla ekip" : "Site panel and crew app";
   return (
     <div role="img" aria-label={label}>

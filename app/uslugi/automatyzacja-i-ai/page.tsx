@@ -10,7 +10,7 @@ import { AgencyComparison } from "@/components/ServiceExtras";
 
 const TITLE = "Automatyzacje AI dla firm: agenci i integracje | ML DevWorks";
 const DESCRIPTION =
-  "Automatyzacje AI dla firm: agenci AI do zapytań i zgłoszeń, integracje systemów, faktury i raporty. Od 2 500 zł netto, efekty w 3–14 dni, prototyp gratis.";
+  "Automatyzacje AI dla firm: agenci AI do zapytań i zgłoszeń, integracje systemów, faktury i raporty. Od 2 500 zł netto, efekty w 3–14 dni, propozycja w 2–5 dni.";
 
 export const metadata: Metadata = {
   title: TITLE,

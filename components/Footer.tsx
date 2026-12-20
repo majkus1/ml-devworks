@@ -105,6 +105,16 @@ export default function Footer({ lang = "pl" }: FooterProps) {
                 </Link>
               </li>
               <li>
+                <Link href={isEnglish ? "/en/about" : "/o-mnie"} className={linkClass}>
+                  {isEnglish ? "About" : "O mnie"}
+                </Link>
+              </li>
+              <li>
+                <Link href={isEnglish ? "/en/pricing" : "/cennik"} className={linkClass}>
+                  {isEnglish ? "Pricing" : "Cennik"}
+                </Link>
+              </li>
+              <li>
                 <Link href={blogHref} className={linkClass}>
                   {t.blog}
                 </Link>

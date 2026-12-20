@@ -41,6 +41,18 @@ test.describe("jedna zasada prototypu", () => {
   }
 });
 
+test("meta opisy bez bezwarunkowej obietnicy darmowego prototypu (wszystkie strony z mapy)", async ({ request }) => {
+  const xml = await (await request.get("/sitemap.xml")).text();
+  const paths = [...xml.matchAll(/<loc>https:\/\/ml-devworks\.com([^<]*)<\/loc>/g)].map((m) => m[1] || "/");
+  const bad: string[] = [];
+  for (const path of paths) {
+    const html = await (await request.get(path)).text();
+    const desc = html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? "";
+    if (/prototyp w 2–5 dni gratis|prototyp gratis|Prototyp w 2–5 dni, gratis|free working prototype|Free prototype in 2–5 days|prototyp za darmo/i.test(desc)) bad.push(`${path}: ${desc}`);
+  }
+  expect(bad).toEqual([]);
+});
+
 test.describe("ceny i terminy w różnych miejscach", () => {
   test("zapytania ofertowe: próg 2 500 zł osobno od kalkulacji 6 000–12 000 zł (PL)", async ({ request }) => {
     for (const path of ["/", "/uslugi/automatyzacja-zapytan-ofertowych"]) {
@@ -75,6 +87,37 @@ test.describe("ceny i terminy w różnych miejscach", () => {
     expect(t).toContain("Księgowość zatwierdza wyjątek");
     expect(t).toContain("Biuro dzwoni tylko do klientów z tej listy");
     expect(t).toContain("Obsługa sklepu decyduje");
+  });
+});
+
+test.describe("nowe strony: cennik, integracja, o mnie", () => {
+  test("cennik PL/EN: ceny zgodne z usługami, dane strukturalne", async ({ request }) => {
+    const pl = await text(request, "/cennik");
+    const t = visible(pl);
+    for (const price of ["od 2 500 zł netto", "zwykle 6 000–12 000 zł netto", "zwykle 8 000–18 000 zł netto", "od 12 000 zł netto", "od 3 500 zł netto", "od 1 500 zł netto"]) expect(t).toContain(price);
+    expect(pl).toContain('"@type":"OfferCatalog"');
+    expect(pl).toContain('"@type":"FAQPage"');
+    const en = visible(await text(request, "/en/pricing"));
+    expect(en).toContain("usually PLN 8,000–18,000 net");
+  });
+  test("integracja systemów: ta sama cena co w cenniku", async ({ request }) => {
+    const t = visible(await text(request, "/uslugi/integracja-systemow"));
+    expect(t).toContain("od 2 500 zł netto");
+    expect(t).toContain("8 000–18 000 zł netto");
+    expect(visible(await text(request, "/en/services/system-integration"))).toContain("PLN 8,000–18,000 net");
+  });
+  test("o mnie: ProfilePage z osobą", async ({ request }) => {
+    const html = await text(request, "/o-mnie");
+    expect(html).toContain('"@type":"ProfilePage"');
+    expect(html).toContain('"mainEntity":{"@id":"https://ml-devworks.com/#person"}');
+    expect(visible(html)).toContain("Michał Lipka");
+    expect((await request.get("/en/about")).status()).toBe(200);
+  });
+  test("llms.txt: cennik, zasada oferty i nowe strony", async ({ request }) => {
+    const llms = await (await request.get("/llms.txt")).text();
+    expect(llms).toContain("https://ml-devworks.com/en/pricing");
+    expect(llms).toContain("Integrating several systems: usually PLN 8,000–18,000 net");
+    expect(llms).toContain("Within 2–5 days of receiving your description");
   });
 });
 

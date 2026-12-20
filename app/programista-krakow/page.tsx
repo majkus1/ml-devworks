@@ -7,7 +7,7 @@ import LocalDeveloperContent, { localFaq } from "@/components/pages/LocalDevelop
 export const metadata: Metadata = {
   title: "Usługi IT Kraków: programista, strony, aplikacje i AI",
   description:
-    "Programista z Krakowa: strony internetowe od 3 500 zł, aplikacje i automatyzacje AI dla firm. Biuro przy Rynku Głównym, prototyp w 2–5 dni gratis.",
+    "Programista z Krakowa: strony internetowe od 3 500 zł, aplikacje i automatyzacje AI dla firm. Biuro przy Rynku Głównym, propozycja w 2–5 dni.",
   alternates: {
     canonical: "https://ml-devworks.com/programista-krakow",
     languages: {

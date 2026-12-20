@@ -34,7 +34,7 @@ export default function ProgramDlaFirmyBudowlanejContent({ lang }: Props) {
 
   const comparison = isPl
     ? [
-        ["Start", "od razu, po rejestracji", "prototyp w 2–5 dni, pierwszy moduł w 4–8 tygodni"],
+        ["Start", "od razu, po rejestracji", "propozycja i makieta w 2–5 dni, pierwszy moduł w 4–8 tygodni"],
         ["Koszt", "abonament miesięczny, zwykle za użytkownika", "jednorazowo od 12 000 zł netto + stałe utrzymanie"],
         ["Dopasowanie do procesu", "pracujesz tak, jak przewidział producent", "aplikacja robi to, co robi Twoja firma"],
         ["Więcej pracowników", "rośnie abonament", "bez opłaty za użytkownika"],
@@ -42,7 +42,7 @@ export default function ProgramDlaFirmyBudowlanejContent({ lang }: Props) {
         ["Własność", "dane u dostawcy, eksport według jego zasad", "aplikacja i dane należą do Ciebie"],
       ]
     : [
-        ["Start", "right away, after sign-up", "prototype in 2–5 days, first module in 4–8 weeks"],
+        ["Start", "right away, after sign-up", "proposal and mock-up in 2–5 days, first module in 4–8 weeks"],
         ["Cost", "monthly subscription, usually per user", "one-off from PLN 12,000 net + fixed maintenance"],
         ["Fit to your process", "you work the way the vendor planned", "the app does what your company does"],
         ["More workers", "the subscription grows", "no per-user fee"],

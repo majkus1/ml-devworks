@@ -116,8 +116,8 @@ export default function HeroWorkflow({ lang = "pl" }: HeroWorkflowProps) {
           human: "Obsługa sklepu",
           humanText: "decyduje: częściowa wysyłka albo kontakt z klientem",
           approve: "Zdecyduj",
-          link: "Integracja systemów: od czego zacząć i ceny",
-          href: "/blog/integracja-systemow-w-firmie-api-crm-erp-jak-zaczac",
+          link: "Integracja systemów: zakres i ceny",
+          href: "/uslugi/integracja-systemow",
           service: "reports_integrations",
         },
       ]
@@ -198,8 +198,8 @@ export default function HeroWorkflow({ lang = "pl" }: HeroWorkflowProps) {
           human: "Store staff",
           humanText: "decide: partial shipment or contact the customer",
           approve: "Decide",
-          link: "System integration: where to start and pricing",
-          href: "/en/blog/business-system-integration-api-crm-erp-how-to-start",
+          link: "System integration: scope and pricing",
+          href: "/en/services/system-integration",
           service: "reports_integrations",
         },
       ];

@@ -5,7 +5,7 @@ import type { SiteLang } from "@/lib/services";
  * ewidencja czasu pracy, zapytania ofertowe B2B).
  * Treść PL i EN w jednym miejscu, jeden szablon strony (components/SolutionPage.tsx).
  */
-export type SolutionId = "class-enrollment" | "deadline-reminders" | "invoice-ksef" | "time-tracking" | "quote-requests" | "construction";
+export type SolutionId = "class-enrollment" | "deadline-reminders" | "invoice-ksef" | "time-tracking" | "quote-requests" | "construction" | "system-integration";
 
 export interface SolutionContent {
   metaTitle: string;
@@ -532,7 +532,7 @@ export const solutions: Solution[] = [
       pl: {
         metaTitle: "Automatyzacja faktur i KSeF dla firm | ML DevWorks",
         metaDescription:
-          "Faktury z maila i KSeF same trafiają do programu księgowego, a sprzedażowe wystawiają się po zamówieniu. Od 2 500 zł netto, prototyp w 2–5 dni gratis.",
+          "Faktury z maila i KSeF same trafiają do programu księgowego, a sprzedażowe wystawiają się po zamówieniu. Od 2 500 zł netto, prototyp na Twoich fakturach.",
         keywords: [
           "automatyzacja faktur",
           "automatyzacja faktur ksef",
@@ -1352,6 +1352,205 @@ export const solutions: Solution[] = [
         ctaHeading: "See your company in the app",
         ctaText: "Describe how you run jobs today: where they come from, how many crews you have, and what you track costs in. Within 2–5 days I'll show a prototype on your examples and price the first module.",
         ctaButton: "Request a prototype",
+      },
+    },
+  },
+  {
+    id: "system-integration",
+    href: { pl: "/uslugi/integracja-systemow", en: "/en/services/system-integration" },
+    lastModified: "2026-12-20",
+    content: {
+      pl: {
+        metaTitle: "Integracja systemów ERP, CRM i sklepu | ML DevWorks",
+        metaDescription:
+          "Łączę ERP, CRM, sklep, program do faktur i KSeF, żeby nikt nie przepisywał danych. Jeden proces od 2 500 zł netto, kilka systemów zwykle 8–18 tys. zł.",
+        keywords: [
+          "integracja systemów erp",
+          "integracja systemów w firmie",
+          "integracja erp ze sklepem internetowym",
+          "integracja crm",
+          "integracja api",
+          "synchronizacja stanów magazynowych",
+          "integracja subiekt ze sklepem",
+          "integracja ksef z programem",
+          "połączenie systemów firmowych",
+        ],
+        breadcrumb: "Integracja systemów",
+        eyebrow: "Dla firm handlowych, produkcyjnych i usługowych",
+        h1: "Integracja systemów ERP, CRM i sklepu:",
+        h1Highlight: "dane przechodzą same, wyjątki sprawdza człowiek",
+        lead: "Zamówienia ze sklepu trafiają do ERP, stany wracają do sklepu, faktury do programu i KSeF, a leady z formularza do CRM. Bez przepisywania i eksportów w Excelu, z listą rekordów, które wymagają sprawdzenia.",
+        priceLine: "Integracja jednego procesu od 2 500 zł netto, kilku systemów zwykle 8 000–18 000 zł netto. Propozycja w 2–5 dni od otrzymania opisu.",
+        summary: {
+          who: "Firmy, w których te same dane wpisuje się w kilku miejscach: sklep, ERP lub program magazynowy, program do faktur, CRM, arkusze.",
+          what: "Integracja przez API, gotowy connector albo wymianę plików, z logami, powtórzeniami przy błędach i listą rekordów bez dopasowania.",
+          price: "Od 2 500 zł netto za jeden proces, zwykle 8 000–18 000 zł netto za kilka systemów. Cena zależy od dostępności API, liczby systemów i reguł.",
+          human: "Rekordy bez dopasowania (np. nieznany kod produktu, inna cena) trafiają do sprawdzenia, zamiast zmieniać dane bez kontroli.",
+        },
+        ctaPrimary: "Opisz, co chcesz połączyć",
+        ctaAssistant: "Zapytaj asystenta AI",
+        painsHeading: "Gdzie dziś giną dane i czas",
+        pains: [
+          "Zamówienia ze sklepu ktoś przepisuje do ERP albo programu magazynowego, a stany w sklepie aktualizuje ręcznie raz dziennie.",
+          "Ten sam klient istnieje w CRM, w programie do faktur i w arkuszu — każdy z innym adresem i NIP-em.",
+          "Raport dla zarządu powstaje z trzech eksportów sklejanych w Excelu, więc jest gotowy w poniedziałek po południu, a nie rano.",
+        ],
+        flowHeading: "Jak wygląda integracja, krok po kroku",
+        flowIntro: "Systemy, których używasz, zostają. Integracja przenosi dane między nimi według ustalonych reguł.",
+        flow: [
+          { title: "Mapa danych", text: "Spisujemy, które dane, skąd i dokąd mają płynąć, kto jest ich właścicielem i co się dzieje przy konflikcie." },
+          { title: "Wybór sposobu połączenia", text: "API, gdy dane muszą być aktualne w minutach. Wymiana plików, gdy system nie ma API albo wystarczy kilka aktualizacji dziennie." },
+          { title: "Synchronizacja", text: "Zamówienia, stany, klienci, faktury albo raporty przechodzą automatycznie, z kontrolą sum i duplikatów." },
+          { title: "Wyjątki do sprawdzenia", text: "Rekordy, których nie da się dopasować, trafiają na listę z powodem. Nic nie znika bez śladu." },
+          { title: "Monitoring", text: "Logi, ponawianie przy chwilowych błędach i powiadomienie, gdy coś przestanie działać, np. po zmianie API dostawcy." },
+        ],
+        featuresHeading: "Co dostajesz",
+        features: [
+          { title: "Sklep ↔ ERP", text: "Zamówienia do ERP lub programu magazynowego, stany i ceny z powrotem do sklepu." },
+          { title: "Formularze i CRM", text: "Leady z formularzy i maili w CRM, bez duplikatów i z przypisanym opiekunem." },
+          { title: "Faktury i KSeF", text: "Dane do faktur z zamówień, wysyłka przez Twój program do faktur, pobieranie kosztów z KSeF." },
+          { title: "Raporty z kilku źródeł", text: "Dane z ERP, sklepu i arkuszy połączone po kodzie produktu lub kliencie, z kontrolą sum." },
+          { title: "Lista wyjątków", text: "Panel albo mail z rekordami do sprawdzenia: brak dopasowania, inna cena, brak na stanie." },
+          { title: "Logi i alerty", text: "Historia każdej synchronizacji i powiadomienie przy błędzie, żeby nikt nie dowiadywał się od klienta." },
+        ],
+        audienceHeading: "Dla kogo",
+        audience: [
+          "Sklepy internetowe z ERP lub programem magazynowym",
+          "Hurtownie i dystrybutorzy",
+          "Firmy produkcyjne",
+          "Firmy usługowe z CRM",
+          "Biura i działy księgowości",
+          "Firmy z raportami z kilku systemów",
+        ],
+        integrationsHeading: "Z czym łączę",
+        integrations:
+          "Sklepy (np. WooCommerce, Shopify), programy do faktur z API (np. Fakturownia, wFirma, inFakt), Subiekt, Optima i inne systemy ERP przez API albo eksport plików (zakres zależy od wersji i dostępu do API), CRM (np. Pipedrive, HubSpot, Bitrix24), KSeF, poczta i arkusze Excel lub Google. Dane przetwarzane w UE, dostęp tylko do tego, czego wymaga integracja.",
+        example: {
+          label: "Przykład decyzji (dane demonstracyjne)",
+          title: "stany z ERP w sklepie: API czy plik?",
+          text: "Gdy towar sprzedaje się kilka razy dziennie i ERP ma API, stany aktualizują się co kilka minut, żeby nie sprzedać czegoś, czego nie ma. Gdy zmiany są rzadsze albo API jest płatne, wystarcza eksport pliku kilka razy dziennie — taniej i łatwiej do sprawdzenia. W obu wariantach pozycje bez dopasowania trafiają na listę do sprawdzenia przez człowieka.",
+          linkLabel: "Więcej: integracja systemów, od czego zacząć",
+          linkHref: "/blog/integracja-systemow-w-firmie-api-crm-erp-jak-zaczac",
+        },
+        pricingHeading: "Ile to kosztuje",
+        pricing: [
+          { title: "Jeden proces", value: "od 2 500 zł netto", text: "Np. formularz do CRM, zamówienia ze sklepu do programu do faktur albo jeden raport z kilku plików." },
+          { title: "Kilka systemów", value: "8 000–18 000 zł netto", text: "Zwykle 3–6 tygodni: sklep, ERP, faktury i raporty w jednym przepływie, z listą wyjątków i monitoringiem." },
+          { title: "Utrzymanie", value: "stała opłata", text: "Hosting, monitoring i dostosowanie do zmian API dostawców. Koszty zewnętrzne, np. płatne API, zależą od skali." },
+        ],
+        faqHeading: "Najczęstsze pytania",
+        faq: [
+          {
+            q: "Ile kosztuje integracja systemów w firmie?",
+            a: "Integracja jednego procesu zaczyna się od 2 500 zł netto. Połączenie kilku systemów (np. sklep, ERP, program do faktur i raporty) kosztuje zwykle 8 000–18 000 zł netto i trwa 3–6 tygodni. Do tego stała opłata za utrzymanie i ewentualne koszty płatnych API.",
+          },
+          {
+            q: "Co, jeśli mój system nie ma API?",
+            a: "Wtedy korzystam z eksportu i importu plików (CSV, XML, Excel) albo z gotowego connectora, jeśli producent go udostępnia. Dla wielu procesów kilka aktualizacji dziennie w zupełności wystarcza.",
+          },
+          {
+            q: "Czy integracja może zepsuć dane w ERP?",
+            a: "Zaczynam od dostępu tylko do odczytu i testów na kopii danych. Zapis do ERP włączamy dopiero po akceptacji, a rekordy, których nie da się jednoznacznie dopasować, trafiają do sprawdzenia przez człowieka.",
+          },
+          {
+            q: "Co się dzieje, gdy integracja przestanie działać?",
+            a: "Każda synchronizacja jest logowana, chwilowe błędy są ponawiane, a przy dłuższej awarii przychodzi powiadomienie. Ustalamy z góry, kto je dostaje i co robi.",
+          },
+          {
+            q: "Od czego zacząć?",
+            a: "Od jednego przepływu, który dziś zabiera najwięcej czasu albo powoduje najwięcej błędów, np. zamówienia ze sklepu do ERP. Opisz, jakie systemy macie i jak dziś przenosicie dane — w 2–5 dni wrócę z propozycją sposobu połączenia i ceną.",
+          },
+        ],
+        relatedHeading: "Powiązane",
+        related: [
+          { label: "Integracja systemów: od czego zacząć", href: "/blog/integracja-systemow-w-firmie-api-crm-erp-jak-zaczac" },
+          { label: "Automatyzacja faktur i KSeF", href: "/uslugi/automatyzacja-faktur-ksef" },
+          { label: "Automatyzacje AI dla firm", href: "/uslugi/automatyzacja-i-ai" },
+          { label: "Cennik usług", href: "/cennik" },
+        ],
+        ctaHeading: "Opisz, co chcesz połączyć",
+        ctaText: "Napisz, jakich systemów używacie (sklep, ERP, program do faktur, CRM, arkusze) i które dane dziś przepisujecie. Wrócę z propozycją sposobu połączenia i ceną.",
+        ctaButton: "Opisz swoje systemy",
+      },
+      en: {
+        metaTitle: "ERP, CRM, and Online Store Integration | ML DevWorks",
+        metaDescription:
+          "I connect ERP, CRM, online stores, invoicing software, and KSeF so nobody retypes data. One process from PLN 2,500 net, several systems usually PLN 8–18k.",
+        keywords: ["erp integration", "system integration for companies", "erp online store integration", "crm integration", "api integration", "inventory sync", "ksef integration"],
+        breadcrumb: "System integration",
+        eyebrow: "For trading, manufacturing, and service companies",
+        h1: "ERP, CRM, and online store integration:",
+        h1Highlight: "data moves on its own, a person checks the exceptions",
+        lead: "Store orders reach the ERP, stock goes back to the store, invoices to your invoicing software and KSeF, and form leads to the CRM. No retyping and no spreadsheet exports, with a list of records that need checking.",
+        priceLine: "Integrating one process from PLN 2,500 net, several systems usually PLN 8,000–18,000 net. A proposal within 2–5 days of receiving your description.",
+        summary: {
+          who: "Companies that enter the same data in several places: online store, ERP or inventory software, invoicing software, CRM, spreadsheets.",
+          what: "Integration via API, a ready connector, or file exchange, with logs, retries on errors, and a list of unmatched records.",
+          price: "From PLN 2,500 net for one process, usually PLN 8,000–18,000 net for several systems. The price depends on API availability, the number of systems, and rules.",
+          human: "Unmatched records (e.g. an unknown product code, a different price) go to a person for review instead of changing data unchecked.",
+        },
+        ctaPrimary: "Describe what you want to connect",
+        ctaAssistant: "Ask the AI assistant",
+        painsHeading: "Where data and time get lost today",
+        pains: [
+          "Someone retypes store orders into the ERP or inventory software and updates store stock by hand once a day.",
+          "The same customer exists in the CRM, the invoicing software, and a spreadsheet — each with a different address and tax ID.",
+          "The management report is built from three exports glued together in Excel, so it's ready Monday afternoon, not morning.",
+        ],
+        flowHeading: "How integration works, step by step",
+        flowIntro: "The systems you use stay. The integration moves data between them by agreed rules.",
+        flow: [
+          { title: "Data map", text: "We list which data flows from where to where, who owns it, and what happens on a conflict." },
+          { title: "Choosing the connection", text: "An API when data must be current within minutes. File exchange when the system has no API or a few updates a day are enough." },
+          { title: "Synchronisation", text: "Orders, stock, customers, invoices, or reports move automatically, with total and duplicate checks." },
+          { title: "Exceptions to review", text: "Records that can't be matched go to a list with the reason. Nothing disappears without a trace." },
+          { title: "Monitoring", text: "Logs, retries on temporary errors, and a notification when something stops working, e.g. after a vendor API change." },
+        ],
+        featuresHeading: "What you get",
+        features: [
+          { title: "Store ↔ ERP", text: "Orders to the ERP or inventory software, stock and prices back to the store." },
+          { title: "Forms and CRM", text: "Leads from forms and emails in the CRM, without duplicates and with an assigned owner." },
+          { title: "Invoices and KSeF", text: "Invoice data from orders, sent via your invoicing software, cost invoices collected from KSeF." },
+          { title: "Reports from several sources", text: "ERP, store, and spreadsheet data joined by product code or customer, with total checks." },
+          { title: "Exception list", text: "A panel or email with records to review: no match, a different price, out of stock." },
+          { title: "Logs and alerts", text: "A history of every sync and a notification on errors, so nobody learns about it from a customer." },
+        ],
+        audienceHeading: "Who it's for",
+        audience: ["Online stores with an ERP or inventory software", "Wholesalers and distributors", "Manufacturers", "Service companies with a CRM", "Accounting teams", "Companies reporting from several systems"],
+        integrationsHeading: "What I connect",
+        integrations:
+          "Online stores (e.g. WooCommerce, Shopify), invoicing software with an API (e.g. Fakturownia, wFirma, inFakt), Subiekt, Optima, and other ERPs via API or file export (scope depends on the version and API access), CRMs (e.g. Pipedrive, HubSpot, Bitrix24), KSeF, email, and Excel or Google Sheets. Data processed in the EU, access only to what the integration needs.",
+        example: {
+          label: "Example decision (demo data)",
+          title: "ERP stock in the online store: API or file?",
+          text: "When items sell several times a day and the ERP has an API, stock updates every few minutes so you don't sell what you don't have. When changes are rarer or the API costs extra, a file export a few times a day is enough — cheaper and easier to check. Either way, unmatched items go to a list for a person to review.",
+          linkLabel: "More: system integration, where to start",
+          linkHref: "/en/blog/business-system-integration-api-crm-erp-how-to-start",
+        },
+        pricingHeading: "What it costs",
+        pricing: [
+          { title: "One process", value: "from PLN 2,500 net", text: "E.g. a form to the CRM, store orders to invoicing software, or one report from several files." },
+          { title: "Several systems", value: "PLN 8,000–18,000 net", text: "Usually 3–6 weeks: store, ERP, invoices, and reports in one flow, with an exception list and monitoring." },
+          { title: "Maintenance", value: "fixed fee", text: "Hosting, monitoring, and adapting to vendor API changes. External costs, such as paid APIs, depend on volume." },
+        ],
+        faqHeading: "FAQ",
+        faq: [
+          { q: "How much does system integration cost?", a: "Integrating one process starts from PLN 2,500 net. Connecting several systems (e.g. store, ERP, invoicing software, and reports) usually costs PLN 8,000–18,000 net and takes 3–6 weeks. Plus a fixed maintenance fee and any paid API costs." },
+          { q: "What if my system has no API?", a: "Then I use file export and import (CSV, XML, Excel) or a ready connector if the vendor provides one. For many processes a few updates a day are entirely enough." },
+          { q: "Can the integration break data in my ERP?", a: "I start with read-only access and tests on a copy of the data. Writing to the ERP is switched on only after approval, and records that can't be matched unambiguously go to a person for review." },
+          { q: "What happens if the integration stops working?", a: "Every sync is logged, temporary errors are retried, and a longer outage triggers a notification. We agree in advance who receives it and what they do." },
+          { q: "Where should I start?", a: "With the one flow that takes the most time or causes the most errors today, e.g. store orders to the ERP. Describe your systems and how you move data now — within 2–5 days I'll come back with a proposed approach and a price." },
+        ],
+        relatedHeading: "Related",
+        related: [
+          { label: "System integration: where to start", href: "/en/blog/business-system-integration-api-crm-erp-how-to-start" },
+          { label: "Invoice automation and KSeF", href: "/en/services/invoice-automation-ksef" },
+          { label: "AI automation for companies", href: "/en/services/automation-and-ai" },
+          { label: "Pricing", href: "/en/pricing" },
+        ],
+        ctaHeading: "Describe what you want to connect",
+        ctaText: "Tell me which systems you use (store, ERP, invoicing software, CRM, spreadsheets) and which data you retype today. I'll come back with a proposed approach and a price.",
+        ctaButton: "Describe your systems",
       },
     },
   },

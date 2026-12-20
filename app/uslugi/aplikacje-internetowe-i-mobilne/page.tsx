@@ -9,7 +9,7 @@ import SolutionLinks from "@/components/SolutionLinks";
 export const metadata: Metadata = {
   title: "Aplikacje webowe i mobilne dla firm | ML DevWorks",
   description:
-    "Aplikacje webowe i mobilne dla firm: panele klienta, systemy wewnętrzne, aplikacje iOS/Android i MVP od 12 000 zł netto. Prototyp w 2–5 dni gratis.",
+    "Aplikacje webowe i mobilne dla firm: panele klienta, systemy wewnętrzne, aplikacje iOS/Android i MVP od 12 000 zł netto. Propozycja i makiety w 2–5 dni.",
   keywords: [
     "aplikacje webowe dla firm",
     "aplikacje mobilne dla biznesu",
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Aplikacje webowe i mobilne dla firm | ML DevWorks",
     description:
-      "Aplikacje webowe i mobilne dla firm: panele klienta, systemy wewnętrzne, aplikacje iOS/Android i MVP od 12 000 zł netto. Prototyp w 2–5 dni gratis.",
+      "Aplikacje webowe i mobilne dla firm: panele klienta, systemy wewnętrzne, aplikacje iOS/Android i MVP od 12 000 zł netto. Propozycja i makiety w 2–5 dni.",
     url: "https://ml-devworks.com/uslugi/aplikacje-internetowe-i-mobilne",
     type: "website",
     locale: "pl_PL",
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Aplikacje webowe i mobilne dla firm | ML DevWorks",
     description:
-      "Aplikacje webowe i mobilne dla firm: panele klienta, systemy wewnętrzne, aplikacje iOS/Android i MVP od 12 000 zł netto. Prototyp w 2–5 dni gratis.",
+      "Aplikacje webowe i mobilne dla firm: panele klienta, systemy wewnętrzne, aplikacje iOS/Android i MVP od 12 000 zł netto. Propozycja i makiety w 2–5 dni.",
   },
 };
 

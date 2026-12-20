@@ -164,13 +164,13 @@ export default function AgencjaAutomatyzacjiCzyProgramistaContent({ lang }: Prop
           {(isPl
             ? [
                 ["Opis procesu", "Piszesz (albo rozmawiasz z asystentem AI na stronie), co zabiera czas, jakich narzędzi używacie i ile tego jest miesięcznie."],
-                ["Bezpłatny prototyp w 2-5 dni", "Dostajesz działający szkic automatyzacji lub agenta na Twoich przykładach, zakres i orientacyjną wycenę."],
+                ["Propozycja w 2–5 dni", "Dostajesz zakres i orientacyjną wycenę, a gdy da się to pokazać na prostym przykładzie, także działający szkic automatyzacji lub agenta na Twoich przykładachę."],
                 ["Wdrożenie etapami", "Pierwszy proces w 3-14 dni roboczych. Kod, konta i dane należą do Ciebie. Mierzymy efekt „przed” i „po”."],
                 ["Utrzymanie w Twoim tempie", "Poprawki bazy wiedzy, kolejne procesy i integracje - bez stałego abonamentu, jeśli go nie potrzebujesz."],
               ]
             : [
                 ["Process description", "You write (or talk to the AI advisor on the website) about what takes time, which tools you use, and how much of it there is per month."],
-                ["Free prototype in 2-5 days", "You get a working draft of the automation or agent on your examples, a scope, and an indicative estimate."],
+                ["A proposal in 2–5 days", "You get a scope and an indicative estimate, and when it can be shown on a simple example, a working draft of the automation or agent on your examples."],
                 ["Delivery in stages", "The first process in 3-14 business days. Code, accounts, and data belong to you. We measure the 'before' and 'after' effect."],
                 ["Maintenance at your pace", "Knowledge base fixes, further processes, and integrations - without a fixed subscription if you do not need one."],
               ]

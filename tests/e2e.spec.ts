@@ -6,7 +6,7 @@ import { expect, test, type Page } from "@playwright/test";
  */
 
 const WIDTHS = [360, 390, 768, 1440];
-const PAGES = ["/", "/en", "/kontakt", "/en/contact", "/realizacje/panel-terminow-szkolen-bhp", "/uslugi/automatyzacja-zapytan-ofertowych", "/en/services/quote-request-automation", "/programista-krakow"];
+const PAGES = ["/", "/en", "/kontakt", "/en/contact", "/realizacje/panel-terminow-szkolen-bhp", "/uslugi/automatyzacja-zapytan-ofertowych", "/en/services/quote-request-automation", "/programista-krakow", "/cennik", "/en/pricing", "/uslugi/integracja-systemow", "/o-mnie"];
 
 async function setConsent(page: Page, analytics: boolean | null) {
   await page.addInitScript((value) => {

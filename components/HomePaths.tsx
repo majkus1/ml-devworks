@@ -42,7 +42,7 @@ export default function HomePaths({ lang = "pl" }: { lang?: "pl" | "en" }) {
           human: "Ktoś sprawdza tylko rekordy bez dopasowania, np. pozycje z nieznanym kodem SKU.",
           price: "Automatyzacja jednego procesu od 2 500 zł netto, integracja kilku systemów po analizie",
           links: [
-            { label: "Automatyzacje i integracje: przykłady", href: "/uslugi/automatyzacja-i-ai" },
+            { label: "Integracja systemów: zakres i ceny", href: "/uslugi/integracja-systemow" },
             { label: "Od czego zacząć łączenie systemów", href: "/blog/integracja-systemow-w-firmie-api-crm-erp-jak-zaczac" },
           ],
         },
@@ -80,7 +80,7 @@ export default function HomePaths({ lang = "pl" }: { lang?: "pl" | "en" }) {
           human: "Someone checks only unmatched records, e.g. items with an unknown SKU.",
           price: "One process from PLN 2,500 net, multi-system integration after analysis",
           links: [
-            { label: "Automation and integrations: examples", href: "/en/services/automation-and-ai" },
+            { label: "System integration: scope and pricing", href: "/en/services/system-integration" },
             { label: "Where to start with system integration", href: "/en/blog/business-system-integration-api-crm-erp-how-to-start" },
           ],
         },

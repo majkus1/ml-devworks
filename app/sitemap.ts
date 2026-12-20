@@ -131,6 +131,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...solutionEntries,
     ...caseStudyEntries,
     ...localizedEntry({
+      plPath: "/cennik",
+      enPath: "/en/pricing",
+      lastModified: new Date(CONTENT_DATES.pricing),
+      changeFrequency: "monthly",
+      priority: 0.9,
+    }),
+    ...localizedEntry({
+      plPath: "/o-mnie",
+      enPath: "/en/about",
+      lastModified: new Date(CONTENT_DATES.about),
+      changeFrequency: "monthly",
+      priority: 0.7,
+    }),
+    ...localizedEntry({
       plPath: "/kontakt",
       enPath: "/en/contact",
       lastModified: new Date(CONTENT_DATES.contact),
