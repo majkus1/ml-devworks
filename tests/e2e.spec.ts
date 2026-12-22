@@ -209,3 +209,47 @@ test.describe("wersja angielska", () => {
     await page.getByRole("link", { name: "Try the ready-made Planopia" }).isVisible();
   });
 });
+
+test.describe("przykłady w hero", () => {
+  test("scena zatrzymuje się na decyzji człowieka, kliknięcie pokazuje skutek i prowadzi dalej", async ({ page }) => {
+    await setConsent(page, false);
+    await page.goto("/");
+    const panel = page.locator("#hero-panel-zapytanie");
+    const approve = panel.getByRole("button", { name: "Zatwierdź i wyślij" });
+    await expect(approve).toBeDisabled();
+    await expect(approve).toBeEnabled({ timeout: 15000 });
+    await approve.click();
+    await expect(panel.getByRole("status")).toContainText("Wysłane");
+    await panel.getByRole("button", { name: "Dalej: raport" }).click();
+    await expect(page.getByRole("tab", { name: "Raport" })).toHaveAttribute("aria-selected", "true");
+    await expect(page.getByRole("tab", { name: "Raport" })).toBeFocused();
+  });
+  test("„Pomiń” od razu pokazuje moment decyzji, a w integracji są dwie różne decyzje", async ({ page }) => {
+    await setConsent(page, false);
+    await page.goto("/");
+    await page.getByRole("tab", { name: "Integracja" }).click();
+    const panel = page.locator("#hero-panel-integracja");
+    await panel.getByRole("button", { name: "Pomiń" }).click();
+    await panel.getByRole("button", { name: "Zapytaj klienta" }).click();
+    await expect(panel.getByRole("status")).toContainText("czeka na odpowiedź");
+  });
+  test("ograniczony ruch: gotowy wynik bez animacji", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await setConsent(page, false);
+    await page.goto("/");
+    await expect(page.locator("#hero-panel-zapytanie").getByRole("button", { name: "Zatwierdź i wyślij" })).toBeEnabled({ timeout: 3000 });
+    await expect(page.locator(".hd-chip")).toHaveCount(0);
+  });
+  test("baner cookies nie zasłania głównego przycisku ani decyzji (1440×820)", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 820 });
+    await page.goto("/");
+    const banner = page.getByRole("button", { name: "Akceptuj" });
+    await expect(banner).toBeVisible({ timeout: 10000 });
+    await page.waitForTimeout(500);
+    const top = await banner.evaluate((e) => e.closest(".fixed")!.firstElementChild!.getBoundingClientRect().top);
+    for (const target of [page.locator('[data-cta="hero"]'), page.locator("#hero-panel-zapytanie .hd-action").first()]) {
+      const box = (await target.boundingBox())!;
+      expect(box.y + box.height).toBeLessThan(top);
+    }
+  });
+});

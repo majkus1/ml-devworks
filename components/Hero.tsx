@@ -32,7 +32,7 @@ export default function Hero({ lang = "pl" }: HeroProps) {
       };
 
   return (
-    <header className="relative overflow-hidden pb-16 pt-28 md:pb-24 md:pt-36" role="banner">
+    <header className="relative overflow-hidden pb-16 pt-28 md:pb-24" role="banner">
       <div className="container-site relative grid items-center gap-14 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-16">
         <div>
           <h1 className="font-display text-[2.35rem] font-semibold leading-[1.06] tracking-tight text-ink text-balance sm:text-[3.4rem] lg:text-[3.5rem] xl:text-[3.8rem]">

@@ -105,28 +105,28 @@ export default function CookieBanner({ lang = "pl" }: CookieBannerProps) {
         animate={{ y: 0, opacity: 1 }}
         exit={{ y: 100, opacity: 0 }}
         transition={{ duration: 0.3, ease: "easeOut" }}
-        className="fixed bottom-0 left-0 right-0 z-[100] p-4 md:p-6"
+        className="fixed bottom-0 left-0 right-0 z-[100] p-3 md:p-4"
       >
-        <div className="max-w-4xl mx-auto bg-background-lighter border border-primary/30 rounded-xl shadow-2xl p-6 md:p-8">
-          <div className="mb-6">
-            <h3 className="text-xl md:text-2xl font-bold text-ink mb-3">
+        <div className="mx-auto flex max-w-site flex-col gap-3 rounded-xl border border-ink/20 bg-background-lighter px-5 py-4 md:flex-row md:items-center md:justify-between md:gap-8 md:py-3">
+          <div className="md:flex md:items-baseline md:gap-3">
+            <h3 className="shrink-0 text-base font-semibold text-ink">
               {t.title}
             </h3>
-            <p className="text-ink-soft text-sm md:text-base leading-relaxed">
+            <p className="text-sm leading-snug text-ink-soft">
               {t.description}
             </p>
           </div>
 
-          <div className="flex flex-col sm:flex-row gap-3">
+          <div className="flex shrink-0 gap-2">
             <button
               onClick={handleRejectAll}
-              className="px-6 py-3 bg-background border border-primary/30 rounded-lg hover:border-primary/50 transition-colors text-ink font-medium"
+              className="min-h-11 flex-1 rounded-lg border border-ink/30 px-5 text-[0.9375rem] font-semibold text-ink transition-colors hover:border-ink/60 md:flex-none"
             >
               {t.rejectAll}
             </button>
             <button
               onClick={handleAcceptAll}
-              className="px-6 py-3 bg-primary text-black rounded-lg hover:bg-primary-light transition-colors font-semibold flex-1"
+              className="min-h-11 flex-1 rounded-lg bg-primary px-5 text-[0.9375rem] font-semibold text-paper transition-colors hover:bg-primary-light md:flex-none"
             >
               {t.acceptAll}
             </button>

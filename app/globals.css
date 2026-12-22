@@ -314,3 +314,327 @@ html[data-menu="open"] .site-nav {
 html[data-menu="open"] .mobile-contact-bar {
   display: none;
 }
+
+/*
+ * Sceny w hero (components/hero-demo). Stan początkowy = dokument, zanim system zacznie pracę; klasa .is-on = gotowe.
+ * Animowane transform i opacity (oraz zakreślenie tekstu). [data-instant] = pominięcie albo ograniczony ruch.
+ */
+.hd-paper {
+  position: relative;
+  z-index: 10;
+  margin-top: -1.1rem;
+  border-radius: 3px;
+  background: #f1f4f0;
+  color: #15201a;
+  box-shadow: 0 14px 28px -14px rgba(0, 0, 0, 0.75);
+}
+
+.hd-mark {
+  margin: 0 -0.12em;
+  padding: 0.06em 0.12em;
+  border-radius: 2px;
+  background: linear-gradient(#7ee8b2, #7ee8b2) no-repeat 0 0 / 0% 100%;
+  color: inherit;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-size 420ms cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms);
+}
+
+.hd-mark-warn {
+  background-image: linear-gradient(#ffd166, #ffd166);
+}
+
+.hd-mark.is-on {
+  background-size: 100% 100%;
+}
+
+.hd-slot {
+  display: inline-block;
+  opacity: 0;
+}
+
+.hd-slot.is-on {
+  opacity: 1;
+  transition: opacity 80ms linear calc(560ms + var(--d, 0ms));
+}
+
+.hd-chip {
+  position: absolute;
+  margin: 0 -0.35em;
+  padding: 0 0.35em;
+  border-radius: 3px;
+  background: #3fd68a;
+  color: #0e1210;
+  white-space: nowrap;
+  transform-origin: 0 50%;
+  will-change: transform;
+}
+
+.hd-reveal {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.hd-reveal.is-on {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 320ms ease-out var(--d, 0ms),
+    transform 480ms cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms);
+}
+
+.hd-word {
+  opacity: 0;
+}
+
+.hd-word.is-on {
+  opacity: 1;
+  transition: opacity 120ms linear var(--d, 0ms);
+}
+
+.hd-gap {
+  border-color: rgba(236, 238, 235, 0.14);
+  transition: border-color 300ms ease-out;
+}
+
+.hd-gap.is-on {
+  border-color: #fcd34d;
+}
+
+.hd-letter {
+  transition: transform 520ms cubic-bezier(0.34, 1.3, 0.5, 1);
+}
+
+.hd-letter.is-sent {
+  transform: translateY(-7px);
+}
+
+.hd-bar {
+  position: absolute;
+  inset: 4px auto 4px 0;
+  border-radius: 2px;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.hd-bar.is-on {
+  transform: none;
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms);
+}
+
+.hd-scan {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 100%;
+  opacity: 0;
+  transform: translateY(-100%);
+  background: linear-gradient(to top, rgba(63, 214, 138, 0.42), rgba(63, 214, 138, 0) 34%);
+  border-bottom: 2px solid #1fae67;
+}
+
+.hd-scan.is-on {
+  animation: hd-scan 950ms cubic-bezier(0.45, 0, 0.4, 1) both;
+}
+
+@keyframes hd-scan {
+  0% {
+    opacity: 1;
+    transform: translateY(-100%);
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+}
+
+.hd-stamp {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  padding: 0.1em 0.45em;
+  border: 3px solid #0f8a4d;
+  border-radius: 4px;
+  background: rgba(241, 244, 240, 0.88);
+  color: #0f8a4d;
+  font-family: var(--font-display), sans-serif;
+  font-size: 1.65rem;
+  font-weight: 700;
+  opacity: 0;
+  transform: translate(-50%, -50%) rotate(-7deg) scale(1.7);
+}
+
+.hd-stamp.is-on {
+  opacity: 1;
+  transform: translate(-50%, -50%) rotate(-7deg);
+  transition:
+    opacity 90ms linear,
+    transform 220ms cubic-bezier(0.5, 0, 0.9, 0.6);
+}
+
+.hd-odo {
+  height: 1em;
+  overflow: hidden;
+  line-height: 1;
+}
+
+.hd-odo-reel > span {
+  display: block;
+  height: 1em;
+}
+
+.hd-odo-reel.is-on {
+  transform: translateY(-7em);
+  transition: transform 1350ms cubic-bezier(0.5, 0, 0.2, 1);
+}
+
+.hd-day {
+  aspect-ratio: 1;
+  border-radius: 2px;
+  background: rgba(21, 32, 26, 0.16);
+}
+
+.hd-day.is-on {
+  background: #15201a;
+  transition: background-color 120ms linear var(--d, 0ms);
+}
+
+.hd-day-end {
+  background: #e0912f;
+}
+
+.hd-day-booked {
+  background: #1fae67;
+  animation: hd-pop 420ms cubic-bezier(0.34, 1.5, 0.5, 1);
+}
+
+@keyframes hd-pop {
+  from {
+    transform: scale(0.3);
+  }
+}
+
+.hd-wire {
+  stroke: #3fd68a;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.hd-wire.is-on {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 620ms cubic-bezier(0.45, 0, 0.15, 1);
+}
+
+.hd-node {
+  border-color: rgba(236, 238, 235, 0.14);
+  transition: border-color 250ms ease-out 560ms;
+}
+
+.hd-node.is-on {
+  border-color: rgba(63, 214, 138, 0.6);
+}
+
+.hd-node.is-warn {
+  border-color: #fcd34d;
+}
+
+/* Pasek decyzji: podpisy leżą w jednym miejscu i podmieniają się, na końcu zapala się przycisk człowieka. */
+.hd-dock {
+  border-top: 1px solid rgba(236, 238, 235, 0.12);
+}
+
+.hd-caption {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 100ms ease-out;
+}
+
+.hd-caption.is-on {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 220ms ease-out 40ms,
+    transform 380ms cubic-bezier(0.22, 1, 0.36, 1) 40ms;
+}
+
+.hd-action {
+  display: inline-flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid transparent;
+  border-radius: 0.4rem;
+  background: #3fd68a;
+  color: #0e1210;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    background-color 200ms ease-out,
+    color 200ms ease-out,
+    transform 120ms ease-out;
+}
+
+.hd-action:hover {
+  background: #66e2a5;
+}
+
+.hd-action:active {
+  transform: scale(0.97);
+}
+
+.hd-action-alt {
+  border-color: rgba(236, 238, 235, 0.3);
+  background: transparent;
+  color: #eceeeb;
+}
+
+.hd-action-alt:hover {
+  border-color: rgba(236, 238, 235, 0.6);
+  background: transparent;
+}
+
+.hd-action:disabled {
+  border-color: transparent;
+  background: rgba(236, 238, 235, 0.08);
+  color: #9aa19d;
+  cursor: default;
+  transform: none;
+}
+
+.is-waiting .hd-action:first-child {
+  animation: hd-ready 520ms cubic-bezier(0.34, 1.4, 0.5, 1);
+}
+
+@keyframes hd-ready {
+  from {
+    transform: scale(0.94);
+  }
+}
+
+[data-instant] .is-on,
+[data-instant] .hd-gap,
+[data-instant] .hd-node {
+  transition: none !important;
+}
+
+/* Bez JavaScriptu: od razu gotowy wynik pierwszego przykładu. */
+@media (scripting: none) {
+  .hd-slot,
+  .hd-reveal,
+  .hd-word,
+  .hd-caption-final {
+    opacity: 1;
+    transform: none;
+  }
+
+  .hd-caption.is-on:not(.hd-caption-final) {
+    opacity: 0;
+  }
+}

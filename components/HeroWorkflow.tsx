@@ -1,317 +1,263 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState, type KeyboardEvent } from "react";
-import { CheckIcon, MailIcon, SparkIcon, UserIcon } from "@/components/ui/icons";
+import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { HERO_EXAMPLES, TIMELINES, type HeroExample, type HeroLang } from "@/components/hero-demo/content";
+import Scene from "@/components/hero-demo/scenes";
+import { ArrowRightIcon } from "@/components/ui/icons";
 
-interface HeroWorkflowProps {
-  lang?: "pl" | "en";
-}
+const FLIGHT_MS = 620;
 
-interface Example {
-  id: string;
-  tab: string;
-  inbox: string;
-  time: string;
-  message: string;
-  saved: string;
-  missing: string;
-  draft: string;
-  human: string;
-  humanText: string;
-  approve: string;
-  link: string;
-  href: string;
-  service: string;
+/**
+ * Wartość wyjęta z dokumentu leci do pola w systemie: kopia tekstu startuje w miejscu [data-from]
+ * i ląduje w [data-to]. Tylko transform/opacity, bez biblioteki.
+ */
+function launchFlights(stage: HTMLElement, layer: HTMLElement, keys: string[]) {
+  const origin = layer.getBoundingClientRect();
+  return keys.flatMap((key, i) => {
+    const from = stage.querySelector<HTMLElement>(`[data-from="${key}"]`);
+    const to = stage.querySelector<HTMLElement>(`[data-to="${key}"]`);
+    if (!from || !to) return [];
+    const a = from.getClientRects()[0] ?? from.getBoundingClientRect();
+    const b = to.getBoundingClientRect();
+    const chip = document.createElement("span");
+    chip.className = "hd-chip";
+    chip.textContent = to.textContent;
+    const style = getComputedStyle(to);
+    chip.style.fontFamily = style.fontFamily;
+    chip.style.fontSize = style.fontSize;
+    chip.style.fontWeight = "600";
+    chip.style.lineHeight = `${b.height}px`;
+    chip.style.left = `${b.left - origin.left}px`;
+    chip.style.top = `${b.top - origin.top}px`;
+    layer.appendChild(chip);
+    const dx = a.left - b.left;
+    const dy = a.top - b.top;
+    const animation = chip.animate(
+      [
+        { transform: `translate(${dx}px, ${dy}px) scale(0.92)`, opacity: 0 },
+        { transform: `translate(${dx}px, ${dy - 8}px) scale(1.06)`, opacity: 1, offset: 0.18 },
+        { transform: `translate(${dx * 0.3}px, ${dy * 0.42}px) scale(1.06)`, opacity: 1, offset: 0.6 },
+        { transform: "none", opacity: 1 },
+      ],
+      { duration: FLIGHT_MS, delay: i * 130, easing: "cubic-bezier(0.45, 0, 0.15, 1)", fill: "both" }
+    );
+    animation.onfinish = () => {
+      chip.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, fill: "forwards" }).onfinish = () => chip.remove();
+    };
+    return [chip];
+  });
 }
 
 /**
- * Przykłady w hero (zakładki): zapytanie, raport, faktura, terminy, integracja — co robi system, a gdzie decyduje człowiek.
- * Wszystkie panele są w HTML (nieaktywne z atrybutem hidden), więc czytają je czytniki ekranu i wyszukiwarki.
- * Bez deklaracji oszczędności czasu — to opis działania, nie pomiar.
+ * Przykłady w hero: scena sama dochodzi do momentu, w którym potrzebny jest człowiek, i tam czeka na kliknięcie.
+ * Pełna treść wszystkich zakładek jest w HTML; bez JS i przy ograniczonym ruchu widać od razu gotowy wynik.
  */
-export default function HeroWorkflow({ lang = "pl" }: HeroWorkflowProps) {
+export default function HeroWorkflow({ lang = "pl" }: { lang?: HeroLang }) {
   const isPl = lang === "pl";
+  const examples = HERO_EXAMPLES[lang];
   const [active, setActive] = useState(0);
+  const [phase, setPhase] = useState(0);
+  const [choice, setChoice] = useState<number | null>(null);
+  const [run, setRun] = useState(0);
+  const [inView, setInView] = useState(false);
+  const [instant, setInstant] = useState(false);
+
+  const stageRef = useRef<HTMLDivElement>(null);
+  const layerRef = useRef<HTMLDivElement>(null);
   const tabsRef = useRef<(HTMLButtonElement | null)[]>([]);
 
-  const title = isPl ? "Przykłady automatyzacji" : "Automation examples";
-  const systemLabel = isPl ? "System" : "System";
+  const example = examples[active];
+  const timeline = TIMELINES[example.scene];
+  const ready = timeline.steps.length;
 
-  const examples: Example[] = isPl
-    ? [
-        {
-          id: "zapytanie",
-          tab: "Zapytanie",
-          inbox: "Nowy e-mail od klienta",
-          time: "09:12",
-          message: "„Dzień dobry, proszę o wycenę 40 szt. z montażem do końca miesiąca.”",
-          saved: "Zapisuje w CRM: 40 szt., montaż, termin do końca miesiąca",
-          missing: "Wykrywa brak: miejsca montażu",
-          draft: "Przygotowuje pytanie do klienta: „Gdzie ma się odbyć montaż?”",
-          human: "Handlowiec",
-          humanText: "sprawdza szkic i zatwierdza wysyłkę",
-          approve: "Zatwierdź i wyślij",
-          link: "Obsługa zapytań: zakres i ceny",
-          href: "/uslugi/automatyzacja-zapytan-ofertowych",
-          service: "quote_requests",
-        },
-        {
-          id: "raport",
-          tab: "Raport",
-          inbox: "Eksport z ERP i plik CSV ze sklepu",
-          time: "pon. 7:00",
-          message: "Sprzedaż z ostatniego tygodnia i aktualne stany magazynowe.",
-          saved: "Łączy dane po kodzie produktu i liczy sumy",
-          missing: "Wykrywa 2 pozycje bez dopasowania w ERP",
-          draft: "Przygotowuje raport tygodniowy w Excelu",
-          human: "Kierownik",
-          humanText: "sprawdza 2 pozycje i wysyła raport zespołowi",
-          approve: "Wyślij raport",
-          link: "Automatyzacja raportów Excel: zakres i ceny",
-          href: "/uslugi/automatyzacja-raportow-excel",
-          service: "reports_integrations",
-        },
-        {
-          id: "faktura",
-          tab: "Faktura",
-          inbox: "Nowa faktura w KSeF",
-          time: "11:40",
-          message: "Faktura od dostawcy materiałów, 4 182,00 zł brutto.",
-          saved: "Odczytuje dostawcę, kwotę i termin płatności",
-          missing: "Wykrywa: kwota inna niż w zamówieniu",
-          draft: "Opisuje koszt i przygotowuje go do programu księgowego",
-          human: "Księgowość",
-          humanText: "zatwierdza wyjątek, zgodne faktury przechodzą same",
-          approve: "Zatwierdź",
-          link: "Faktury i KSeF: zakres i ceny",
-          href: "/uslugi/automatyzacja-faktur-ksef",
-          service: "invoices",
-        },
-        {
-          id: "terminy",
-          tab: "Terminy",
-          inbox: "Terminy szkoleń klientów",
-          time: "codziennie 6:00",
-          message: "Szkolenie okresowe BHP 3 pracowników klienta wygasa za 30 dni.",
-          saved: "Wylicza termin i wysyła klientowi przypomnienie z wyborem daty",
-          missing: "Wykrywa: klient nie odpowiedział od 7 dni",
-          draft: "Dodaje go do listy „do kontaktu” w panelu biura",
-          human: "Biuro",
-          humanText: "dzwoni tylko do klientów z tej listy",
-          approve: "Zadzwoń",
-          link: "Przypomnienia o terminach: zakres i ceny",
-          href: "/uslugi/system-przypomnien-o-terminach",
-          service: "deadline_reminders",
-        },
-        {
-          id: "integracja",
-          tab: "Integracja",
-          inbox: "Nowe zamówienie w sklepie",
-          time: "14:05",
-          message: "Zamówienie nr 1042: 3 pozycje, dostawa kurierem, faktura na firmę.",
-          saved: "Przenosi zamówienie do ERP i rezerwuje towar",
-          missing: "Wykrywa: jednej pozycji brakuje na stanie",
-          draft: "Przygotowuje fakturę w programie do faktur i list do wysyłki",
-          human: "Obsługa sklepu",
-          humanText: "decyduje: częściowa wysyłka albo kontakt z klientem",
-          approve: "Zdecyduj",
-          link: "Integracja systemów: zakres i ceny",
-          href: "/uslugi/integracja-systemow",
-          service: "reports_integrations",
-        },
-      ]
-    : [
-        {
-          id: "enquiry",
-          tab: "Enquiry",
-          inbox: "New email from a customer",
-          time: "09:12",
-          message: "“Hello, could you quote 40 units with installation by the end of the month?”",
-          saved: "Saves to the CRM: 40 units, installation, due by month end",
-          missing: "Spots what's missing: the installation site",
-          draft: "Drafts a question for the customer: “Where should the installation take place?”",
-          human: "Salesperson",
-          humanText: "checks the draft and approves sending",
-          approve: "Approve and send",
-          link: "Enquiry handling: scope and pricing",
-          href: "/en/services/quote-request-automation",
-          service: "quote_requests",
-        },
-        {
-          id: "report",
-          tab: "Report",
-          inbox: "ERP export and a CSV file from the store",
-          time: "Mon 7:00",
-          message: "Last week's sales and current stock levels.",
-          saved: "Joins the data by product code and checks totals",
-          missing: "Spots 2 items with no match in the ERP",
-          draft: "Builds the weekly report in Excel",
-          human: "Manager",
-          humanText: "checks the 2 items and sends the report to the team",
-          approve: "Send report",
-          link: "Excel report automation: scope and pricing",
-          href: "/en/services/excel-report-automation",
-          service: "reports_integrations",
-        },
-        {
-          id: "invoice",
-          tab: "Invoice",
-          inbox: "New invoice in KSeF",
-          time: "11:40",
-          message: "An invoice from a materials supplier, PLN 4,182.00 gross.",
-          saved: "Reads the supplier, amount, and due date",
-          missing: "Spots: the amount differs from the order",
-          draft: "Describes the cost and prepares it for the accounting software",
-          human: "Accounting",
-          humanText: "approves the exception; matching invoices go through on their own",
-          approve: "Approve",
-          link: "Invoices and KSeF: scope and pricing",
-          href: "/en/services/invoice-automation-ksef",
-          service: "invoices",
-        },
-        {
-          id: "deadlines",
-          tab: "Deadlines",
-          inbox: "Client training deadlines",
-          time: "daily 6:00",
-          message: "Periodic safety training for 3 of a client's employees expires in 30 days.",
-          saved: "Calculates the deadline and sends the client a reminder with date options",
-          missing: "Spots: the client hasn't replied for 7 days",
-          draft: "Adds them to the “follow up” list in the office panel",
-          human: "Office",
-          humanText: "only calls clients on that list",
-          approve: "Call",
-          link: "Deadline reminders: scope and pricing",
-          href: "/en/services/deadline-reminder-system",
-          service: "deadline_reminders",
-        },
-        {
-          id: "integration",
-          tab: "Integration",
-          inbox: "New order in the online store",
-          time: "14:05",
-          message: "Order no. 1042: 3 items, courier delivery, company invoice.",
-          saved: "Moves the order to the ERP and reserves stock",
-          missing: "Spots: one item is out of stock",
-          draft: "Prepares the invoice in the invoicing software and the shipping list",
-          human: "Store staff",
-          humanText: "decide: partial shipment or contact the customer",
-          approve: "Decide",
-          link: "System integration: scope and pricing",
-          href: "/en/services/system-integration",
-          service: "reports_integrations",
-        },
-      ];
+  const play = useCallback(
+    (index: number) => {
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      setActive(index);
+      setChoice(null);
+      setInstant(reduced);
+      setPhase(reduced ? TIMELINES[examples[index].scene].steps.length : 0);
+      setRun((r) => r + 1);
+    },
+    [examples]
+  );
+
+  // Start dopiero, gdy scena jest na ekranie (na telefonie leży pod tekstem).
+  useEffect(() => {
+    const node = stageRef.current;
+    if (!node) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) play(0);
+        setInView(true);
+      },
+      { threshold: 0.35 }
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [play]);
+
+  useEffect(() => {
+    if (!inView || phase >= ready) return;
+    const timer = window.setTimeout(() => setPhase((p) => p + 1), timeline.steps[phase].ms);
+    return () => window.clearTimeout(timer);
+  }, [inView, phase, ready, run, timeline]);
+
+  useEffect(() => {
+    const keys = timeline.flights[phase];
+    if (!keys || instant || !stageRef.current || !layerRef.current) return;
+    const layer = layerRef.current;
+    const panel = stageRef.current.querySelector<HTMLElement>(`[data-scene="${example.scene}"]`);
+    if (panel) launchFlights(panel, layer, keys);
+  }, [phase, run, timeline, instant, example.scene]);
+
+  // Zmiana przykładu albo pominięcie: to, co było w locie, znika.
+  useEffect(() => {
+    layerRef.current?.replaceChildren();
+  }, [run, instant]);
+
+  const skip = () => {
+    setInstant(true);
+    setPhase(ready);
+  };
+
+  const goTo = (index: number) => {
+    play(index);
+    tabsRef.current[index]?.focus({ preventScroll: true });
+  };
 
   // Strzałki w lewo/prawo przełączają zakładki (wzorzec ARIA Tabs).
   const onKeyDown = (e: KeyboardEvent<HTMLButtonElement>, index: number) => {
     if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
     e.preventDefault();
-    const next = (index + (e.key === "ArrowRight" ? 1 : -1) + examples.length) % examples.length;
-    setActive(next);
-    tabsRef.current[next]?.focus();
+    goTo((index + (e.key === "ArrowRight" ? 1 : -1) + examples.length) % examples.length);
   };
 
-  const Connector = ({ delay = "" }: { delay?: string }) => (
-    <div className="relative mx-auto my-2 h-6 w-px overflow-hidden bg-ink/10" aria-hidden="true">
-      <span className={`absolute inset-x-0 top-0 h-[200%] animate-flow bg-gradient-to-b from-transparent via-primary to-transparent motion-reduce:animate-none ${delay}`} />
-    </div>
-  );
+  const title = isPl ? "Przykłady automatyzacji" : "Automation examples";
+  const running = inView && phase < ready;
+
+  const dock = (item: HeroExample, index: number) => {
+    const isActive = index === active;
+    const itemReady = TIMELINES[item.scene].steps.length;
+    const p = isActive ? phase : 0;
+    const waiting = p >= itemReady;
+    const picked = isActive ? choice : null;
+    const caption = waiting ? 4 : TIMELINES[item.scene].steps[p].caption;
+    const nextIndex = (index + 1) % examples.length;
+    return (
+      <div className={`hd-dock${waiting && picked === null ? " is-waiting" : ""} flex flex-col gap-3 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-5 sm:px-7`}>
+        <ol className="grid min-h-[2.9rem] min-w-0 lg:max-xl:min-h-[5.5rem] flex-1 items-center text-[0.975rem] leading-snug" role="list">
+          {item.captions.map((text, i) => (
+            <li key={text} className={`hd-caption${caption === i ? " is-on" : ""} ${i === 2 ? "text-amber-300" : "text-ink-soft"}`}>
+              {i > 0 && <span className="font-semibold text-ink">{isPl ? "System" : "The system"} </span>}
+              {i > 0 ? text.charAt(0).toLowerCase() + text.slice(1) : text}
+            </li>
+          ))}
+          <li className={`hd-caption hd-caption-final${waiting && picked === null ? " is-on" : ""} text-ink-soft`}>
+            <span className="font-semibold text-ink">{item.human}</span> {item.humanText}
+          </li>
+          <li className={`hd-caption${picked !== null ? " is-on" : ""} text-ink`} role="status">
+            {picked !== null ? item.actions[picked].result : ""}
+          </li>
+        </ol>
+        <div className={`flex shrink-0 flex-wrap gap-2 sm:flex-col sm:flex-nowrap sm:justify-center ${item.actions.length > 1 ? "sm:min-h-[6rem]" : ""}`}>
+          {picked === null ? (
+            item.actions.map((action, i) => (
+              <button
+                key={action.label}
+                type="button"
+                disabled={!waiting}
+                onClick={() => {
+                  setInstant(false);
+                  setChoice(i);
+                }}
+                className={`hd-action${i > 0 ? " hd-action-alt" : ""}`}
+              >
+                {action.label}
+              </button>
+            ))
+          ) : (
+            <button type="button" autoFocus onClick={() => goTo(nextIndex)} className="hd-action hd-action-alt sm:flex-none">
+              {isPl ? "Dalej" : "Next"}: {examples[nextIndex].tab.toLowerCase()}
+              <ArrowRightIcon size={16} />
+            </button>
+          )}
+        </div>
+      </div>
+    );
+  };
 
   return (
-    <figure className="relative mx-auto w-full max-w-md lg:max-w-none" aria-labelledby="hero-example-title">
-      <div className="relative rounded-2xl border border-ink/10 bg-paper p-5 md:p-6">
-        <div>
-          <figcaption id="hero-example-title" className="font-display text-lg font-semibold text-ink">
-            {title}
-          </figcaption>
-          {/* Pięć zakładek: pod tytułem, zawijają się na wąskim ekranie (bez przewijania w bok). */}
-          <div role="tablist" aria-label={title} className="mt-3 flex flex-wrap gap-1 rounded-xl border border-ink/10 bg-ink/[0.03] p-1">
-            {examples.map((example, index) => (
-              <button
-                key={example.id}
-                ref={(el) => {
-                  tabsRef.current[index] = el;
+    <figure className="relative mx-auto w-full max-w-lg lg:max-w-none" aria-labelledby="hero-example-title">
+      <figcaption id="hero-example-title" className="sr-only">
+        {title}
+      </figcaption>
+      <div role="tablist" aria-label={title} className="flex justify-between border-b border-ink/15 sm:justify-start sm:gap-6">
+        {examples.map((item, index) => (
+          <button
+            key={item.id}
+            ref={(el) => {
+              tabsRef.current[index] = el;
+            }}
+            type="button"
+            role="tab"
+            id={`hero-tab-${item.id}`}
+            aria-selected={active === index}
+            aria-controls={`hero-panel-${item.id}`}
+            tabIndex={active === index ? 0 : -1}
+            onClick={() => play(index)}
+            onKeyDown={(e) => onKeyDown(e, index)}
+            className={`relative py-3 text-[0.8125rem] font-medium transition-colors min-[400px]:text-[0.9375rem] ${active === index ? "text-ink" : "text-muted hover:text-ink"}`}
+          >
+            {item.tab}
+            {/* Kreska pod zakładką jest jednocześnie paskiem postępu sceny. */}
+            {active === index && (
+              <span
+                className="absolute inset-x-0 -bottom-px h-0.5 origin-left bg-primary"
+                style={{
+                  transform: `scaleX(${inView ? Math.min(1, (phase + 1) / ready) : 0})`,
+                  transition: instant || phase >= ready ? "none" : `transform ${timeline.steps[phase].ms}ms linear`,
                 }}
-                type="button"
-                role="tab"
-                id={`hero-tab-${example.id}`}
-                aria-selected={active === index}
-                aria-controls={`hero-panel-${example.id}`}
-                tabIndex={active === index ? 0 : -1}
-                onClick={() => setActive(index)}
-                onKeyDown={(e) => onKeyDown(e, index)}
-                className={`rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
-                  active === index ? "bg-primary text-paper" : "text-ink-soft hover:text-ink"
-                }`}
-              >
-                {example.tab}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {examples.map((example, index) => (
-          <div key={example.id} role="tabpanel" id={`hero-panel-${example.id}`} aria-labelledby={`hero-tab-${example.id}`} hidden={active !== index}>
-            <ol className="mt-4 list-none p-0">
-              <li className="rounded-2xl border border-ink/[0.08] bg-ink/[0.03] p-4">
-                <p className="flex items-center gap-2 text-xs font-medium text-muted">
-                  <MailIcon size={15} className="text-ink-soft" aria-hidden="true" />
-                  {example.inbox}
-                  <span className="ml-auto tabular-nums text-muted">{example.time}</span>
-                </p>
-                <p className="mt-2 text-sm leading-relaxed text-ink-soft">{example.message}</p>
-              </li>
-
-              <Connector />
-
-              <li className="rounded-2xl border border-primary/30 bg-primary/[0.05] p-4">
-                <p className="flex items-center gap-2">
-                  <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary/15 text-primary" aria-hidden="true">
-                    <SparkIcon size={16} />
-                  </span>
-                  <span className="text-sm font-semibold text-ink">{systemLabel}</span>
-                </p>
-                <ul className="mt-2.5 space-y-1.5 text-sm leading-relaxed text-ink-soft">
-                  <li className="flex items-start gap-2">
-                    <CheckIcon size={15} strokeWidth={2.4} className="mt-1 shrink-0 text-primary" aria-hidden="true" />
-                    {example.saved}
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="mt-[0.45rem] h-2 w-2 shrink-0 rounded-full bg-amber-400" aria-hidden="true" />
-                    {example.missing}
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <CheckIcon size={15} strokeWidth={2.4} className="mt-1 shrink-0 text-primary" aria-hidden="true" />
-                    {example.draft}
-                  </li>
-                </ul>
-              </li>
-
-              <Connector delay="[animation-delay:0.8s]" />
-
-              <li className="flex flex-wrap items-center gap-3 rounded-2xl border border-ink/[0.08] bg-ink/[0.03] p-4">
-                <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-ink/10 text-ink" aria-hidden="true">
-                  <UserIcon size={16} />
-                </span>
-                <p className="min-w-0 flex-1 text-sm leading-relaxed text-ink-soft">
-                  <span className="font-semibold text-ink">{example.human}</span> {example.humanText}
-                </p>
-                <span className="rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-paper" aria-hidden="true">
-                  {example.approve}
-                </span>
-              </li>
-            </ol>
-
-            <Link href={example.href} className="btn-link mt-5" data-cta="hero_example" data-service={example.service}>
-              {example.link}
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M5 12h14M13 6l6 6-6 6" />
-              </svg>
-            </Link>
-          </div>
+                aria-hidden="true"
+              />
+            )}
+          </button>
         ))}
+      </div>
+
+      <div ref={stageRef} className="relative mt-7 grid grid-cols-[minmax(0,1fr)]" data-instant={instant || undefined}>
+        {examples.map((item, index) => {
+          const isActive = active === index;
+          return (
+            <div
+              key={item.id}
+              role="tabpanel"
+              id={`hero-panel-${item.id}`}
+              aria-labelledby={`hero-tab-${item.id}`}
+              className={`flex flex-col [grid-area:1/1] ${isActive ? "" : "invisible"}`}
+            >
+              <div key={isActive ? run : "idle"} className="flex flex-1 flex-col rounded-2xl border border-ink/[0.12] bg-[#111714]">
+                <div data-scene={item.scene} className="hd-scene flex flex-1 flex-col px-5 pb-6 sm:px-7 sm:pb-7">
+                  <Scene id={item.scene} lang={lang} phase={isActive ? phase : 0} choice={isActive ? choice : null} />
+                </div>
+                {dock(item, index)}
+              </div>
+              <div className="mt-5 flex items-center justify-between gap-4">
+                <Link href={item.href} className="btn-link text-[0.9375rem]" data-cta="hero_example" data-service={item.service}>
+                  {item.link}
+                  <ArrowRightIcon size={16} />
+                </Link>
+                <button type="button" onClick={running ? skip : () => play(index)} className="shrink-0 py-2 text-sm text-muted transition-colors hover:text-ink">
+                  {running ? (isPl ? "Pomiń" : "Skip") : isPl ? "Odtwórz" : "Replay"}
+                </button>
+              </div>
+            </div>
+          );
+        })}
+        <div ref={layerRef} className="pointer-events-none absolute inset-0 z-20" aria-hidden="true" />
       </div>
     </figure>
   );

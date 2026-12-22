@@ -35,9 +35,9 @@ export default function EnglishPage() {
       <main className="min-h-screen">
         <Hero lang="en" />
         <TrustBar lang="en" />
-        <HomeProof lang="en" />
         <HomePaths lang="en" />
         <PricingSection lang="en" />
+        <HomeProof lang="en" />
         <Realizations lang="en" />
         <HomeProcess lang="en" />
         <AboutIntro lang="en" />

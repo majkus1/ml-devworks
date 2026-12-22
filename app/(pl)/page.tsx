@@ -34,13 +34,13 @@ export default function HomePage() {
       <StructuredData lang="pl" />
       <Navbar lang="pl" />
       <main className="min-h-screen">
-        {/* Kolejność wg audytu 12.2026: dowód → ścieżki → cena → realizacje i opinie → współpraca i osoba → usługi → FAQ → formularz.
+        {/* Kolejność wg audytu 12.2026: ścieżki → cena → dowód (zwarty) → realizacje i opinie → współpraca i osoba → usługi → FAQ → formularz.
             Asystent: przycisk w hero i pływające okno (bez osobnej sekcji, która dublowała okno na telefonie). */}
         <Hero />
         <TrustBar lang="pl" />
-        <HomeProof lang="pl" />
         <HomePaths lang="pl" />
         <PricingSection lang="pl" />
+        <HomeProof lang="pl" />
         <Realizations />
         <HomeProcess lang="pl" />
         <AboutIntro />
